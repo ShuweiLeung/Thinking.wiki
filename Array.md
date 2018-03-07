@@ -202,4 +202,6 @@
 * 一种方法是：先判断集合元素是否小于3，若小于则直接取最大元素返回；若大于3，则在遍历前三个数字时，初始化firstNum、secondNum、thirdNum三个变量用来存储整个数组中前三大的数字，然后从第四个数字开始，分别与这三个变量进行大小的比较，并将相应变量的值进行更新，遍历结束后返回thirdNum即可。
 * 在python3中引入sys包，-sys.maxsize是系统最小值，sys.maxsize是系统最大值(python2是sys.maxint)
 
-**33.（448:easy）Find All Numbers Disappeared in an Array**
+**33.（448:easy）（经典题）Find All Numbers Disappeared in an Array**
+* 若采用非常简单的思路，将变量i依次取值1到n，判断是否在数组中，会被OJ判定为“超时”
+* 因此，我们需要采用一个非常巧妙的方法来解决“乱序”和“重复”两个问题。题目中说道：1 ≤ a[i] ≤ n (n = size of array)，因此为了要将数组元素的每一个下表索引值取到，我们需作a[i]-1运算。于是设计出如下思路：对于每一个遍历到的element，我们**访问索引为element-1位置的数并将其置为-|num[element-1]|**，因此，凡是数组中存在的数，执行该操作后对应位置将变为负数。而**遍历结束后仍为正数的位置，将其索引值+1即为数组中缺失的数**。
