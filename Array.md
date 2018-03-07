@@ -201,3 +201,5 @@
 * 这种有关大小的问题有时可以借助**set集合函数**将问题简单化，从而可以在遍历集合时不会取到重复的数字。
 * 一种方法是：先判断集合元素是否小于3，若小于则直接取最大元素返回；若大于3，则在遍历前三个数字时，初始化firstNum、secondNum、thirdNum三个变量用来存储整个数组中前三大的数字，然后从第四个数字开始，分别与这三个变量进行大小的比较，并将相应变量的值进行更新，遍历结束后返回thirdNum即可。
 * 在python3中引入sys包，-sys.maxsize是系统最小值，sys.maxsize是系统最大值(python2是sys.maxint)
+
+**33.（448:easy）Find All Numbers Disappeared in an Array**
