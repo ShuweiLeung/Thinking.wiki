@@ -252,5 +252,5 @@
 
 **42.（238:Medium）（经典题）Product of Array Except Self**
 * 该题设置的非常巧妙，也是一个**用双指针方法**解决的问题。
-* 因为题目中要求返回的是不含自己本身值的其他元素因子的乘积，因此我们先初始化一个长度为len(nums)，各元素值为1的返回数组列表。整个**解题的思路**为：设置两个指针p、q指向数组的头和尾，分别代表“**p指针左侧位置的各元素因子乘积**”和“**q指针右侧位置的各元素因子乘积**”，而某一位置i的真正返回值应为p x q x returnedList[i](因格式问题，此处“x”表示乘法符号)，应返回列表各值初始化为1来避免将nums[i]计算进去，所以returnedList[i]=1，故位置i真正返回的是p*q的值。而在计算returnedList[i]的时候，可能会先计算returnedList[i]=returnedList[i]*p，然后再计算returnedList[i]=returnedList[i]*q，两者因为p、q指针的位置问题因而是不同步的。
+* 因为题目中要求返回的是不含自己本身值的其他元素因子的乘积，因此我们先初始化一个长度为len(nums)，各元素值为1的返回数组列表。整个**解题的思路**为：设置两个指针p、q指向数组的头和尾，分别代表“**p指针左侧位置的各元素因子乘积**”和“**q指针右侧位置的各元素因子乘积**”，而某一位置i的真正返回值应为p x q x returnedList[i]，应返回列表各值初始化为1来避免将nums[i]计算进去，所以returnedList[i]=1，故位置i真正返回的是p*q的值。而在计算returnedList[i]的时候，可能会先计算returnedList[i]=returnedList[i]*p，然后再计算returnedList[i]=returnedList[i]*q，两者因为p、q指针的位置问题因而是不同步的。
 * 注意：题目中要求**Solve it without division and in O(n)**，故不能用求得所有元素积后再除以某元素来得出结果。
