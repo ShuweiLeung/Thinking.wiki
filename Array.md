@@ -279,3 +279,7 @@
 **47.（216:Medium）(非常经典题)Combination Sum III**
 * 该题又是以上两题45题（39）、46题（40）的变种。在46题的基础上，题目规定了递归搜索的层次数k，即我们成功返回的路径path长度应等于k，而candidates题目中隐含说明为candidates = [1,2,3,4,5,6,7,8,9],且搜索路径中各元素不重复使用。
 * 将以上区别分析清楚后，我们只需要**在dfs函数的参数中增加一个参数变量depth，而每往下递归搜索一层，我们就将depth减1。当搜索的路径的元素和为target时，我们同时还要求其长度为k（或深度depth已减为0），且没有在returedPath中出现，只有以上三个条件均满足时，才加入返回的路径列表中**。
+
+**48.（714:Medium）Best Time to Buy and Sell Stock with Transaction Fee**
+* 所有股票买卖的问题，请参照该链接进行分析：[股票买卖原问题及扩展问题分析](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/discuss/108870/Most-consistent-ways-of-dealing-with-the-series-of-stock-problems)
+* **该题是动态规划问题，没有搞懂，需继续琢磨**。
