@@ -296,4 +296,6 @@
 >           题目:Given a linked list, return the node where the cycle begins. If there is no cycle, return null.
 >                Note: Do not modify the linked list.
 * 解题思路为：我们设置两个指针,慢指针一次走一步，快指针一次走两步。假设从链表的某个结点开始进入环，两个指针一定会相遇（类似于追及问题），此时，假设慢指针已经走了**k**步，则快指针则走了**2k**步，又假设环若存在，环的周长应用r来表示，这样有关系：**2k-k=nr即k=nr(1)**(n是快指针比慢指针多走了n圈)。那么现在，我们设从头结点到环的进入结点间的距离为**s**，从环的进入节点到两指针相遇的结点距离为**m**(可能慢指针也在环里走了大于1圈的长度才被快指针追上但在此对m的假设没有影响)，而由之前的假设我们得到，从头结点到两指针相遇的结点间距离为**k**(也是慢指针走过的距离)。于是我们可以推理得出**s=k-m=nr-m**（将(1)式代入）。我们用图来形象的表示：
-           ![环](http://img.blog.csdn.net/20160101111128525)
+
+ ![环](http://m.qpic.cn/psb?/V12iEoiW1DjTjG/jzrOaZ8y.qKNMFDWJeg.UlZzrrmLv*2tdzDm*y081u0!/b/dGYBAAAAAAAA&bo=3gE2AQAAAAADB8o!&rf=viewer_4)
+
