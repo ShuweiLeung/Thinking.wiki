@@ -306,4 +306,5 @@
 >           nums[1] and nums[2] forms an isolated cycle. nums[3]=3 forms an isolated cycle. nums[6]=6 forms an isolated cycle. 
 >           nums[5] nums[7] nums[4] forms a cycle and nums[0]=5 is an entrance to the cycle.
 * 基于以上分析，我们可以实现该解法（**双指针法**）获得正确答案。
+* 除了双指针法，我们还可以使用**二分法**来进行查找，二分法的思路见链接：[二分法找重复数字](https://segmentfault.com/a/1190000003817671)
 
