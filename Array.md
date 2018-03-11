@@ -280,7 +280,7 @@
 * 该题又是以上两题45题（39）、46题（40）的变种。在46题的基础上，题目规定了递归搜索的层次数k，即我们成功返回的路径path长度应等于k，而candidates题目中隐含说明为candidates = [1,2,3,4,5,6,7,8,9],且搜索路径中各元素不重复使用。
 * 将以上区别分析清楚后，我们只需要**在dfs函数的参数中增加一个参数变量depth，而每往下递归搜索一层，我们就将depth减1。当搜索的路径的元素和为target时，我们同时还要求其长度为k（或深度depth已减为0），且没有在returedPath中出现，只有以上三个条件均满足时，才加入返回的路径列表中**。
 
-**48*.（714:Medium）（非常经典题）Best Time to Buy and Sell Stock with Transaction Fee**
+**<48>.（714:Medium）（非常经典题）Best Time to Buy and Sell Stock with Transaction Fee**
 * 网上将这道题的解决方法（下面提到）归为**动态规划问题**，因为当前的结果要参照之前的结果，而且每一次的取值更新都是局部最优的。
 * 所有股票买卖的问题，请参照该链接进行分析：[股票买卖原问题及扩展问题分析](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/discuss/108870/Most-consistent-ways-of-dealing-with-the-series-of-stock-problems)
 * 网上给出了这样的一个解题的思路，非常**奇妙**。在任何一天i，我们可以将其分为当前步持有股票的收益s0和当前持有股票的收益s1，而这两个变量的更新又是由前一天i-1的两个状态决定的。即s0应该取“前一天没有股票的收益”和“至i-1天以前我手里有一支股票（不用关心i-1天前是否也有过其他股票的买卖），在今天i我将该股票卖出的收益”的较大值。而s1的更新策略相似，即取“仍然持有i-1天股票的收益”和“在i-1天没有持有股票的情况下，在第i天买入一支股票的收益”中较大值。最后一天返回s0，因为我们肯定不会在最后一天再买入股票（因为没机会卖出），要么维持前一天没有股票的收益，要么选择将倒数第二天的股票在最后一天卖出。
@@ -291,7 +291,7 @@
 * 该题与47题（216）很像，同样是使用“**回溯**”的思想，使用**深度搜索算法(dfs)**，将可能的所有值都罗列出来。
 * 唯一需要注意的是，我们在往subsets的返回列表中添加新集合时需要判断该集合是否已存在，此外我们应在dfs函数的参数中设置一个depth的深度参数，来限定搜索的最大深度，而该深度的初始值为len(nums)。
 
-**50*.（287:Medium）（非常经典题）Find the Duplicate Number**
+**<50>.（287:Medium）（非常经典题）Find the Duplicate Number**
 * 该题**是Leetcode 142.Linked List Cycle II（属于链表类topic）[Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/)的扩展**，在这里我们先对该题进行解释说明。
 >           题目:Given a linked list, return the node where the cycle begins. If there is no cycle, return null.
 >                Note: Do not modify the linked list.
