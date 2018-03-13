@@ -333,4 +333,4 @@
 * 当然以上提到的都是非常理想的情况，即插入的时候没有溢出“burst”，但当发生溢出时，上面的计算方法便不再适用，如下面的例子所示。
 >           example4：AAABBCC 1
 >               you can not fill it in the way you described ABABA, because it then requires ABABACXC, total of 8 while it actually just need 7 in the form of ABACABC.
-* 根据example4所述，在发生“溢出”时，我们如果按照之前完成任务的规则顺序，是不能以最短的时间执行完所有任务的，但是**正因为发生了溢出，说明造成溢出的n对“在len(tasks)时间完成所有任务”是不造成影响的，或“在len(tasks)时间完成所有任务”是可行的**。因此，我们在给出结果时，应该取len(tasks)和(k-1)*(n+1)+“kinds of the tasks with same highest frequency”
+* 根据example4所述，在发生“溢出”时，我们如果按照之前完成任务的规则顺序，是不能以最短的时间执行完所有任务的，但是**正因为发生了溢出，说明造成溢出的n对“在len(tasks)时间完成所有任务”是不造成影响的，或“在len(tasks)时间完成所有任务”是可行的**。因此，我们在给出结果时，应该取len(tasks)和(k-1)*(n+1)+“kinds of the tasks with same highest frequency”之中的较小值。
