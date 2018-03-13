@@ -335,4 +335,16 @@
 >               you can not fill it in the way you described ABABA, because it then requires ABABACXC, total of 8 while it actually just need 7 in the form of ABACABC.
 * 根据example4所述，在发生“溢出”时，我们如果按照之前完成任务的优先规则，返回的长度没有将所有的任务都执行完(如上例返回的是5而不是7)，但是**正因为发生了溢出，说明我们可以合理调整间隔顺序在len(task)时间将所有任务完成，即“在len(tasks)时间完成所有任务”是可行的**。又因为在没有发生“溢出”时，按如上规则排序计算所得的时间是最小的，因此我们在给出结果时，应该取len(tasks)和(k-1)*(n+1)+“kinds of the tasks with same highest frequency”之中的**较大值**。
 
-**53.（48:Medium）Rotate Image**
+**53.（48:Medium）(经典题)Rotate Image**
+* 该题需要一些小的技巧，即要对旋转的特性非常敏感
+>        clockwise rotate
+>        first reverse up to down, then swap the symmetry
+>        1 2 3     7 8 9     7 4 1
+>        4 5 6  => 4 5 6  => 8 5 2
+>        7 8 9     1 2 3     9 6 3
+
+>        anticlockwise rotate
+>        first reverse left to right, then swap the symmetry
+>        1 2 3     3 2 1     3 6 9
+>        4 5 6  => 6 5 4  => 2 5 8
+        7 8 9     9 8 7     1 4 7
