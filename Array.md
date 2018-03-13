@@ -314,3 +314,19 @@
 * 对于此题，最标准的做法其实是考虑**动态规划思想**。动态规划要求利用到上一次的结果，是一种特殊的迭代思想，动态规划的关键是要得到递推关系式。对于本题，到达某一点的路径数等于到达它上一点的路径数与它左边的路径数之和。即假设path数组中存储的是到达(i,j)点的唯一路径个数，则根据DP思想有：**path[i][j] = path[i - 1][j] + path[i][j - 1]**。又因为机器人只能向右走或者向下走，所以**第一行和第一列的所有数组位置的值应为1**，即只能从起始位置一直右移或一直下移才能到达各位置。这样我们只需要返回path[m - 1][n - 1]即得到了答案。对于实现，一种非常直接的方法当然是耗费O(m*n)的空间复杂度，存储到达每一个位置可能的路径数，但我们根据上面的地推公式可以发现：我们每次只需要用到上一行当前列，以及前一列当前行的信息，我们只需要用一个一维数组存上一行的信息即可，然后**按行遍历**，因为有m行所以遍历m次。而更新行数据的时候我们要保证row[0]=1（根据之前讨论的第一列为1的规律），因此我们其实是从每一行的第二列开始更新的。每扫描一行的时候依次更替掉上一行对应列的信息即可（因为所需要用到的信息都还没被更替掉row[j] = row'[j] + row"[j-1]，j是列指针，row'代表当前扫描行的上一行当前列的此时还没有被更新的值，row"代表当前行前一列已更新的值），所以空间复杂度是O(n)，最后返回row[n-1]。
 
 **52.（621:Medium）（非常经典题）Task Scheduler**
+* 由于题目中规定了两个相同任务之间至少隔n个时间点，那么我们首先应该处理的出现次数最多的那个任务，先确定好这些高频任务，然后再来安排那些低频任务。如果任务F的出现频率最高，为k次，那么我们用n个空位将每两个F分隔开，然后我们按顺序加入其他低频的任务（比k小的频率的任务）。
+>           例如：（here X represents a space gap:）
+>           example1：AAAABBBEEFFGG 3  
+>              Frame: "AXXXAXXXAXXXA"
+>              insert 'B': "ABXXABXXABXXA" <--- 'B' has higher frequency than the other characters, insert it first.
+>              insert 'E': "ABEXABEXABXXA"
+>              insert 'F': "ABEFABEXABFXA" <--- each time try to fill the k-1 gaps as full or evenly as possible.
+>              insert 'G': "ABEFABEGABFGA"
+>           example2：AACCCBEEE 2
+>              3 identical chunks "CE", "CE CE CE" <-- this is a frame
+>              insert 'A' among the gaps of chunks since it has higher frequency than 'B' ---> "CEACEACE"
+>              insert 'B' ---> "CEABCEACE" <----- result is tasks.length;
+>           example3：ACCCEEE 2
+>              3 identical chunks "CE", "CE CE CE" <-- this is a frame
+>              Begin to insert 'A' --> "CEACE CE" <-- result is (c[25] - 1) * (n + 1) + 25 -i = 2 * 3 + 2 = 8
+* 经过上面的例子，在插入没有“溢出”的情况下（后面讨论），完整的chunk（如：“AXXX”/“CEX”）应该出现任务中最高频率减一次，然后再加上拥有相同最高频率的任务数。如example1中，A的频率最高为4，那么“AXXX”出现了3次，最后再加上一个A，假设A的频率为k，则最短长度为(k-1)*(n+1)+1
