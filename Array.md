@@ -360,5 +360,6 @@
 **55.（59:Medium）Spiral Matrix II**
 * 该题的解题方法与上面的54题(54)没有太大差别。因为题目要求数组中的元素是[1, n^2]，所以我们可以先初始化一个元素全为0的n*n矩阵，如果位置上元素为0则代表可访问。我们仍然按螺旋形的搜索顺序来访问这个初始化的全0矩阵，每访问一个位置，我们将cur(存储当前位置应该存放的数)的值+1直到n^2为止。
 
-**56.（153:Medium）Find Minimum in Rotated Sorted Array**
+**56.（153:Medium）（经典题）Find Minimum in Rotated Sorted Array**
 * 不知道这个题想考察什么，只需要比较nums[0]与nums[-1]的大小。如果nums[0]<nums[-1]，说明输入的数组是升序的，直接返回nums[0]；如果nums[0]>=nums[-1]，说明输入的数组已经被旋转过，只要从头开始遍历，若nums[i]>nums[i+1]，则直接返回nums[i+1]即可。
+* 以上的思路其实是不和规则的，题目想考察“**二分查找**”的应用。传统的二分查找是给定目标值key，在数组中查找是否有指定的数字并返回下标索引，但此处的二分查找却略有不同，题目没有给定key，而是要求我们查找一个事先未知的最小值。这里我们同样要设立三个指针low、mid、high，每次循环都比较nums[mid]和nums[high]的大小，需要注意在rotate前数组是严格升序的，所以以下的判断依据才成立：当**nums[low]<nums[high]**时，说明数组中的最小值在前半部分，置**high = mid，这里不是high=mid-1是因为不能确定nums[mid]是否是在nums[0...mid]中的最小值，无法排除**；相反的，当**nums[low]>=nums[high]**，说明数组中的最小值应在数组的后半部分，置**low=mid+1，不是low=mid是因为即使nums[mid]=nums[high]均是最小值，但我们也可以返回nums[high]而不必非是nums[mid]**。
