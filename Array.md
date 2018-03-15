@@ -363,3 +363,17 @@
 **56.（153:Medium）（经典题）Find Minimum in Rotated Sorted Array**
 * 不知道这个题想考察什么，只需要比较nums[0]与nums[-1]的大小。如果nums[0]<nums[-1]，说明输入的数组是升序的，直接返回nums[0]；如果nums[0]>=nums[-1]，说明输入的数组已经被旋转过，只要从头开始遍历，若nums[i]>nums[i+1]，则直接返回nums[i+1]即可。
 * 以上的思路其实是不和规则的，题目想考察“**二分查找**”的应用。传统的二分查找是给定目标值key，在数组中查找是否有指定的数字并返回下标索引，但此处的二分查找却略有不同，题目没有给定key，而是要求我们查找一个事先未知的最小值。这里我们同样要设立三个指针low、mid、high，每次循环都比较nums[mid]和nums[high]的大小，需要注意在rotate前数组是严格升序的，所以以下的判断依据才成立：当**nums[low]<nums[high]**时，说明数组中的最小值在前半部分，置**high = mid，这里不是high=mid-1是因为不能确定nums[mid]是否是在nums[0...mid]中的最小值，无法排除**；相反的，当**nums[low]>=nums[high]**，说明数组中的最小值应在数组的后半部分，置**low=mid+1，不是low=mid是因为即使nums[mid]=nums[high]均是最小值，但我们也可以返回nums[high]而不必非是nums[mid]**。
+
+**57.（718:Medium）（经典题）Maximum Length of Repeated Subarray**
+* 该题的思想是“**移动对比**”，即以一个数组作为参照物，另外一个数组从最左侧移动到最右侧，寻找当前位置下的最大子数组长度，示例如下：
+>        A = [X,X,X,X,X,X]      B = [X,X,X,X,X]
+>        A、B进行对比的效果如下所示（上面为A，下面为B）：
+>                [X,X,X,X,X,X]   =>      [X,X,X,X,X,X]   =>        [X,X,X,X,X,X]  =>     [X,X,X,X,X,X]   =>
+>        [X,X,X,X,X]               [X,X,X,X,X]                 [X,X,X,X,X]             [X,X,X,X,X]  
+>          
+>        [X,X,X,X,X,X]   =>   [X,X,X,X,X,X]  =>  [X,X,X,X,X,X]  =>   [X,X,X,X,X,X]   =>  [X,X,X,X,X,X]   =>
+>        [X,X,X,X,X]            [X,X,X,X,X]        [X,X,X,X,X]           [X,X,X,X,X]           [X,X,X,X,X]
+>        
+>        [X,X,X,X,X,X]       =>  [X,X,X,X,X,X]
+>                [X,X,X,X,X]               [X,X,X,X,X]
+* 我们这里设置了i、j两个指针分别指向A和B数组，当len(A)-i>=maxLen时才有必要继续移动B数组，否则当前的有效长度已经比maxLen小了，即使后面的字符全部匹配也不是最长的长度，此时退出循环即可。 
