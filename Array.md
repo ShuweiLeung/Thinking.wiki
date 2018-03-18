@@ -441,7 +441,7 @@
 
 **<68>.（731:Medium）（非常经典题）My Calendar II**
 * 该题原本想利用第67题（729）的思路进行求解，只是在node结点上增加一个变量标记该结点是否为double booking的，若输入的[start,end)与[node.start,node.end)是重合的，则我们将当前node的区间值更新为[max(start,node.start),min(end,node.end))，并将该结点标记为double booking，并将切割剩余的两边部分分别传递到该node结点的左右子树上进行深度的搜索查找，看看有没有和其他的结点区间重合。但**可惜该方法并不能通过OJ，原因不明**。
-* discuss中普遍采用的方法为：We store an array **self.overlaps** of intervals that are double booked, and **self.calendar** for intervals which have been single booked. We use the line **start < j and end > i** to check if the ranges **[start, end)** and **[i, j)** overlap.The clever idea is we do not need to “clean up” ranges in **calendar**: if we have **[1, 3]** and **[2, 4]**, this will be **calendar = 【【1,3】,【2,4】】** and **overlaps = 【【2,3】】**. We don’t need to spend time transforming the calendar to **calendar = 【【1,4】】**.
+* discuss中普遍采用的方法为：We store an array **self.overlaps** of intervals that are double booked, and **self.calendar** for intervals which have been single booked. We use the line **start < j and end > i** to check if the ranges **[start, end)** and **[i, j)** overlap.The clever idea is we do not need to “clean up” ranges in **calendar**: if we have **[1, 3]** and **[2, 4]**, this will be **calendar = 【【1,3】,【2,4】】** and **overlaps = 【【2,3】】**. We don’t need to spend time transforming the calendar to **calendar = 【【1,4】】**.（该思想理论上也可以作为第67题(729)的另一种解法）
 * 上面的方法，有两个非常关键的地方：1、将once-booking的事件与double-booking的事件区分开来用两个数据结构来存储，每次插入新事件时先在overlaps集合中查找是否有重叠，如果没有再在calendar集合中查找是否有重叠，若存在则将重叠区间插入overlaps集合，而将当前的事件插入calendar中。2、提取的判定时间区间是否重叠的判断条件非常简练，即start < j and end > i。 在通过的测试程序中，有模仿上面两个列表的方法实现的二叉搜索树的解法，具体可以参看代码。
 
 `该题其实也可以使用二叉搜索树的结构来求解，但需要用到lazy propagation的知识，并没有理解，需要在复习时再深入研究`
