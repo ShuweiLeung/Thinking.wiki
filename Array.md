@@ -495,3 +495,9 @@
 **75.（105:Medium）（经典题）Construct Binary Tree from Preorder and Inorder Traversal**
 * 该题主要考察数据结构（树）方面的知识，根据前序及中序遍历结果建树。
 * 我们发现**树（或子树）的前序遍历的第一个结点总是指向根结点，而树（或子树）的中序遍历总是以根节点为中心将序列分成左子树遍历序列与右子树遍历序列**。因此，我们可以**从前序遍历中获取根节点，而从中序遍历中获取左右子树，递归的由下到上建树**。问题是：前序遍历“根..(左子树)....(右子树)..”，在递归的过程中我们得到了该子树的根节点后，继续向后访问只能获取到左子树的根节点，而因为不知道左子树的结点个数是多少，所以无法直接跳过左子树的遍历序列获取到右子树的遍历序列，这就要求我们**在递归过程中统计左子树、右子树的结点个数**，从而在向递归函数的上一层返回时，让上层的调用函数根据左子树结点数获得右子树的根节点。在递归过程中，我们可以传入标记参数tag来指示此时是在建立左子树还是右子树。
+* 看了discuss后，在这里对以上的思路做一些补充，从而可以省去对左右子树结点个数的统计。
+>        I hope this helps those folks who can’t figure out how to get the index of the right child:
+>        We know the index of current node(root node) in the preorder array - preStart (or whatever your call it), it’s the root of a subtree
+>        Remember pre order traversal always visit all the node on left branch before going to the right ( root -> left -> … -> right), therefore, we can get the immediate right child index by skipping all the node on the left branches/subtrees of current node（root node）
+>        The inorder array has this information exactly. Remember when we found the root in “inorder” array we immediately know how many nodes are on the left subtree and how many are on the right subtree
+>        Therefore the immediate right child index is preStart + numsOnLeft + 1 (remember in preorder traversal array root is always ahead of children nodes but you don’t know which one is the left child which one is the right, and this is why we need inorder array)
