@@ -498,6 +498,6 @@
 * 看了discuss后，在这里对以上的思路做一些补充，从而可以省去对左右子树结点个数的统计。
 1. I hope this helps those folks who can’t figure out how to get the index of the right child:
 2. We know the index of current node(root node) in the preorder array - preStart (or whatever your call it), it’s the root of a subtree
-3. Remember pre order traversal always visit all the node on left branch before going to the right ( root -> left -> … -> right), therefore, we can get the immediate right child index by skipping all the node on the left branches/subtrees of current node（root node）
+3. Remember pre order traversal always visit all the node on left branch before going to the right ( root -> left -> … -> right), therefore, we can get the immediate right child index by **skipping all the node on the left branches/subtrees of current node（root node）**
 4. The inorder array has this information exactly. Remember when we found the root in “inorder” array we immediately know how many nodes are on the left subtree and how many are on the right subtree
 5. Therefore the immediate right child index is preStart + numsOnLeft + 1 (remember in preorder traversal array root is always ahead of children nodes but you don’t know which one is the left child which one is the right, and this is why we need inorder array)
