@@ -507,7 +507,11 @@
 * 第一种方法也是最简单的方法当然还是**暴力解决**，只不过这里的word是目标待匹配字符串，而S则是要拿来和word来匹配的，结果当然是被OJ判为“**超时**”。
 * 通过暴力方法，我们会发现匹配过程中主要的时间都花费在从S中寻找对应的字符，而且对于word如"abac"，第一个a扫描找到后，第二个b又必须从找到a的地方重新开始找，而不能一次性找到。为了节省时间，这便要求我们建立一个**哈希表（一次存取）**，将S中各个字符的位置都保存到字典中，**当我们找到a时，记录当前a的位置indxs，那么在找b的时候，先从字典中取出存放b的位置列表，遍历是否有一个放b的位置刚好比indxs(之前放a的位置)大，从而保证序列的顺序没有改变**。举例如下：
 >        The idea is to use the String S and build a dictionary of indexes for each character in the string.
-Then for each word, we can go character by character and see if it is a subsequence, by using the corresponding index dictionary, but just making sure that the index of the current character occurs after the index where the previous character was seen. To speed up the processing, we should use binary search in the index dictionary.
+>        Then for each word, we can go character by character and see if it is a subsequence, by using the 
+>        corresponding index dictionary, but just making sure that the index of the current character occurs 
+>        after the index where the previous character was seen. To speed up the processing, we should use 
+>        binary search in the index dictionary.
+
 >        As an example for S = "aacbacbde"
 >        dict_idxs ={a: [0, 1, 4]，b: [3, 6]，c: [2, 5]，d: [7]，e: [8]}
 >        Now for the word say “abcb”, starting with d_i = 0,
