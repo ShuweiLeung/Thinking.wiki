@@ -501,3 +501,19 @@
 3. Remember pre order traversal always visit all the node on left branch before going to the right ( root -> left -> … -> right), therefore, we can get the immediate right child index by **skipping all the node on the left branches/subtrees of current node（root node）**
 4. The inorder array has this information exactly. Remember when we found the root in “inorder” array we immediately know how many nodes are on the left subtree and how many are on the right subtree
 5. Therefore the immediate right child index is preStart + numsOnLeft + 1 (remember in preorder traversal array root is always ahead of children nodes but you don’t know which one is the left child which one is the right, and this is why we need inorder array)
+
+**76.（792:Medium）（经典题）Number of Matching Subsequences**
+* 一开始没有审清楚题，以为是考察字符串匹配的算法，所以好长时间在温习研究KMP算法，结果回国头来才发现是序列，不要求连续在目标字符串中是连续的（关于KMP的算法实现和参考链接均在该题的代码注释中，建议巩固）。
+* 第一种方法也是最简单的方法当然还是**暴力解决**，只不过这里的word是目标待匹配字符串，而S则是要拿来和word来匹配的，结果当然是被OJ判为“**超时**”。
+* 通过暴力方法，我们会发现匹配过程中主要的时间都花费在从S中寻找对应的字符，而且对于word如"abac"，第一个a扫描找到后，第二个b又必须从找到a的地方重新开始找，而不能一次性找到。为了节省时间，这便要求我们建立一个**哈希表（一次存取）**，将S中各个字符的位置都保存到字典中，**当我们找到a时，记录当前a的位置indxs，那么在找b的时候，先从字典中取出存放b的位置列表，遍历是否有一个放b的位置刚好比indxs(之前放a的位置)大，从而保证序列的顺序没有改变**。举例如下：
+>        The idea is to use the String S and build a dictionary of indexes for each character in the string.
+Then for each word, we can go character by character and see if it is a subsequence, by using the corresponding index dictionary, but just making sure that the index of the current character occurs after the index where the previous character was seen. To speed up the processing, we should use binary search in the index dictionary.
+>        As an example for S = "aacbacbde"
+>        dict_idxs ={a: [0, 1, 4]，b: [3, 6]，c: [2, 5]，d: [7]，e: [8]}
+>        Now for the word say “abcb”, starting with d_i = 0,
+>        a => get list for a in the dict_idxs which is [0, 1, 4], and in the list, find the index of a >= d_i which is 0. After this update d_i to +1 => 1
+>        b => get list for b in the dict_idxs [3, 6], and in the list, find the index of b >= d_i => >= 1, which is at index 0 => 3, after this update d_i to 4+1 => 4
+>        c => in the list for c, [3, 5], find the index of c >= 4, which is 5. update d_i to 5+1 = 6
+>        b => in the list for b, [3, 6], fund the index of b >= 6, which is 6, update d_i to 7, since this is the end of the word, and we have found all characters in the word in the index dictionary, we return True for this word.
+* 注意：Python中，有一种字典它**本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，当所访问的键不存在的时候，可以实例化一个值作为默认值。   
+
