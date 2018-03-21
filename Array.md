@@ -525,3 +525,9 @@
 >             return True for this word.
 * **Tips**：**Python中，有一种字典它本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，即defaultdict类就好像是一个dict，但是它是使用一个类型来初始化的，当所访问的键不存在的时候，可以实例化一个值（初始化时接收的类型）作为默认值。   
 
+`第二种实现只beat了10+%的人，可能还有其他更高效的实现，在下次复习时需要学习`
+
+**77.（106:Medium）Construct Binary Tree from Inorder and Postorder Traversal**
+* 该题与第75题（105）思路基本一模一样，除了后序遍历的根是在序列的末尾位置，所以在此不做过多的赘述。
+
+`按之前75题的方法解决该题只beat 37.5%的人，需要在下次复习时学习是否有更快的方法`
