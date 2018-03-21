@@ -536,4 +536,18 @@
 * 该题与第56题（153题）极其类似，只不过我们需要进行两次“**二分查找**”的操作。因为数组中元素是不重复的，所以我们可以先用“二分查找”找到旋转中心的位置如p，然后我们可以比较nums[p]、nums[-1]与target的大小，若target在nums[p]到nums[-1]之间，则在数组的后半部分进行“二分查找”，否则在前半部分进行“二分查找”，总的时间复杂度为O(nlogn)，beat 100%。
 
 **79.（81:Medium）Search in Rotated Sorted Array II**
-* 该题的元素在数组中会出现重复，也就是说，我们不能再用二分查找的思路来寻找旋转中心，因为若当nums[mid]=nums[high]时，指针不知道该如何移动，如nums=[2,2,2,0,2,2]。所以，一种方法就是从头至尾遍历，若nums[i]>nums[i+1]，则i+1的位置就是旋转中心，这样会把时间复杂度增加到O(n)，只能beat 58%的人。
+* 该题的**元素在数组中会出现重复**，也就是说，我们**不能再用二分查找的思路来寻找旋转中心**，因为若当nums[mid]=nums[high]时，指针不知道该如何移动，如nums=[2,2,2,0,2,2]。所以，一种方法就是从头至尾遍历，若nums[i]>nums[i+1]，则i+1的位置就是旋转中心，这样会把时间复杂度增加到O(n)，只能beat 58%的人。
+* 一种O(nlogn)的方法如下：
+>        1) everytime check if targe == nums[mid], if so, we find it.
+>        2) otherwise, we check if the first half is in order (i.e. nums[left]<=nums[mid]) and if so, go to step 
+>           3), otherwise, the second half is in order,   go to step 4)
+>        3) check if target in the range of [left, mid-1] (i.e. nums[left]<=target < nums[mid]), if so, do search 
+>           in the first half, i.e. right = mid-1; otherwise, search in the second half left = mid+1;
+>        4) check if target in the range of [mid+1, right] (i.e. nums[mid]<target <= nums[right]), if so, do 
+>           search in the second half, i.e. left = mid+1; otherwise search in the first half right = mid-1;
+
+>        The only difference is that due to the existence of duplicates, we can have nums[left] == nums[mid] and 
+>        in that case, the first half could be out of order (i.e. NOT in the ascending order, e.g. [3 1 2 3 3 3 
+>        3]) and we have to deal this case separately. In that case, it is guaranteed that nums[right] also equals 
+>        to nums[mid], so what we can do is to check if nums[mid]== nums[left] == nums[right] before the original 
+>        logic, and if so, we can move left and right both towards the middle by 1. and repeat.
