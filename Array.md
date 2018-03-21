@@ -537,7 +537,7 @@
 
 **79.（81:Medium）Search in Rotated Sorted Array II**
 * 该题的**元素在数组中会出现重复**，也就是说，我们**不能再用二分查找的思路来寻找旋转中心**，因为若当nums[mid]=nums[high]时，指针不知道该如何移动，如nums=[2,2,2,0,2,2]。所以，一种方法就是从头至尾遍历，若nums[i]>nums[i+1]，则i+1的位置就是旋转中心，这样会把时间复杂度增加到O(n)，只能beat 58%的人。
-* 一种O(nlogn)的方法如下：
+* 一种O(nlogn)的方法如下，参考链接：[O(nlogn)二分法解决重复元素问题](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/discuss/28218/My-8ms-C++-solution-(o(logn)-on-average-o(n)-worst-case))
 >        1) everytime check if targe == nums[mid], if so, we find it.
 >        2) otherwise, we check if the first half is in order (i.e. nums[left]<=nums[mid]) and if so, go to step 
 >           3), otherwise, the second half is in order,   go to step 4)
