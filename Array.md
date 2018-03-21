@@ -533,3 +533,6 @@
 `按之前75题的方法解决该题只beat 37.5%的人，需要在下次复习时学习是否有更快的方法`
 
 **78.（33:Medium）Search in Rotated Sorted Array**
+* 该题与第56题（153题）极其类似，只不过我们需要进行两次“**二分查找**”的操作。因为数组中元素是不重复的，所以我们可以先用“二分查找”找到旋转中心的位置如p，然后我们可以比较nums[p]、nums[-1]与target的大小，若target在nums[p]到nums[-1]之间，则在数组的后半部分进行“二分查找”，否则在前半部分进行“二分查找”，总的时间复杂度为O(nlogn)，beat 100%。
+
+**79.（81:Medium）Search in Rotated Sorted Array II**
