@@ -523,5 +523,5 @@
 >        b => in the list for b, [3, 6], fund the index of b >= 6, which is 6, update d_i to 7, since this is 
 >             the end of the word, and we have found all characters in the word in the index dictionary, we 
 >             return True for this word.
-* tips：Python中，有一种字典它**本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，当所访问的键不存在的时候，可以实例化一个值作为默认值。   
+* **Tips**：**Python中，有一种字典它本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，即defaultdict类就好像是一个dict，但是它是使用一个类型来初始化的，当所访问的键不存在的时候，可以实例化一个值（初始化时接收的类型）作为默认值。   
 
