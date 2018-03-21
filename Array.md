@@ -519,5 +519,5 @@
 >        b => get list for b in the dict_idxs [3, 6], and in the list, find the index of b >= d_i => >= 1, which is at index 0 => 3, after this update d_i to 4+1 => 4
 >        c => in the list for c, [3, 5], find the index of c >= 4, which is 5. update d_i to 5+1 = 6
 >        b => in the list for b, [3, 6], fund the index of b >= 6, which is 6, update d_i to 7, since this is the end of the word, and we have found all characters in the word in the index dictionary, we return True for this word.
-* 注意：Python中，有一种字典它**本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，当所访问的键不存在的时候，可以实例化一个值作为默认值。   
+* tips：Python中，有一种字典它**本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，当所访问的键不存在的时候，可以实例化一个值作为默认值。   
 
