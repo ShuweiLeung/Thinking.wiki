@@ -551,3 +551,5 @@
 >        3]) and we have to deal this case separately. In that case, it is guaranteed that nums[right] also equals 
 >        to nums[mid], so what we can do is to check if nums[mid]== nums[left] == nums[right] before the original 
 >        logic, and if so, we can move left and right both towards the middle by 1. and repeat.
+
+**80.（713:Medium）Subarray Product Less Than K**
