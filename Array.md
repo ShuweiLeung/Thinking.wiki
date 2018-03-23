@@ -566,3 +566,9 @@
 * 该题还有O(nlogn)时间复杂度的解决方法，凡是时间复杂度中出现logn的，一般都会运用“binary search”、“divide and conquer”等二分的技巧。
 
 `该题O(nlogn)的解法没有学习，等下次复习时再研究`
+
+**83.（228:Medium）Summary Ranges**
+* 该题不知道要考察哪方面的知识，只需要比较相邻元素即可，若相邻元素差1则说明范围还可以扩大，否则以当前元素为止作为当前范围的截止点。
+
+**84.（56:Medium）Merge Intervals**
+* 该题**用空间换取时间**，如果在intervals列表内原地in-place处理，会很麻烦，所以应开辟一个新的列表来存储合并的区间。因为intervals列表中的元素是Interval类，所以为了方便处理，我们应该**对类进行排序，需要自己定义排序规则**。对于Python，我们可以使用**cmpfun = operator.attrgetter("start") #按类对象的start属性值大小排序；  intervals.sort(key = cmpfun)**；两个语句指定sort排序时元素比较的基准。之后我们用两个指针i、j分别指向intervals列表、returnedIntervals列表，当returnedIntervals[j].end < intervals[i].start时，说明两个区域不想交，此时应将intervals[i]加入returnedIntervals列表中，i、j指针同时后移；当returnedIntervals[j].end < intervals[i].end时，应更新returnedIntervals[j].end=intervals[i].end，同时i指针后移，j指针不动，若returnedIntervals[j].end > intervals[i].end时，只后移i指针即可，其他不做改变。注意，因为我们已经将intervals的列表元素按照start属性排序，所以后面元素的start属性一定大于前面的，故无需再做比较。
