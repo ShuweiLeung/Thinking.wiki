@@ -582,7 +582,7 @@
 ### 2.“n层”for循环，我们往往需要“n个”指针。
 ### 3.“n指针法”的使用往往要求数组是“有序的”，所以对于乱序数组，第一个步骤就是将其排序。
 
-**86.（34:Medium）Search for a Range**
+**86.（34:Medium）（经典题）Search for a Range**
 * 题目中说到要用O(logn)时间复杂度的数量家解决问题，无疑需要使用二分查找的方法。但当元素有重复时，我们无法确定二分查找的结果是重复值中的哪一个，如nums=[1,2,4,4,4,4,5]，我们不能确定找到的target的数组下表是在四个4的中间还是开头起始位置，所以，我们不仅每次要比较nums[mid]与target的大小，还要比较nums[low]、nums[high]和target的比较，即当nums[mid]=target时，我们判断nums[low]、nums[high]是否与target相等，若均相等，说明low、high指向的就是4的首末位置，直接返回即可，否则，需要将相应的low+1、high-1。**while循环的退出条件为nums[low]<nums[high]而不是low<high，这不仅包括了当low=high时，两个指针值相等可以退出循环，而且当low!=high，nums[low]=nums[high]=target时也可以退出循环，一举两得**。因此，在while循环后，我们需要判断nums[low]与target是否相等， 若相等则说明low、high指向的是target的首末位置，否则说明low=high且与target不等从而被迫退出while循环，此时应返回[-1,-1]。
 
 `该题上面的方法只beat了5%的人，因为每次循环过程中，可能还存在着low、high指针的移动，所以效率较低。此外，还有更高效的“左右边界法”，但没有研究，可参看discuss票数最高的帖子，需要下次复习时学习。`
