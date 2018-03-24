@@ -593,6 +593,6 @@
 
 **88.（55:Medium）（非常经典题）Jump Game**
 * 该题最容易想到的方法是使用**DFS**，尝试有没有可能的路径能跳到数组的末尾，但可惜该方法**超时**。
-* **贪心算法思想**：在数组的每一个位置记录一个最大可以到达的距离maxLocation，并每次在移动指针后将其更新。如果每次最大可达距离maxLocation小于当前位置可达的最大距离，则将其更新否则不变。**若某一时刻，数组的指针i超过了maxLocation，说明从开始位置是无法到达位置i的**，此时应直接返回False，否则在while循环遍历整个数组后返回True。参考链接：[Simplest O(N) solution with constant space](https://leetcode.com/problems/jump-game/discuss/20900/Simplest-O(N)-solution-with-constant-space)
+* **贪心算法思想**(beat 97%)：在数组的每一个位置记录一个最大可以到达的距离maxLocation，并每次在移动指针后将其更新。如果每次最大可达距离maxLocation小于当前位置可达的最大距离，则将其更新否则不变。**若某一时刻，数组的指针i超过了maxLocation，说明从开始位置是无法到达位置i的**，此时应直接返回False，否则在while循环遍历整个数组后返回True。参考链接：[Simplest O(N) solution with constant space](https://leetcode.com/problems/jump-game/discuss/20900/Simplest-O(N)-solution-with-constant-space)
 
 `通过该题，意识到应该学习一下“贪心算法”`
