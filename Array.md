@@ -590,3 +590,7 @@
 **87.（775:Medium）（经典题）Global and Local Inversions**
 * 这道题的global inversions是在斯坦福大学算法课关于divide and conquer一节中讲解到的，我们可以使用**merge sort**的过程来统计global inversions的数量，当merge两个已排序好的数组时，用i指针指向第一个数组nums1=[start,mid]，j指针指向第二个数组nums2=[mid+1, end]，若nums1[i]<=nums2[j]，那么说明没有inversions；当nums1[i]>nums2[j]时，说明nums2[j]应排到nums1[i...mid]共**mid-i+1**个数之前，所以需要在countOfGlobalInversions上加mid-i+1。对于local inversions，我们可以在merge sort前从头到尾遍历比较A[i]与A[i+1]的大小，进行统计即可。统计local inversions数量的时间复杂度为O(n)，统计global inversions数量的时间复杂度为O(nlogn)，所以该方法总的时间复杂度为O(nlogn)。（只beat 2%）
 * 另一种方法：因为题目只要求我们返回Ture或False，并**不需要给出具体的inversions的数值，即省去了上面方法的统计步骤**，所以我们只需要判定某一时刻global inversions大于local inversions即可。**因为每一个local inversions都是global inversions，所以如果“local inversions=global inversions”，我们可以理解为，A数组中只有local inversions。那么如果A中只有local inversions，如果将所有local inversions排序后，整个A就会是顺序的。如果A中存在global inversions，那么即使将local inversions都全部排序，A仍然不是有序的。（该方法的时间复杂度为O(n)，beat 45%）**。参考链接：[O(n)检查数组中是否全是local inversions](https://leetcode.com/problems/global-and-local-inversions/discuss/113652/check-if-we-can-sort-the-array-with-only-local-inversions)
+
+**88.（55:Medium）（非常经典题）Jump Game**
+* 该题最容易想到的方法是使用**DFS**，尝试有没有可能的路径能跳到数组的末尾，但可惜该方法**超时**。
+* **贪心算法思想**：在数组的每一个位置记录一个最大可以到达的距离maxLocation，并每次在移动指针后将其更新。如果每次最大可达距离maxLocation小于当前位置可达的最大距离，则将其更新否则不变。**若某一时刻，数组的指针i超过了maxLocation，说明从开始位置是无法到达位置i的**，此时应直接返回False，否则在while循环遍历整个数组后返回True。参考链接：[Simplest O(N) solution with constant space](https://leetcode.com/problems/jump-game/discuss/20900/Simplest-O(N)-solution-with-constant-space)
