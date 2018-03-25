@@ -611,7 +611,8 @@
 **90.（229:Medium）（非常经典题）Majority Element II**
 * 第一种方法是维护一个**字典**，存储每个元素出现的次数，第一次遍历数组nums即可统计出全部元素的频度，第二次遍历字典，返回出现次数大于⌊n/3⌋的元素即可。使用了O(k)的空间复杂度，O(n)的时间复杂度（beat 85%）。
 * 其实**上面的方法并不严格正确**，且一般意义上适用于任何该类型的题目。其实，题目中要求majority的出现次数要**大于**⌊n/3⌋，隐含说明了：**如果存在符合条件的majority elements，它的个数“最多”为2，即若有两个出现次数大于n/3的元素，那么剩余的元素最多只能出现小于n/3次**。另外，我们需要借用“**Moore majority vote algorithm(摩尔投票算法)**”的思想（第28题（169）Majority Element就完全使用了该算法思想），原本的摩尔投票算法是寻找出现次数大于n/2的元素，因为这里是大于n/3，所以我们需要设立两个candidate变量和两个count计数器，四个变量全部初始化为0。在第二轮循环确认两个candidate变量确实满足条件时，我们需要用set变量去重，防止candidate1=candidate2。
-参考链接：
+
+**参考链接**：
 
 [使用Boyer-Moore Majority Vote algorithm解决Majority Element II](https://leetcode.com/problems/majority-element-ii/discuss/63520/Boyer-Moore-Majority-Vote-algorithm-and-my-elaboration)
 
