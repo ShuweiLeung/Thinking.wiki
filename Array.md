@@ -661,5 +661,6 @@
 
 `该题不确定在何处使用了DP思想，且discuss中的思路没有完全看懂，上面阐述的思想是solution中的方法，下次复习时需要与别的同学探讨学习。且需要学习DP的相关知识`
 
-**98.（154:Hard）Find Minimum in Rotated Sorted Array II**
-* 该题是
+**98.（154:Hard）（非常经典题）Find Minimum in Rotated Sorted Array II**
+* 该题是第56题（153）的变种，**在第56题中，每个元素都不相同，所以不会出现nums[mid]=nums[high]的情况**。在该题中，我们需要认识到，当nums[mid]!=nums[high]时，指针的处理方式应该与第56题中一样，关键是，当nums[mid]=nums[high]时，low和high指针应该怎样移动。
+* 因为我们要找的是**最小的元素，或者说是旋转的中心**，因此，当nums[mid]=nums[high]时，我们可能会想到继续比较nums[mid]和nums[low]的大小，但是**当nums[mid]=nums[high]时，因为我们不知道最小元素的位置，所以我们其实可以从“两方面”来考虑**：1、假设**nums[mid]=nums[high]="最小值"**，此时我们其实只要保留mid或high其中一个在我们继续扫描的范围内即可，这样我们一定能最终定位到最小值上 2、假设**mid、high位置都不是最小值**，那么最小值可能在[low,mid]之间，或[mid,high-1]之间，或总之是在[low,high-1]之间。 那么综上，我们只需要在nums[mid]=nums[high]成立时将high-1即可，重新计算mid的位置。当nums[mid]!=nums[high]时，处理方式同56题相同。
