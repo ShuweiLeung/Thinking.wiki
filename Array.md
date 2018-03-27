@@ -551,6 +551,7 @@
 >        3]) and we have to deal this case separately. In that case, it is guaranteed that nums[right] also equals 
 >        to nums[mid], so what we can do is to check if nums[mid]== nums[left] == nums[right] before the original 
 >        logic, and if so, we can move left and right both towards the middle by 1. and repeat.
+* 可以参考第98题（154）的方法来找旋转中心
 
 **80.（713:Medium）（非常经典题）Subarray Product Less Than K**
 * 该题是自己第一次分析题干信息，得出应该用“双指针”思路解决问题的题目，原因是：符合条件的子数组是“连续的”，而不是“跳跃的”，跳跃的子数组只能使用DFS来解决，而连续的子数组不仅能用DFS暴力解决，同时DFS也可以转化成for循环，**鉴于第69题（11）的分析总结，该题的最佳方法应该是使用“双指针解法”**。
@@ -661,3 +662,4 @@
 `该题不确定在何处使用了DP思想，且discuss中的思路没有完全看懂，上面阐述的思想是solution中的方法，下次复习时需要与别的同学探讨学习。且需要学习DP的相关知识`
 
 **98.（154:Hard）Find Minimum in Rotated Sorted Array II**
+* 该题是
