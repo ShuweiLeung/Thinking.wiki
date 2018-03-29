@@ -715,7 +715,7 @@
 * 该题根据提示的标签分类可以用很多种方法来解决，这里使用**动态规划DP的思想为例**作阐述(beat 84%)，其他的思想在下次复习时再研究学习。
 * 使用动态规划的思想去解决这个问题，自己总结的动态规划三要素：定义概念、边界初始化、一般情况递推，两个难点是：角标索引问题、递推情况剖析。**cur_left**定义为在一个字符数组中，当前元素可以延伸到最左边元素的下标（当前元素为0，则这个值为0）。如在字符数组"**0111001110**"，对第三个**1**，其**cur_left=1**，对最后一个**0**，其**cur_left=0**。注意这里的cur_left只是和本行的0、1分布有关，与其他行的值没有关系，其示意图如下图所示：
 
-![](https://img-blog.csdn.net/20170315170530181?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWF4aWFvdGlhb3Rp/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+![图片若不完整，请参看中文链接](https://img-blog.csdn.net/20170315170530181?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWF4aWFvdGlhb3Rp/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 * **cur_right**定义为在一个字符数组中，当前元素可以延伸到最右边元素的下标**+1**（当前元素为0，则这个值为字符数组的长度）。如在字符数组"**0111001110**"，对第四个**1**，其**cur_right=8+1**，对第一个**0**，其**cur_right=10**。注意这里的cur_right也只是和本行的0、1分布有关，与其他行的值没有关系。这里当元素值为1时，其cur_right值要**+1**，是因为我们在求矩形的下底时，根据左右边界来计算的公式为q-p+1，这里+1就用于计算上的化简，只需要求出right-left就能得出矩形的底边长。其示意图如下图所示：
  
 ![](https://img-blog.csdn.net/20170315170540364?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWF4aWFvdGlhb3Rp/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
@@ -727,6 +727,6 @@
 >        if matrix[i][j]=='1', height(i,j) = height(i-1,j) + 1;
 >        if matrix[i][j]=='0', height(i,j) = 0;
 
-参考链接:[DP思路中文说明](https://blog.csdn.net/maxiaotiaoti/article/details/62230381)
+参考链接:[求最大矩形：DP思路“中文”说明](https://blog.csdn.net/maxiaotiaoti/article/details/62230381)
 
-        [DP思路英文说明](https://leetcode.com/problems/maximal-rectangle/discuss/29054/Share-my-DP-solution)
+        [求最大矩形：DP思路“英文”说明](https://leetcode.com/problems/maximal-rectangle/discuss/29054/Share-my-DP-solution)
