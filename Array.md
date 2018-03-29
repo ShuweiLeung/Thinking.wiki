@@ -710,3 +710,22 @@
 上面陈述思路的链接：[借助全局与局部变量的DP求解方法](https://blog.csdn.net/linhuanmars/article/details/23236995)
 
 `该题理解起来较复杂，且discuss中还有其他的DP解法，并没有研究，在下次复习时需要再和其他同学探讨。且需要统一复习一下股票买卖问题，非常经典`
+
+**<103>.（85:Hard）（非常经典题）Maximal Rectangle**
+* 该题根据提示的标签分类可以用很多种方法来解决，这里使用**动态规划DP的思想为例**作阐述(beat 84%)，其他的思想在下次复习时再研究学习。
+* 使用动态规划的思想去解决这个问题，自己总结的动态规划三要素：定义概念、边界初始化、一般情况递推，两个难点是：角标索引问题、递推情况剖析。**cur_left**定义为在一个字符数组中，当前元素可以延伸到最左边元素的下标（当前元素为0，则这个值为0）。如在字符数组"**0111001110**"，对第三个**1**，其**cur_left=1**，对最后一个**0**，其**cur_left=0**。注意这里的cur_left只是和本行的0、1分布有关，与其他行的值没有关系，其示意图如下图所示：
+
+![](https://img-blog.csdn.net/20170315170530181?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWF4aWFvdGlhb3Rp/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+* **cur_right**定义为在一个字符数组中，当前元素可以延伸到最右边元素的下标**+1**（当前元素为0，则这个值为字符数组的长度）。如在字符数组"**0111001110**"，对第四个**1**，其**cur_right=8+1**，对第一个**0**，其**cur_right=10**。注意这里的cur_right也只是和本行的0、1分布有关，与其他行的值没有关系。这里当元素值为1时，其cur_right值要**+1**，是因为我们在求矩形的下底时，根据左右边界来计算的公式为q-p+1，这里+1就用于计算上的化简，只需要求出right-left就能得出矩形的底边长。其示意图如下图所示：
+ 
+![](https://img-blog.csdn.net/20170315170540364?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbWF4aWFvdGlhb3Rp/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+* **总结**：cur_left和cur_right**均由当前行的值来确定**。如果当前值为'1'，则cur_left和cur_right均不变，因为其记录的永远是当前位置能访问到的最左及最右侧位置，只要中间没有0则值一直保持不变；如果当前值为'0'，则cur_left值为当前元素右侧j+1（因为j位置为0，所以之后元素可能能访问到的最左侧1值的位置只能是j+1下标处），cur_right值为当前元素位置（因为cur_right永远都是最右侧的1值位置+1，所以更新后不是j-1而是j）。
+* 在cur_right和cur_left的基础上，我们再结合矩形的边界形状，定义另外两个变量：**left[i][j]**定义为在第i行第j列处，**包含(i,j)位置的矩形**可以延伸到的最左边元素的下标。**right[i][j]**定义为在第i行第j列处，**包含(i,j)位置的矩形**可以延伸到的最右边元素的下标+1。
+* **核心思路**是从第一行开始一行一行地处理，使包含[i, j]处最大矩形的面积是(right(i, j)-left(i, j))*height(i, j)。其中height统计当前位置及往上'1'的数量；**left和right**是高度为当前点的height值的**矩形**的左右边界，即是以当前点为中心，以height为高度向两边扩散的**矩形的左右边界**。**left、right和height的值均可以通过前一行和当前行的值来确定，因此，逐行遍历即可**。递推公式如下：
+>        left(i,j) = max(left(i-1,j), cur_left)        #left(i-1,j)是i-1行的值，为了维持矩形的形状
+>        right(i,j) = min(right(i-1,j), cur_right)     #right(i-1,j)是i-1行的值，为了维持矩形的形状
+>        if matrix[i][j]=='1', height(i,j) = height(i-1,j) + 1;
+>        if matrix[i][j]=='0', height(i,j) = 0;
+
+参考链接:[DP思路中文说明](https://blog.csdn.net/maxiaotiaoti/article/details/62230381)
+        [DP思路英文说明](https://leetcode.com/problems/maximal-rectangle/discuss/29054/Share-my-DP-solution)
