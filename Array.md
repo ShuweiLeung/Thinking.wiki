@@ -728,4 +728,4 @@
 >        if matrix[i][j]=='0', height(i,j) = 0;
 
 参考链接:[求最大矩形：DP思路“中文”说明](https://blog.csdn.net/maxiaotiaoti/article/details/62230381)
-        [求最大矩形：DP思路“英文”说明](https://leetcode.com/problems/maximal-rectangle/discuss/29054/Share-my-DP-solution)
+        [DP思路“英文”说明](https://leetcode.com/problems/maximal-rectangle/discuss/29054/Share-my-DP-solution)
