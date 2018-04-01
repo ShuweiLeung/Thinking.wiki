@@ -766,4 +766,15 @@
 
 `上面自己的思路可能是一个取巧的方法，并没有用到算法知识，所以下次复习时应再参考学习discuss中swap元素的思想`
 
-**109.（719:Hard）Find K-th Smallest Pair Distance**
+**109.（719:Hard）(非常经典题)Find K-th Smallest Pair Distance**
+* 该题非常巧妙的使用了**二分查找**的思想。对于输入数组nums，我们首先对nums数组进行排序，然后寻找两两相隔的数字中有最小差的pair，将其定为二分查找的low值，然后取nums[-1]-nums[0]作为二分查找的high值（因为最大数和最小数的差一定最大），那么mid=low+(high-mid)//2，接下来的任务就是二分查找第k个最小值。这里需要**注意：1、 可能nums数组中不存在一对pair满足两数差的值“恰好”为low+(high-mid)//2，但我们在接下来的二分查找中，可以根据“小于等于mid值的pairs个数”，保证最终返回的值是存在的一对pair的差值  2、此处的low、high代表的是两数的差值，而不是下标索引**。
+* 承接上面的思路，我们编写一个countPairs的函数来求得当前nums数组中。pairs差值小于等于mid值的个数小于mid值时，low=mid+1，否则high=mid。这个countPairs函数不能以最简单的遍历形式来运行，因为会超时，即下面的countPairs代码是time limit的。
+>       def countPairs(self, nums, mid):        #计算差值小于等于mid的pair个数
+>       n = len(nums)
+>       numbers = 0
+>       for i in range(n):
+>           j = i
+>           while(j < n and nums[j] - nums[i] <= mid):
+>               j += 1          #j就是第一个刚好比num[i]+mid大的第一个数的索引
+>           numbers += j - i - 1
+>       return numbers
