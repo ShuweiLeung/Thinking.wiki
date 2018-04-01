@@ -766,15 +766,41 @@
 
 `上面自己的思路可能是一个取巧的方法，并没有用到算法知识，所以下次复习时应再参考学习discuss中swap元素的思想`
 
-**109.（719:Hard）(非常经典题)Find K-th Smallest Pair Distance**
+**<109>.（719:Hard）(非常经典题)Find K-th Smallest Pair Distance**
 * 该题非常巧妙的使用了**二分查找**的思想。对于输入数组nums，我们首先对nums数组进行排序，然后寻找两两相隔的数字中有最小差的pair，将其定为二分查找的low值，然后取nums[-1]-nums[0]作为二分查找的high值（因为最大数和最小数的差一定最大），那么mid=low+(high-mid)//2，接下来的任务就是二分查找第k个最小值。这里需要**注意：1、 可能nums数组中不存在一对pair满足两数差的值“恰好”为low+(high-mid)//2，但我们在接下来的二分查找中，可以根据“小于等于mid值的pairs个数”，保证最终返回的值是存在的一对pair的差值  2、此处的low、high代表的是两数的差值，而不是下标索引**。
-* 承接上面的思路，我们编写一个countPairs的函数来求得当前nums数组中。pairs差值小于等于mid值的个数小于mid值时，low=mid+1，否则high=mid。这个countPairs函数不能以最简单的遍历形式来运行，因为会超时，即下面的countPairs代码是time limit的。
+* 承接上面的思路，我们编写一个countPairs的函数来求得当前nums数组中。pairs差值小于等于mid值的个数小于mid值时，low=mid+1，否则high=mid。这个countPairs函数不能以最简单的遍历形式来运行，因为会超时，即**下面的countPairs代码是time limit**的。
 >       def countPairs(self, nums, mid):        #计算差值小于等于mid的pair个数
->       n = len(nums)
->       numbers = 0
->       for i in range(n):
->           j = i
->           while(j < n and nums[j] - nums[i] <= mid):
->               j += 1          #j就是第一个刚好比num[i]+mid大的第一个数的索引
->           numbers += j - i - 1
->       return numbers
+>           n = len(nums)
+>           numbers = 0
+>           for i in range(n):
+>               j = i
+>               while(j < n and nums[j] - nums[i] <= mid):
+>                   j += 1          #j就是第一个刚好比nums[i]+mid大的第一个数的索引
+>               numbers += j - i - 1
+>           return numbers
+* 因此，我们采用**二分查找**的方式寻找上面函数中j的值，**下面函数中i、j、low、high、mid均是下标索引**。
+>       def countPairs(self, nums, mid):        #计算差值小于等于mid的pair个数
+            n = len(nums)
+>           numbers = 0
+>           for i in range(n):
+>               """
+>               j = i
+>               while(j < n and nums[j] - nums[i] <= mid):
+>                   j += 1          #j就是第一个刚好比nums[i]+mid大的第一个数的索引
+>               numbers += j - i - 1
+>               """
+>               numbers += self.upperBound(nums, i, n - 1, nums[i] + mid) - i - 1 #upperBound函数返回的其实就是上面的j值
+>           return numbers
+
+>       def upperBound(self, nums, low, high, key):  #high = len(nums) - 1   key=nums[low] + mid
+>           if(nums[high] <= key):
+>               return high + 1
+>           while(low < high):
+>               mid = low + (high - low) // 2
+>               if(nums[mid] <= key):
+>                   low = mid + 1
+>               else:
+>                   high = mid
+>           return low
+
+`上面额方法只beat 22%，且只用到了binary search而没有其他的方法，discuss中还有结合heap的更快的思路，下次复习时应仔细研究学习`
