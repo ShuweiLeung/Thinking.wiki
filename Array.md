@@ -780,7 +780,7 @@
 >           return numbers
 * 因此，我们采用**二分查找**的方式寻找上面函数中j的值，**下面函数中i、j、low、high、mid均是下标索引**。
 >       def countPairs(self, nums, mid):        #计算差值小于等于mid的pair个数
-            n = len(nums)
+>           n = len(nums)
 >           numbers = 0
 >           for i in range(n):
 >               """
