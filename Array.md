@@ -803,4 +803,6 @@
 >                   high = mid
 >           return low
 
-`上面额方法只beat 22%，且只用到了binary search而没有其他的方法，discuss中还有结合heap的更快的思路，下次复习时应仔细研究学习`
+`上面的方法只beat 22%，且只用到了binary search而没有其他的技巧，discuss中还有结合heap的更快的思路，下次复习时应仔细研究学习`
+
+**110.（4:Hard）Median of Two Sorted Arrays**
