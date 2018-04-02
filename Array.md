@@ -885,4 +885,8 @@
 
 `上面的方法beat 46%，时间复杂度应为O(log(min(m,n)))，下次复习时应参考是否还有其他更快的解法`
 
-**<111>.（126:Hard）Word Ladder II**
+**<111>.（126:Hard）（非常非常难）Word Ladder II**
+参考链接：[分析1](https://www.cnblogs.com/ShaneZhang/p/3748494.html)
+[分析2](https://blog.csdn.net/zhangxiao93/article/details/51504015)
+
+`该题非常难，涉及图算法BFS、DFS，因未复习至此，所以并未做详细考虑，下次复习时需要仔细研究该题`
