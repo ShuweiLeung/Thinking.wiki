@@ -881,6 +881,6 @@
 >       m <= n, i > 0 ==> j = (m+n+1)/2 - i < (m+n+1)/2 <= (2*n+1)/2 <= n
 * So **in situation 《b》 and 《c》, we don’t need to check whether j > 0 and whether j < n**.
 
-* 参考链接：[Discuss中的二分法查找思路](https://leetcode.com/problems/median-of-two-sorted-arrays/discuss/2481/Share-my-O(log(min(mn))-solution-with-explanation)
+参考链接：[Discuss中的二分法查找思路](https://leetcode.com/problems/median-of-two-sorted-arrays/discuss/2481/Share-my-O(log(min(mn))-solution-with-explanation)
 
 `上面的方法beat 46%，时间复杂度应为O(log(min(m,n)))，下次复习时应参考是否还有其他更快的解法`
