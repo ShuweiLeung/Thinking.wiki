@@ -140,5 +140,36 @@
 **<30>.（647:Medium）（非常经典题）Palindromic Substrings**
 * 该题的思路有三种，下面会分别进行阐述
 * 第一种思路（**brute force暴力解法**）：设置两个指针i、j，初始时刻i=0、j=s.length()-1。思路是循环判断字符串区间[i,j]是否为一个回文序列，然后判断[i,j-1]直到[i,i]；然后让i+1，j重置为s.length()-1，依然按照上面的思路进行判断直到i=s.length()-1。（beat 11.56%）
-* 第二种思路（**DP动态规划**）：定义dp[i][j]：若从i到j的字符串为回文，则为真（1），否则为假（0），那么**dp[i][j]为真的前提是：头尾两个字符串相同并且去掉头尾以后的字串也是回文（即dp[i+1][j-1]为真）**，这里面要注意特殊情况，即：**去掉头尾以后为空串或只有单独一个字符，所以如果j-i<3，并且头尾相等，也是回文的**。于是便得出下边的关键DP代码：`s.charAt(i) == s.charAt(j) && (j - i < 3 || dp[i + 1][j - 1]);`
+* 第二种思路（**DP动态规划**）：定义dp[i][j]：若从i到j的字符串为回文，则为真（1），否则为假（0），那么**dp[i][j]为真的前提是：头尾两个字符串相同并且去掉头尾以后的字串也是回文（即dp[i+1][j-1]为真）**，这里面要注意特殊情况，即：**去掉头尾以后为空串或只有单独一个字符，所以如果j-i<3，并且头尾相等，也是回文的**。于是便得出下边的关键DP代码：`s.charAt(i) == s.charAt(j) && (j - i < 3 || dp[i + 1][j - 1]);`（beat 43%）
 * DP实现中需要**注意**：进行for循环时，i需要从s.length()-1开始，直到i=0结束，即i是从后往前进行遍历的，因为在求dp[i][j]的值时需要用到dp[i+1][j-1]的值，例如i=0，j=3，需要判断dp[1][2]的值，但因为i=1的情况还没有遍历，所以i从0往后遍历会出错。
+* 第三种思路（**由回文中心从中心扩大**）：考虑不同的回文中心，然后从中心扩大，求以某个中心来获得的回文个数。通过函数checkPalindrome(s,i,i)判断以当前位置i为中心的**“奇数”长度回文序列个数**，通过函数checkPalindrome(s,i,i+1)判断以(i,j)为中心的**“偶数”长度回文序列个数**。需要**注意**，s字符串的**最后一个字符**没有进行奇数长度的回文检查，但其本身单个字符却是奇数回文序列，所以要在for循环退出后将计数器+1。又因为字符串没有s.length()下标，所以最后一个字符不能进行偶数长度的回文序列检查。该思路的示意图如下：
+
+以字符串“aabaa”为例
+
+First Loop(i=0):
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788789821-300147d3-e98e-4977-83f1-9eb8213a485e-image.png)  奇数回文序列，Palindrome: a (Count=1)
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788808273-fec1dec5-ab5f-44cf-8dbd-eb2780e8d65f-image.png)  偶数回文序列，Palindrome: aa (Count=2)
+
+Second Loop(i=1):
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788845825-881440b8-6dde-4b6f-a864-24fef277069b-image.png)  奇数回文序列，Palindrome: a (Count=3)
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788872992-61fc20cb-0cb2-4179-8f5a-529cbad7a2ec-image.png)  偶数回文序列不存在，Palindrome: No Palindrome
+
+Third Loop(i=2):
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788901208-bf12b13b-ff32-4703-86cf-0bcb54465428-image.png)  奇数回文序列，Palindrome: b,aba,aabaa (Count=6)
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788934464-5cc2c31d-404c-456a-a77d-1432bb0c679b-image.png)  偶数回文序列不存在，Palindrome: No Palindrome
+
+Forth Loop(i=3):
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500788981974-a2d3f30e-0745-4a75-b2c0-940834bd6a84-image.png)  奇数回文序列，Palindrome: a (Count=7)
+
+![](https://discuss.leetcode.com/assets/uploads/files/1500789009507-f38aa5c2-17ac-47db-8fe9-b9bb4ceb1407-image.png)  偶数回文序列，Palindrome: aa (Count=8)
+
+Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1，而字符串最后一个字符也是长度为1的奇数回文序列。
+
+**Answer = 9**
