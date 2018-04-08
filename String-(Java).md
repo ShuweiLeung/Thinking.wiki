@@ -194,3 +194,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 >          if(close < open)	//注意，此处是close < open而不是close < max，从而保证了在添加右括号时当前所有的括号都能匹配
 >              backtrack(list, str+")", open, close+1, max);
 >       }    
+
+**33.（12:Medium）Integer to Roman**
