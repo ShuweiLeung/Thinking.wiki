@@ -180,3 +180,17 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * 最后，通过Hashtable的entrySet()方法快速遍历哈希表，若value列表的大小**大于1**，则将当前的value列表存入结果集中，最后返回结果集即可。（beat 70%）
 
 **32.（22:Medium）Generate Parentheses**
+* 该题一种方法是通过**暴力搜索**，将括号所在位置的所有情况都求解出来，这个过程需要用到**DFS深度搜索**，当我们将左右括号都使用完毕，**最后**再判断当前的括号字符串序列是否匹配，若匹配则加入至结果集中。进行括号匹配判断的函数可以借用第20题（20）的isValid()函数。（beat 10%）
+* **第二种方法**也用到了DFS的思想，不同的是，**通过一个巧妙的技巧保证了字符串序列生成过程中左右括号的匹配**。因为**该题只涉及到小括号**，所以该题的括号匹配问题并没有之前的第20题（20）那么复杂，我们只需要**保证当前右括号的数量永远小于或等于当前左括号的数量即可**。用代码阐述该思想比较易懂，参考如下：
+>       public void backtrack(List<String> list, String str, int open, int close, int max){
+>       //open是当前使用的左括号数量，close是当前使用的右括号数量，max是左右括号可使用的最大数量
+>          if(str.length() == max*2){	//所有括号都已经用尽
+>              list.add(str);
+>              return;
+>          }
+>       
+>          if(open < max)
+>              backtrack(list, str+"(", open+1, close, max);	//学习递归传递字符串的方式
+>          if(close < open)	//注意，此处是close < open而不是close < max，从而保证了在添加右括号时当前所有的括号都能匹配
+>              backtrack(list, str+")", open, close+1, max);
+>       }    
