@@ -218,3 +218,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 **37.（17:Medium）Letter Combinations of a Phone Number**
 * 该题需要用到**DFS（Backtracking）的思想**，至于为什么想到DFS，正如在Array类问题中总结出的规律，**当for循环层数不确定时，我们就可以用DFS方法**。在本题中，产生的字符串序列长度和digits字符串长度应该相同，而**digits的长度是不确定的**，所以我们使用DFS搜索，**搜索深度正是digits字符串的长度**。
 * **注意**：电话键盘上的0和1两个按键不对应任何字母，而7和9按键分别对应4个字母。为了在dfs过程中方便获取键盘上的字母，需建立一个二维数组“**String[][] map = {{}, {}, {"a","b","c"}, {"d","e","f"}, {"g","h","i"}, {"j","k","l"}, {"m","n","o"}, {"p","q","r","s"}, {"t","u","v"}, {"w","x","y","z"}}**”。可以发现，该数组的0下标和1下标均没有任何内容，恰好对应了0键和1键。而在dfs递归过程中，depth的值恰好是当前应该处理的digits字符串中按键字符的下标，当depth=digits.length()时，递归结束，保存当前搜索路径至结果集中并退出。（beat 76%）
+
+**38.（767:Medium）Reorganize String**
