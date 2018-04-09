@@ -204,4 +204,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 `上面的方法beat 35%，Discuss中应该还有速度更快的解法，下次复习时再研究`
 
-**35.（583:Medium）Delete Operation for Two Strings**
+**<35>.（583:Medium）（非常非常经典题）Delete Operation for Two Strings**
+* 该题用**DP动态规划思想**来进行求解。定义一个二维的dp数组(二维长度是[word1.length()+1][word2.length()+1])，其中dp[i][j]表示word1的前i个字符和word2的前j个字符组成的两个单词的**最长公共子序列的长度**。注意：dp[i][j]表示word1的**前i个**字符和word2的**前j个字符**的最长公共子序列长度，所以**当求解dp[i][j]时，实际进行的是“字符串下标”为“i-1”和“j-1”位置的字符比较**。
+* 首先来**考虑dp[i][j]和dp[i-1][j-1]之间的关系**，我们可以发现，**如果当前的两个字符word1[i-1]和word2[j-1]“相等”**，那么dp[i][j] = dp[i-1][j-1] + 1，因为最长相同子序列又多了一个相同的字符，所以长度加1。那么**如果word1[i-1]和word2[j-1]两个字符“不相等”**呢，我们并不是直接将dp[i-1][j-1]赋值给dp[i][j]，因为**与dp[i][j]相邻的状态不是dp[i-1][j-1]，而是dp[i][j-1]和dp[i-1][j]**，所以我们会取dp[i][j-1]和dp[i-1][j]中的较大者（这两个变量在求解dp[i][j]时已经求出）。最后dp[word1.length()][word2.length()]就是两字符串的最长公共子序列的长度。
+* 因为dp数组的二维长度是[word1.length()+1][word2.length()+1]，所以对dp[i][j]，当i或j有一个为0时，代表比较的两个字符串中有一个是空串，所以此时的数组变量应设为0，即**if(i == 0 || j == 0) dp[i][j] = 0**。
