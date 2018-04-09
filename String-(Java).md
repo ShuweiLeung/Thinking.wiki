@@ -213,3 +213,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 ### 对于这种玩字符串，并且是求“极值”的问题，十有八九都是用DP来解的，曾经有网友问博主，如何确定什么时候用greedy，什么时候用DP？其实博主也不太清楚，感觉DP要更tricky一些，而且出现的概率大，所以博主一般会先考虑DP，如果实在想不出“递推公式”，那么就想想greedy能做不。
 
 **36.（49:Medium）Group Anagrams**
+* 该题使用**Hashtable结构**，key为anagrams字母的排序字符串，value是由相同字母组成的单词集合。因为输入的字符串数组中，含有anagrams，所以对于相同的anagrams，它们的字母是相同的且数量一致，那么我们通过将当前单词的字母按升序排列并再转化成字符串，便可以当成相同系列的anagrams的key键，标识一个集合。最后用entry遍历Hashtable获得结果集返回即可。
+
