@@ -243,3 +243,34 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * **注意**：该题开始时，需要通过**HashMap**统计各个字符的频数，key为字符，value为频数。我们可以通过HashMap的API接口`getOrDefault（c，0）`函数，来获得字符c的对应频数，当c不在map中时，该函数返回0，若存在则返回对应的实际频数。
 
 参考链接：[浅谈堆以及java优先队列的详细使用](https://blog.csdn.net/cquzhengdayday/article/details/72514900)
+
+**<39>.??????（809:Medium）Expressive Words**
+* 没看懂题意
+
+**<40>.（522:Medium）（非常经典题）Longest Uncommon Subsequence II**
+* 该题的思路是：首先根据字符串长度值将字符串数组进行降序排列（需要设置一个比较器），如果字符串数组中没有重复的元素，那么最长的字符串一定就是longest uncommon subsequence，但如果输入的字符串数组中存在重复元素且最长字符串也是重复的，那么我们就需要检查其他的次长的字符串。但长度较短的字符串可能是其他长串的**子序列subsequence**（注意不是子串，二者有区别）。所以，**当我们扫描到的某个字符串既没有重复且不是某个长串的子序列，那该串便是最长非公共子序列**。接下来分析一下实现过程中的几个**关键步骤**：
+* 如何**按照指定策略排列字符串数组**：设置一个**比较器**，代码如下：
+>       Arrays.sort(strs, new Comparator<String>() {		//自定义了一个比较器，按字符串长度将字符串数组排序
+>            public int compare(String o1, String o2) {
+>                  return o2.length() - o1.length();
+>            }
+>       });
+* 如何获取有重复的字符串：设置两个**set**集合，代码如下：
+>       private Set<String> getDuplicates(String[] strs) {	//获取有重复串的字符串集合
+>            Set<String> set = new HashSet<String>();
+>            Set<String> duplicates = new HashSet<String>();
+>            for(String s : strs) {
+>                if(set.contains(s)) duplicates.add(s);
+>                set.add(s);
+>            }
+>            return duplicates;
+>       }
+* 如何判断串b是否为串a的**子序列**：**b串是参照物**，当a串中有字符和b串匹配时，指向b串的j指针才+1，指向a的i指针元素不论是否与j指针当前元素匹配，都+1，代码如下：
+>       public boolean isSubsequence(String a, String b) {		//判断字符串b是否为字符串a的“子序列”
+>            int i = 0, j = 0;
+>            while(i < a.length() && j < b.length()) {
+>                if(a.charAt(i) == b.charAt(j)) j++;	//b串是参照物，当a串中有字符和b串匹配时，指向b串的j指针才+1
+>                   i++;
+>            }
+>            return j == b.length();
+>       }
