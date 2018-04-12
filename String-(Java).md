@@ -313,7 +313,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 `上面自己的思路是正确的，但可能是数据结构使用并不恰当只beat 13%，下次复习时应参考discuss看看更高效的实现方法，且乘法除了上面的思路应还有更快的计算方式`
 
 **47.（43:Medium）Multiply Strings**
-* 首先需要理解，**什么是zigZag？**简单解释一下，就是把字符串原顺序012345……按下图所示排列：
+* 首先需要理解，**什么是zigZag?**简单解释一下，就是把字符串原顺序012345……按下图所示排列：
 
 ![zigZag示意图](https://img-blog.csdn.net/20141026161841654?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGppYWJpbg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
 
