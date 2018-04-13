@@ -372,3 +372,16 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * **注意**：1.以"."进行字符串的分割时，因'.'在正则表达式中有特殊含义，所以**需要使用转义字符，split("\\.")**  2.version1="1.2" version2="1.2.0"则version1=version2；若version1="1.2" version2="1.2.1"，则version1<version2
 
 `上面的思路未看discuss，beat 66%，下次复习时可以参照discuss学习一下新思路`
+
+**53.（468:Medium）Validate IP Address**
+* 说一下自己的思路（beat 26%）:首先**根据输入串中含有的是“.”还是“:”将输入地址预判为IPV4还是IPV6地址**。
+* **IPV4地址**：1.IPV4只有4个分段 2.IPV4地址中不能含有除数字及'.'外的其他字符,这个判断要放在int值解析前 3.IPV4每一个分段都必须有值 4.IPV4没有前导零,但192.0.0.1允许 5.IPV4每个分段的值为[0,255]且每个分段的长度最大为3
+* **IPV6地址**：1.IPV6只有8个分段 2.IPV6地址中不能含有除':'、0-9、A-F外的其它字符 3.IPV6每一个分段最长只有4位 4.不允许出现AB23:0000:87FA简化为AB23::87FA的情况
+* 通过以上所有判断的地址才是合理的地址。这里通过**正则表达式**来判断输入字符串是否含有除合理字符外的其它字符，即看删去其它字符后与原字符串相比是否有变化，代码如下：
+>       String replacedStr = IP.replaceAll("[^.0-9]","");     //将所有非'.'和数字字符以外的字符用空字符代替（即是删去），看是否存在其他不允许的字符
+>       if(IP.compareTo(replacedStr) != 0)		
+>             return "Neither";
+
+>       String replacedStr = IP.replaceAll("[^:0-9A-F]","");			//将所有非':'、数字字符、A-F字母以外的字符用空字符代替（即是删去），看是否存在其他不允许的字符
+>       if(IP.compareTo(replacedStr) != 0)		
+>             return "Neither";
