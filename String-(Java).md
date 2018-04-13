@@ -363,3 +363,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * Once we parse one line (source[i]), then if the mode is off, we add the currently generated line (StringBuilder) to the result and repeat for source[i + 1].
 
 * We need to be careful not to insert empty lines in the result.
+
+`以上实现思路直接参考discuss高票答案，beat 100%，下次复习时需要再看`
