@@ -385,3 +385,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 >       String replacedStr = IP.replaceAll("[^:0-9A-F]","");			//将所有非':'、数字字符、A-F字母以外的字符用空字符代替（即是删去），看是否存在其他不允许的字符
 >       if(IP.compareTo(replacedStr) != 0)		
 >             return "Neither";
+
+`上面自己的思路只beat 20%+，下次复习时应参考discuss学习更高效解法`
