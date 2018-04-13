@@ -365,3 +365,8 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * We need to be careful not to insert empty lines in the result.
 
 `以上实现思路直接参考discuss高票答案，beat 100%，下次复习时需要再看`
+
+**52.（165:Medium）Compare Version Numbers**
+* 该题需要比较的就是版本号的大小，因为版本号可能会出现类似“1.2.1”的情况，所以我们无法用Float.valueOf()函数将版本号转化为浮点数。
+* 这里采用的方法是使用**split()函数**，将输入的字符串版本号根据"."分成两个字符串数组。然后从数组最左面开始向右扫描，每次比较相同位置的int型数值大小，若相同位置的两个数相等则将数组的下标索引+1继续下一个位置的比较，否则根据大小值返回1或-1。当两个版本数组长度不等时，我们需要继续扫描长度较大的数组的剩余位置数，若剩余位置存在大于0的数，则该较长数组对应的版本号较大，否则两个版本值相等。
+* **注意**：1.以"."进行字符串的分割时，因'.'在正则表达式中有特殊含义，所以**需要使用转义字符，split("\\.")**  2.version1="1.2" version2="1.2.0"则version1=version2；若version1="1.2" version2="1.2.1"，则version1<version2
