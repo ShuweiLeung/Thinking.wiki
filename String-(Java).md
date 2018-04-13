@@ -344,3 +344,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * 最后，再逐个取出栈中元素（即已保存的路径名），用'/'分隔并连接起来，不过要注意顺序。注意输入的路径可能是"/abc"，即最后一个字符不是'/'的情况，所以需要注意边界处理。
 
 `上面的思路时间复杂度：O(n)，空间复杂度：O(n)，beat 96.22%`
+
+**49.（5:Medium）Longest Palindromic Substring**
