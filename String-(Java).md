@@ -353,3 +353,13 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * 该题一种解决思路如下：为了保证字符元素不重复，一定要设置一个set集合存储当前扫描的目标串字符，然后设置一个StringBuilder容器存储当前扫描的目标串，那么**扫描的策略**是：**若当前扫描的字符出现重复时**，如："zxcabca"，我们在StringBuilder容器和set集合中删去从当前扫描串起始位置到扫描指针i所指的字符第一次出现的位置中间所有的字符，删除后的串为"bca"，然后重新开始添加后续的扫描字符；**若当前扫描的字符没有出现重复时**，如已扫描"abcd"，下一个待扫描字符是'e'，那我们将新字符添加进StringBuilder容器和set集合中，并更新最大长度变量maxLen，最后扫描结束返回该值即可。
 
 `上面的思路未参考discuss，只beat 22%，下次复习时再研究学习更高效的解法`
+
+**51.（722:Medium）Remove Comments**
+* We only need to check for two things:
+1. If we see ‘//’ we stop reading the current line, and add whatever characters we have seen to the result.
+2. If we see ‘/*’ then we start the multiline comment mode and we keep on ignoring characters until we see ‘*/’.
+3. If the current character is neither of the above two and the multiline comment mode is off, then we add that character to the current line.
+
+* Once we parse one line (source[i]), then if the mode is off, we add the currently generated line (StringBuilder) to the result and repeat for source[i + 1].
+
+* We need to be careful not to insert empty lines in the result.
