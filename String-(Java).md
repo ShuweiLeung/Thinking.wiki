@@ -416,7 +416,13 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 `该题题干未看懂，且实现代码特别长，等下次有时间再做`
 
 **58.（632:Medium）（非常经典题）Smallest Range**
-* 该题只能想到brute force的解决方法，没有其他思路，以下陈述参考discuss和网上播客结合自己想法给出：
-* **Brute force** 就是枚举了，每个数组都取出一个数，然后用一个范围包括这些数，在枚举过程中记录最小的range就OK。一种高效的解法是借助**优先队列**，从每个数组中取出一个放到一个最小堆，用一个范围包括这些数字就是一个合理的range了，每次就从抽出来的数中拿出最小的那个数，然后再加入在那个数组里面后面的那个数，当加不了时就代表循环的结束，在这个过程中收集range最小的答案。**注意**：因为`the range [a,b] is smaller than range [c,d] if b-a < d-c or a < c if b-a == d-c`， 我们关注后一种情况，a<c if b-a == d-c，那么[a,b]也小于[c,d]，所以我们每次从优先队列中取出的都是**最小**的那个数。其他具体实现细节参看代码实现及对应注释。（beat 83%）
+* 该题自己只能想到brute force的解决方法，没有其他思路，以下陈述参考discuss和网上博客结合自己想法给出：
+* **Brute force** 就是枚举了，每个数组都取出一个数，然后用一个范围包括这些数，在枚举过程中记录最小的range就OK。一种**高效的解法**是借助**优先队列**，从每个数组中取出一个放到一个最小堆，用一个范围包括这些数字就是一个合理的range了，每次就从抽出来的数中拿出最小的那个数，然后再加入在那个数组里面后面的那个数，当加不了时就代表循环的结束，在这个过程中收集range最小的答案。**注意**：因为`the range [a,b] is smaller than range [c,d] if b-a < d-c or a < c if b-a == d-c`， 我们关注后一种情况，a<c if b-a == d-c，那么[a,b]也小于[c,d]，所以我们每次从优先队列中取出的都是**最小**的那个数。其他具体实现细节参看代码实现及对应注释。（beat 83%）
 
 `该题除了优先队列的思想，还可以借助滑动窗口、hashtable等思想，下次复习时应参考discuss学习`
+
+**59.（761:Medium）Special Binary String**
+* 题目中对于**Special binary string 的定义**实际上是这样的：
+1. 字符串0和1出现的次数相等
+2. 非常关键，字符串开始一定是以1开头，且前缀1出现的次数至少与0出现的次数相等。比如”11100100”是special binary string，因为1出现的次数始终大于等于0。
+* 因为是连续两个special binary string位置的交换，所以我们可以遍历S的每个位置，求出每个位置可能的special binary string，接着交换任意两个连续位置的special binary string，取lexicographically最大的。不过这还不算完，**注意**：At the end of any number of moves，所以还需要迭代一波，直到max不再变化为止，即找到了最大值。
