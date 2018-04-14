@@ -405,3 +405,6 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 **55.（151:Medium）Reverse Words in a String**
 * **不知道该题想要强调什么知识**，用String字符串的trim()方法可以除去输入字符串的前导和末尾的空白，然后用split(" ")方法以" "单个空白字符串作为分隔符将字符串分组，从后往前遍历分组，若某个分组的长度为0（空字符串）或含有“ ”则跳过，若是单词则加入StringBuilder容器中，最后返回StringBuilder的字符串结果即可。（beat 88%）
+
+**56.（8:Medium）String to Integer (atoi)**
+* 该题按照题目给出的提示进行编写实现即可。首先用trim()方法去掉输入字符串首尾的空白，然后判断输入串的正负号，接着读取最前侧的整数值，若没有超出int的表示范围则返回原值，若超出就根据正负号返回int的上下限值。（beat 26%）
