@@ -421,8 +421,10 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 `该题除了优先队列的思想，还可以借助滑动窗口、hashtable等思想，下次复习时应参考discuss学习`
 
-**59.（761:Medium）Special Binary String**
+**59.（761:Medium）（非常经典题）Special Binary String**
 * 题目中对于**Special binary string 的定义**实际上是这样的：
 1. 字符串0和1出现的次数相等
 2. 非常关键，字符串开始一定是以1开头，且前缀1出现的次数至少与0出现的次数相等。比如”11100100”是special binary string，因为1出现的次数始终大于等于0。
 * 因为是连续两个special binary string位置的交换，所以我们可以遍历S的每个位置，求出每个位置可能的special binary string，接着交换任意两个连续位置的special binary string，取lexicographically最大的。不过这还不算完，**注意**：At the end of any number of moves，所以还需要迭代一波，直到max不再变化为止，即找到了最大值。
+
+`上面的方法其实是最简单最粗鲁的方法，并没有使用任何方法或者技巧，只beat 11%，下次复习时应参考discuss中高票答案，有子结构遍历、将字符串看作山峰等思想可以学习研究`
