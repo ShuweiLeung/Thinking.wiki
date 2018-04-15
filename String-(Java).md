@@ -475,3 +475,5 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 1. We don’t match those two characters, which means that it still has original number of distinct subsequences, so dp[i][j] = dp[i-1][j].（这种情况我们当作s[i-1]与t[j-1]不相等，即不计入不保留当前的s[i-1]）
 2. We match those two characters, in this way. dp[i][j] = dp[i-1][j-1].（这种情况保留计入s[i-1]，例如s="ab",t="ab"，那么此时"ab"包含一个"ab"，而"a"也只包含一个"a"，所以dp[i][j]=dp[i-1][j-1]）
 Thus, including both two case, dp[i][j] = dp[i-1][j] + dp[i-1][j-1]
+
+`该题当s[i-1]=t[i-1]时，处理的思路比较绕，下次复习时应该再仔细思考并与同学进行讨论`
