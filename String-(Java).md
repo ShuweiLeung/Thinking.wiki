@@ -446,18 +446,18 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 参考链接：[参考的视频教学](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-730-count-different-palindromic-subsequences/)
 
-**61.（72:Medium）（非常经典题）Edit Distance**
-* 该题使用**动态规划DP**进行解答（最值问题，比较典型的应用），该题也是DP问题相关讲解中的一道**经典题目**。
-* 我们定义dp[i][j]为使word1的前i个字符word1[0..i-1]和word2的前j个字符word2[0..j-1]相等的最少步数。
+**<61>.（72:Medium）（非常经典题）Edit Distance**
+* 该题使用**动态规划DP**进行解答（**最值问题，比较典型的应用**），该题也是DP问题相关讲解中的一道**经典题目**。
+* 我们定义dp[i][j]为使word1的**前i个字符**word1[0..i-1]和word2的**前j个字符**word2[0..j-1]相等的最少步数。
 * 动态规划的**base case**是dp[i][0] = i; dp[0][j] = j.也就是说，word1[0..i - 1] 转化为 "" 需要至少i步 (deletions)。更一般的情况是我们如何将word1[0..i - 1]转化为word2[0..j - 1]，假设我们已知将word1[0..i - 2]转化为word2[0..j - 2]的方法，即已知dp[i - 1][j - 1]，接下来我们考虑word1[i-1]和word2[j-1]的情况
 1. **当word1[i-1] = word2[j-1]时**，dp[i][j] = dp[i - 1][j - 1]，我们不必在dp[i - 1][j - 1]的基础上做任何操作
 2. **当word1[i-1] != word2[j-1]时**，我们需要分一下三种情况进行讨论：
 
-      (1). _Replace_ word1[i - 1] by word2[j - 1] (dp[i][j] = dp[i - 1][j - 1] + 1 (for replacement));
+      (1). “_Replace_” word1[i - 1] by word2[j - 1] (dp[i][j] = dp[i - 1][j - 1] + 1 (for replacement));
 
-      (2). _Delete_ word1[i - 1] and word1[0..i - 2] = word2[0..j - 1] (dp[i][j] = dp[i - 1][j] + 1 (for deletion));该情况较难理解，可以认为我们删除了word1[i-1]元素后，设法使word1[0..i-2]转化为word2[0..j-1]。
+      (2). “_Delete_” word1[i - 1] and word1[0..i - 2] = word2[0..j - 1] (dp[i][j] = dp[i - 1][j] + 1 (for deletion));该情况较难理解，可以认为我们删除了word1[i-1]元素后，设法使word1[0..i-2]转化为word2[0..j-1]。
 
-      (3). _Insert_ word2[j - 1] to word1[0..i - 1] and word1[0..i - 1] + word2[j - 1] = word2[0..j - 1] (dp[i][j] = dp[i][j - 1] + 1 (for insertion)). 这种情况也可以理解为，我们在word1[i-1]后插入了一个word2[j-1]元素后，只需要设法使word1[0 ..i-1]转化为word2[0..j-2]即可。
+      (3). “_Insert_” word2[j - 1] to word1[0..i - 1] and word1[0..i - 1] + word2[j - 1] = word2[0..j - 1] (dp[i][j] = dp[i][j - 1] + 1 (for insertion)). 这种情况也可以理解为，我们在word1[i-1]后插入了一个word2[j-1]元素后，只需要设法使word1[0 ..i-1]转化为word2[0..j-2]即可。
 * 总结起来，**DP方法的递推式**为：
 1. dp[i][0] = i;
 2. dp[0][j] = j;
