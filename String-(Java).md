@@ -468,6 +468,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 4. dp[i][j] = min(dp[i - 1][j - 1] + 1, dp[i - 1][j] + 1, dp[i][j - 1] + 1), otherwise.
 
 **<62>.（115:Medium）（非常经典题）Distinct Subsequences**
+
 _“When you see string problem that is about subsequence or matching, dynamic programming method should come to your mind naturally. ”_
 
 * 使用**DP动态规划思想**，设置动态规划数组dp[i][j]，表示S串中**从开始位置到第i位置**与T串**从开始位置到第j位置**匹配的子序列的个数。如果S串为空，那么dp[0][j]都是0；如果T串为空，那么dp[i][j]都是1，因为空串为是任何字符串的字串。
