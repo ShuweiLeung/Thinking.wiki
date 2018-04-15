@@ -2,6 +2,9 @@
 
 ***
 
+###  “When you see string problem that is about subsequence or matching, dynamic programming method should come to your mind naturally. ”
+***
+
 **1.（657:Easy）Judge Route Circle**
 * 该题是第一道使用Java来实现的题目，发现对Java的使用目前很生疏，需要勤加练习。
 * 第一次看到该题时，发现题目与“括号匹配问题非常相似”，区别在于括号匹配中，“{[}]”的字符不符合要求，但本题里“RLRL”却是符合题意的解，因此，我们**不需要使用“堆栈”数据结构，只需要遍历一次字符串，统计R、L、U、D的字符数量，最后比较R=L，U=D是否相等即可**。
@@ -451,7 +454,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * 我们定义dp[i][j]为使word1的**前i个字符**word1[0..i-1]和word2的**前j个字符**word2[0..j-1]相等的最少步数。
 * 动态规划的**base case**是dp[i][0] = i; dp[0][j] = j.也就是说，word1[0..i - 1] 转化为 "" 需要至少i步 (deletions)。更一般的情况是我们如何将word1[0..i - 1]转化为word2[0..j - 1]，假设我们已知将word1[0..i - 2]转化为word2[0..j - 2]的方法，即已知dp[i - 1][j - 1]，接下来我们考虑word1[i-1]和word2[j-1]的情况
 1. **当word1[i-1] = word2[j-1]时**，dp[i][j] = dp[i - 1][j - 1]，我们不必在dp[i - 1][j - 1]的基础上做任何操作
-2. **当word1[i-1] != word2[j-1]时**，我们需要分一下三种情况进行讨论：
+2. **当word1[i-1] != word2[j-1]时**，我们需要分以下三种情况进行讨论：
 
       (1). “_Replace_” word1[i - 1] by word2[j - 1] (dp[i][j] = dp[i - 1][j - 1] + 1 (for replacement));
 
@@ -463,3 +466,12 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 2. dp[0][j] = j;
 3. dp[i][j] = dp[i - 1][j - 1], if word1[i - 1] = word2[j - 1];
 4. dp[i][j] = min(dp[i - 1][j - 1] + 1, dp[i - 1][j] + 1, dp[i][j - 1] + 1), otherwise.
+
+**<62>.（115:Medium）（非常经典题）Distinct Subsequences**
+* 使用**DP动态规划思想**，设置动态规划数组dp[i][j]，表示S串中**从开始位置到第i位置**与T串**从开始位置到第j位置**匹配的子序列的个数。如果S串为空，那么dp[0][j]都是0；如果T串为空，那么dp[i][j]都是1，因为空串为是任何字符串的字串。
+* dp[i][j] = dp[i-1][j] **when s[i-1] != t[j-1]** or dp[i][j] = dp[i-1][j] + dp[i-1][j-1] **when s[i-1] == t[j-1]**,We first keep in mind that **s is the longer string** [0, i-1], **t is the shorter substring** [0, j-1]. We can assume **t is fixed**, and **s is increasing in character one by one** (this is the key point).
+* The first case is easy to catch. When the new character in s,** s[i-1], is not equal with the head char in t, t[j-1]**, we can no longer increment the number of distinct subsequences, it is the same as the situation before incrementing the s, so dp[i][j] = dp[i-1][j].
+* However, when the new incrementing character in s, **s[i-1] is equal with t[j-1]**, which contains two case:
+1. We don’t match those two characters, which means that it still has original number of distinct subsequences, so dp[i][j] = dp[i-1][j].（这种情况我们当作s[i-1]与t[j-1]不相等，即不计入不保留当前的s[i-1]）
+2. We match those two characters, in this way. dp[i][j] = dp[i-1][j-1].（这种情况保留计入s[i-1]，例如s="ab",t="ab"，那么此时"ab"包含一个"ab"，而"a"也只包含一个"a"，所以dp[i][j]=dp[i-1][j-1]）
+Thus, including both two case, dp[i][j] = dp[i-1][j] + dp[i-1][j-1]
