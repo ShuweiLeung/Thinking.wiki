@@ -429,4 +429,19 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 `上面的方法其实是最简单最粗鲁的方法，并没有使用任何方法或者技巧，只beat 11%，下次复习时应参考discuss中高票答案，有子结构遍历、将字符串看作山峰等思想可以学习研究`
 
-**60.（730:Medium）Count Different Palindromic Subsequences**
+**<60>.（730:Medium）（非常经典题）Count Different Palindromic Subsequences**
+* 该题可以使用**递归调用**或**DP动态规划**思想来解决。
+* 对于**子字符串s[i~j]**，可以根据首尾元素分为两种情况进行讨论：**s[i]!=s[j]** 或者 **s[i]==s[j]**。我们将s[i~j]的子序列回文个数设为count(i,j)。
+* **当s[i]!=s[j]时**：count(i,j)=count(i,j-1)+count(i+1,j)-count(i+1,j-1)。（**可以理解为两个相交的集合求并，需要去重**）
+* **当s[i]==s[j]时**：
+1. 如果s[i](或s[j])在s[i+1~j-1]中没有出现，那么count(i,j)=2*count(i+1,j-1)+2（乘2是因为在s[i+1~j-1]的所有回文子序列左右两侧各加上s[i]、s[j]会构成新的回文序列，而加2是因为s[i]、s[i]s[j]也是两个单独的回文序列）。
+2. 如果s[i](或s[j])在s[i+1~j-1]中只出现过1次，那么count(i,j)=2*count(i+1,j-1)+1（加1是因为s[i]在求s[i+1~j-1]的所有回文子序列过程中已经计算过，所以只需要加上s[i]s[j]这一个单独的回文序列即可）
+3. 如果s[i](或s[j])在s[i+1~j-1]中出现过2次及以上，那么我们需要找到s[i]在s[i+1~j-1]第一次出现和第最后一次出现的位置l、r，那么count(i,j)=2*count(i+1,j-1)-count(l+1,r-1)（因为s[l]、s[r]已经对s[l+1~r-1]的所有回文子序列进行了一次包裹，所以需减去s[i]、s[j]对s[l+1~r-1]的所有回文子序列包裹的重复部分）
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/11/730-ep114-1.png)
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/11/730-ep114-2.png)
+
+* 上面是递归调用的表示及示意图，**DP动态规划的思路与递归调用相同**，只不过需要注意从哪开始建立动态规划的base case，即如何**保证在计算上层dp值时，底层的dp值一定已经被计算完成**。采用的思路是：从len=1即长度为1的子字符串开始，我们从i=0到i=n-1进行计算，然后长度逐渐增长直至len=n。
+
+参考链接：[参考的视频教学](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-730-count-different-palindromic-subsequences/)
