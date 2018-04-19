@@ -485,6 +485,9 @@ Thus, including both two case, dp[i][j] = dp[i-1][j] + dp[i-1][j-1]
 
 **<63>.（87:Medium）（非常经典题）Scramble String** ++++
 * 该题有两种解法，一种是**Recursive call递归调用(相当于暴力解法)**，另一种是**DP动态规划解法**。
-* 以**递归调用**为例，其实也是**暴力遍历**，把s1，s2分别分成两部分，判断s1的两部分和s2的两部分是否分别可以交换相等。简单的说，就是s1和s2是scramble的话，那么必然存在一个在s1上的长度l1，将s1分成s11和s12两段，同样有s21和s22.那么要么s11和s21是scramble的并且s12和s22是scramble的；要么s11和s22是scramble的并且s12和s21是scramble的。所以我们用for循环来寻找合适的划分，并且递归调用之。
+* 以**递归调用**为例，其实也是**暴力遍历**，把s1，s2分别分成两部分，判断s1的两部分和s2的两部分是否分别可以交换相等。简单的说，就是s1和s2是scramble的话，那么必然存在一个在s1上的长度l1，将s1分成s11和s12两段，同样有s21和s22.那么要么s11和s21是scramble的并且s12和s22是scramble的；要么s11和s22是scramble的并且s12和s21是scramble的。所以我们用for循环来寻找合适的划分，并且递归调用之。（beat 96%）
 
 `该题还有DP的解法，但做题时没有参考，下次复习时应仔细学习研究discuss中dp的思路`
+
+**64.（591:Medium）（非常经典题）Tag Validator** ++++
+* 按照题目中标签规则进行实现，利用两个String函数**startsWith()**和**indexOf()**来求起始和结束标签。具体的解法及思路参看代码实现和相关注释。（beat 85%）
