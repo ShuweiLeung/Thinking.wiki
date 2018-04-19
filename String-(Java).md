@@ -492,7 +492,7 @@ Thus, including both two case, dp[i][j] = dp[i-1][j] + dp[i-1][j-1]
 **64.（591:Hard）（非常经典题）Tag Validator** ++++
 * 按照题目中标签规则进行实现，利用两个String函数**startsWith()**和**indexOf()**来求起始和结束标签。具体的解法及思路参看代码实现和相关注释。（beat 85%）
 
-**65.（336:Hard）（非常经典题）Palindrome Pairs** ++++
+**<65>.（336:Hard）（非常经典题）Palindrome Pairs** ++++
 * 该题有很多思路，这里以**Hashmap哈希表查找**的思路为例（beat 85%）。**brute force暴力解法会被OJ判为“超时”**，这也是该题被归为hard类的可能原因。
 
 总共可分为**四种**情况：
@@ -517,3 +517,5 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 * **为了方便对可能的匹配串进行直接的查找，使用哈希表的“一次存取”性质**，假如“abc”串存在，则返回“abc”串的下标索引，否则为空说明不存在可连接为回文序列的另一个子串。
 
 `该题除了hash表以外，还有trie结构、set集合可解决该问题，下次复习时应参考discuss研究学习`
+
+**<66>.（76:Hard）（非常经典题）Minimum Window Substring** ++++
