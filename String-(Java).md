@@ -473,7 +473,7 @@ _“When you see string problem that is about subsequence or matching, dynamic p
 
 * 使用**DP动态规划思想**，设置动态规划数组dp[i][j]，表示S串中**从开始位置到第i位置**与T串**从开始位置到第j位置**匹配的子序列的个数。如果S串为空，那么dp[0][j]都是0；如果T串为空，那么dp[i][j]都是1，因为空串为是任何字符串的字串。
 * dp[i][j] = dp[i-1][j] **when s[i-1] != t[j-1]** or dp[i][j] = dp[i-1][j] + dp[i-1][j-1] **when s[i-1] == t[j-1]**,We first keep in mind that **s is the longer string** [0, i-1], **t is the shorter substring** [0, j-1]. We can assume **t is fixed**, and **s is increasing in character one by one** (this is the key point).
-* The first case is easy to catch. When the new character in s,** s[i-1], is not equal with the head char in t, t[j-1]**, we can no longer increment the number of distinct subsequences, it is the same as the situation before incrementing the s, so dp[i][j] = dp[i-1][j].
+* The first case is easy to catch. When the new character in s, **s[i-1], is not equal with the head char in t, t[j-1]**, we can no longer increment the number of distinct subsequences, it is the same as the situation before incrementing the s, so dp[i][j] = dp[i-1][j].
 * However, when the new incrementing character in s, **s[i-1] is equal with t[j-1]**, which contains two case:
 1. We don’t match those two characters, which means that it still has original number of distinct subsequences, so dp[i][j] = dp[i-1][j].（这种情况我们当作s[i-1]与t[j-1]不相等，即不计入不保留当前的s[i-1]）
 2. We match those two characters, in this way. dp[i][j] = dp[i-1][j-1].（这种情况保留计入s[i-1]，例如s="ab",t="ab"，那么此时"ab"包含一个"ab"，而"a"也只包含一个"a"，所以dp[i][j]=dp[i-1][j-1]）
