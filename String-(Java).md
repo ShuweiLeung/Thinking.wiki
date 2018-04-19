@@ -418,13 +418,13 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 `该题题干未看懂，且实现代码特别长，等下次有时间再做`
 
-**58.（632:Medium）（非常经典题）Smallest Range**
+**58.（632:Hard）（非常经典题）Smallest Range**
 * 该题自己只能想到brute force的解决方法，没有其他思路，以下陈述参考discuss和网上博客结合自己想法给出：
 * **Brute force** 就是枚举了，每个数组都取出一个数，然后用一个范围包括这些数，在枚举过程中记录最小的range就OK。一种**高效的解法**是借助**优先队列**，从每个数组中取出一个放到一个最小堆，用一个范围包括这些数字就是一个合理的range了，每次就从抽出来的数中拿出最小的那个数，然后再加入在那个数组里面后面的那个数，当加不了时就代表循环的结束，在这个过程中收集range最小的答案。**注意**：因为`the range [a,b] is smaller than range [c,d] if b-a < d-c or a < c if b-a == d-c`， 我们关注后一种情况，a<c if b-a == d-c，那么[a,b]也小于[c,d]，所以我们每次从优先队列中取出的都是**最小**的那个数。其他具体实现细节参看代码实现及对应注释。（beat 83%）
 
 `该题除了优先队列的思想，还可以借助滑动窗口、hashtable等思想，下次复习时应参考discuss学习`
 
-**59.（761:Medium）（该题未看懂高级思想方法）Special Binary String**
+**59.（761:Hard）（该题未看懂高级思想方法）Special Binary String**
 * 题目中对于**Special binary string 的定义**实际上是这样的：
 1. 字符串0和1出现的次数相等
 2. 非常关键，字符串开始一定是以1开头，且前缀1出现的次数至少与0出现的次数相等。比如”11100100”是special binary string，因为1出现的次数始终大于等于0。
@@ -432,7 +432,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 `上面的方法其实是最简单最粗鲁的方法，并没有使用任何方法或者技巧，只beat 11%，下次复习时应参考discuss中高票答案，有子结构遍历、将字符串看作山峰等思想可以学习研究`
 
-**<60>.（730:Medium）（非常经典题）Count Different Palindromic Subsequences**
+**<60>.（730:Hard）（非常经典题）Count Different Palindromic Subsequences**
 * 该题可以使用**递归调用**或**DP动态规划**思想来解决。
 * 对于**子字符串s[i~j]**，可以根据首尾元素分为两种情况进行讨论：**s[i]!=s[j]** 或者 **s[i]==s[j]**。我们将s[i~j]的子序列回文个数设为count(i,j)。
 * **当s[i]!=s[j]时**：count(i,j)=count(i,j-1)+count(i+1,j)-count(i+1,j-1)。（**可以理解为两个相交的集合求并，需要去重**）
@@ -449,7 +449,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 参考链接：[参考的视频教学](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-730-count-different-palindromic-subsequences/)
 
-**<61>.（72:Medium）（非常经典题）Edit Distance**
+**<61>.（72:Hard）（非常经典题）Edit Distance**
 * 该题使用**动态规划DP**进行解答（**最值问题，比较典型的应用**），该题也是DP问题相关讲解中的一道**经典题目**。
 * 我们定义dp[i][j]为使word1的**前i个字符**word1[0..i-1]和word2的**前j个字符**word2[0..j-1]相等的最少步数。
 * 动态规划的**base case**是dp[i][0] = i; dp[0][j] = j.也就是说，word1[0..i - 1] 转化为 "" 需要至少i步 (deletions)。更一般的情况是我们如何将word1[0..i - 1]转化为word2[0..j - 1]，假设我们已知将word1[0..i - 2]转化为word2[0..j - 2]的方法，即已知dp[i - 1][j - 1]，接下来我们考虑word1[i-1]和word2[j-1]的情况
@@ -467,7 +467,7 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 3. dp[i][j] = dp[i - 1][j - 1], if word1[i - 1] = word2[j - 1];
 4. dp[i][j] = min(dp[i - 1][j - 1] + 1, dp[i - 1][j] + 1, dp[i][j - 1] + 1), otherwise.
 
-**<62>.（115:Medium）（非常经典题）Distinct Subsequences**
+**<62>.（115:Hard）（非常经典题）Distinct Subsequences**
 
 _“When you see string problem that is about subsequence or matching, dynamic programming method should come to your mind naturally. ”_
 
@@ -483,11 +483,37 @@ Thus, including both two case, dp[i][j] = dp[i-1][j] + dp[i-1][j-1]
 
 `该题当s[i-1]=t[i-1]时，处理的思路比较绕，下次复习时应该再仔细思考并与同学进行讨论`
 
-**<63>.（87:Medium）（非常经典题）Scramble String** ++++
+**<63>.（87:Hard）（非常经典题）Scramble String** ++++
 * 该题有两种解法，一种是**Recursive call递归调用(相当于暴力解法)**，另一种是**DP动态规划解法**。
 * 以**递归调用**为例，其实也是**暴力遍历**，把s1，s2分别分成两部分，判断s1的两部分和s2的两部分是否分别可以交换相等。简单的说，就是s1和s2是scramble的话，那么必然存在一个在s1上的长度l1，将s1分成s11和s12两段，同样有s21和s22.那么要么s11和s21是scramble的并且s12和s22是scramble的；要么s11和s22是scramble的并且s12和s21是scramble的。所以我们用for循环来寻找合适的划分，并且递归调用之。（beat 96%）
 
 `该题还有DP的解法，但做题时没有参考，下次复习时应仔细学习研究discuss中dp的思路`
 
-**64.（591:Medium）（非常经典题）Tag Validator** ++++
+**64.（591:Hard）（非常经典题）Tag Validator** ++++
 * 按照题目中标签规则进行实现，利用两个String函数**startsWith()**和**indexOf()**来求起始和结束标签。具体的解法及思路参看代码实现和相关注释。（beat 85%）
+
+**65.（336:Hard）（非常经典题）Palindrome Pairs** ++++
+* 该题有很多思路，这里以**Hashmap哈希表查找**的思路为例（beat 85%）。
+
+总共可分为**四种**情况：
+
+There are several cases to be considered that isPalindrome(s1 + s2):
+
+1、如果字符串有为空的，则任意一个对称字符串与之可以拼凑
+
+   Case1: If s1 is a blank string, then for any string that is palindrome s2, s1+s2 and s2+s1 are palindrome.
+
+2、如果一个字符串是另一个字符串的反转，则可以拼凑
+
+   If s2 is the reversing string of s1, then s1+s2 and s2+s1 are palindrome.
+
+3、如果字符串s1的前n个字符是对称的，即s1[0,n），并且s1[n,len)与s2是互为相反的，则(s2,s1)构成对称字符串
+
+   If s1[0:cut] is palindrome and there exists s2 is the reversing string of s1[cut+1:] , then s2+s1 is palindrome.
+
+4、如果字符串s2的后几个字符是对称的，即s1[n,len),并且s1[0,n)与s2是互为相反的，则(s1, s2)构成对称字符串
+
+   Case 4: Similiar to case3. If s1[cut+1: ] is palindrome and there exists s2 is the reversing string of s1[0:cut] , then s1+s2 is palindrome.
+* **为了方便对可能的匹配串进行直接的查找，使用哈希表的“一次存取”性质**，假如“abc”串存在，则返回“abc”串的下标索引，否则为空说明不存在可连接为回文序列的另一个子串。
+
+`该题除了hash表以外，还有trie结构、set集合可解决该问题，下次复习时应参考discuss研究学习`
