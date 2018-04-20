@@ -581,6 +581,8 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 * 对于具体实现，**一个naive的方法**是先判断整个字符串是否回文，否的话再判断前n-1个子串是否回文，这样依次缩减长度，直到找到一个回文子串就是最大的前缀回文子串．这种方法简单粗暴，容易理解和实现，如果在面试中要求不是很严格的情况下说不定可以过关, 反正总比不会好点^.^．其时间复杂度是O(n!)．但该暴力解法无法通过OJ，我们得想出更高效的解法。
 * 首先确认一点基本知识，如果某个字符串str是回文的，那么str == reverse(str)。因此，将s逆转之后拼接在s后面，即news=s+reverse(s)，该新字符串news首尾相同的部分，即为s中以s[0]为起始的最长回文子串pres。只不过这里我不用上述的遍历来求最长回文前缀串，而**用类似KMP算法求next数组**来做。**在KMP算法中求next数组就是s自我匹配的过程，next[i]的值就表示s[i]之前有几个元素是与s开头元素相同的**。我们还需要在这两个字符串之间加一个冗余字符，因为形如aaaaa这种字符串如果不加一个冗余字符最大前缀和后缀会变大（We add “#” here to force the match in reverse(s) starts from its first index）所以news=s+"#"+reverse(s)。因此，next[news.size()]的值就表示news中首尾相同的部分的长度。（s的前缀必然是一个回文串（长度可能为1），任务就是求这个回文串的最长长度，因此拼接之后的 s+"#"+s.reverse 必然有公共前缀后缀）
 
-参考链接：[DISCUSS：详细讲述KMP算法及该题应用](https://leetcode.com/problems/shortest-palindrome/discuss/60113/Clean-KMP-solution-with-super-detailed-explanation)    [中文博客：Shortest Palindrome@LeetCode（以及关于KMP的理解）](https://segmentfault.com/a/1190000003059361)
+**参考链接：**
+1. [DISCUSS：详细讲述KMP算法及该题应用](https://leetcode.com/problems/shortest-palindrome/discuss/60113/Clean-KMP-solution-with-super-detailed-explanation)    
+2. [中文博客：Shortest Palindrome@LeetCode（以及关于KMP的理解）](https://segmentfault.com/a/1190000003059361)
 
 `The only purpose of ‘#’ is to reset the length of matched prefix.并不是很理解“#”的作用，下次复习时再请教同学`
