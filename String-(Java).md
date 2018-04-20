@@ -560,4 +560,4 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 6.直到end遍历到S的结尾位置，算法结束。
 
-* 具体的细节可参看代码实现。
+* 第二种思路具体的细节可参看代码实现。
