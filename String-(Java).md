@@ -564,7 +564,7 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 字符串问题的模板解法参考链接：[对大部分string的子串问题的模板解法，一定要看！](https://leetcode.com/problems/minimum-window-substring/discuss/26808/Here-is-a-10-line-template-that-can-solve-most-'substring'-problems)
 
-**67.（97:Hard）（非常非常经典题）Interleaving String** ++++
+**67.（97:Hard）（非常非常经典题）Interleaving String** 
 
 `“When you see string problem that is about subsequence or matching, dynamic programming method should come to your mind naturally. ”`
 * 这是一道关于字符串操作的题目，要求是判断一个字符串能不能由两个字符串按照他们自己的顺序，每次挑取两个串中的一个字符来构造出来。该题使用**DP动态规划**解法。**像这种判断能否按照某种规则来完成求是否或者某个量的题目，很容易会想到用动态规划来实现。**（beat 57%）
@@ -574,7 +574,7 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 ![](https://img-blog.csdn.net/20160314093939175)
 
-**<68>.（214:Hard）（非常非常经典题）Shortest Palindrome** ++++
+**<68>.（214:Hard）（非常非常经典题）Shortest Palindrome** 
 
 **In this problem, we don’t need to use KMP to match strings but instead we use the lookup table in KMP to find the palindrome.**
 * 先讲一下思路：让在前面补一些字符使得给定的字符串变成回文，观察可以发现我们需要添加多少个字符与给定字符串的前缀子串回文的长度有关。也就是说**去掉其前缀的回文子串，我们只需要补充剩下的子串的逆序就可以了**，例如：aacecaaa，其前缀的最大回文子串是aacecaa，剩下了一个a，因此我们只需要在前面加上一个a的逆序a就行了。再例如abcd，其前缀的最大回文是a，因此剩下的子串就为bcd，所以需要在前面加上bcd的逆序，就变成了dcbabcd．所以这样问题就转化为求字符串的前缀最大回文长度。简单来说，就是**找到从第一个字母起始的最长的回文字符串，然后把剩下的倒置加到前面，就得到了最短的回文字符串**。
@@ -586,3 +586,38 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 2. [中文博客：Shortest Palindrome@LeetCode（以及关于KMP的理解）](https://segmentfault.com/a/1190000003059361)
 
 `The only purpose of ‘#’ is to reset the length of matched prefix.并不是很理解“#”的作用，下次复习时再请教同学`
+
+**69.（10:Hard）（非常非常经典题）Regular Expression Matching** ++++
+* 该题刚开始设想是从左到右依次读取，先读取正则表达式，然后再解析字符串，虽然能解决大部分正常的解析式，但对如s="aaa" p="ab*a*c*a"的测试例无法通过，如果仍按照该思路，只能利用“递归调用”来解决。实际上，该题有两种正确的解题思路：**DP**或**回溯(递归调用)**。下面我将其他博客上的内容及个人理解摘录至此：
+
+**思路**
+
+这里面最复杂的操作是”*”，这是个很可恶的操作，因为你永远不知道它多长。但是有一点，”*”不会单独出现，它一定是和前面一个字母或”.”配成一对。看成一对后”X*”，它的性质就是：要不匹配0个，要不匹配连续的“X”。题目的关键就是如何把这一对“X*”放到适合的位置。
+
+考虑一个特殊的问题：
+
+情况1：
+s = “aaaaaaaaaaaaaaaa”
+p = “a*aa*”
+
+情况2：
+s = “aaaaaaaaaaaaaaaa”
+p = “a*ab*”
+
+在不知道后面的情况的时候，我如何匹配a*？
+
+1. 最长匹配。显然不合适，这样后面的a就无法匹配上了
+
+2. 匹配到和后面长度一样的位置，比如情况1，就是留3个a不匹配，让后面3个字母尝试去匹配。这样看似合适，但是遇到情况2就不行了。
+    
+3. 回溯，尝试每种”*”的情况，看哪种情况能成功，如果其中出现了问题，马上回溯，换下一种情况
+
+**思路1——回溯**
+
+如果“*”不好判断，那我大不了就来个暴力的算法，把“*”的所有可能性都测试一遍看是否有满足的，用两个指针i,j来表明当前s和p的字符。我们采用**从后往前匹配**，_为什么这么匹配？_ `因为如果我们从前往后匹配，每个字符我们都得判断是否后面跟着“*”，而且还要考虑越界的问题。但是从后往前没这个问题，一旦遇到“*”，前面必然有个字符。`
+
+* 如果j遇到”*”，我们判断s[i] 和 p[j-1]是否相同：如果相同我们可以先尝试匹配掉s的这个字符，i-1，然后看之后能不能满足条件，若满足条件，则继续递归调用下去，否则马上回溯，改变递归调用的方向，即不匹配s的这个字符，j-=2 (跳过“*”前面的字符)。
+
+* 如果j遇到的不是“*”，那么我们就直接看s[i]和p[j]是否相等，不相等就说明错了，返回。
+
+* 再考虑退出的情况：如果j已经<0了说明p已经匹配完了，这时候，如果s匹配完了，说明正确，如果s没匹配完，说明错误；如果i已经<0了说明s已经匹配完，这时候，s可以没匹配完，只要它还有”*”存在，我们继续执行代码（即正则表达式未解析的部分均能凑成"X*"对，*可以取0个X）。
