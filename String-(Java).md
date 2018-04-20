@@ -574,3 +574,4 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 ![](https://img-blog.csdn.net/20160314093939175)
 
+**68.（214:Hard）（非常非常经典题）Shortest Palindrome** ++++
