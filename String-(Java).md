@@ -518,7 +518,7 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 `该题除了hash表以外，还有trie结构、set集合可解决该问题，下次复习时应参考discuss研究学习`
 
-**<66>.（76:Hard）（非常经典题）Minimum Window Substring** ++++
+**66.（76:Hard）（非常非常经典题）Minimum Window Substring** ++++
 * 该题**一种思路基本与第58题（632）Smallest Range相同**，使用**优先队列**存储t串中所有的字符及对应下标，每次取出队头的下标最小的值，比较范围后并对其更新。需要注意的一点是，可能s="aabbbs" t="abb",那么我们需要存储t串中两个'b'字符的下标索引，且在更新第一个'b'字符时，下一个插入优先队列的'b'字符应在当前第二个已知'b'字符的下标索引之后，即s串中应更新第一个b字符的下标为4而不是3。因此，我们需要用一个**HashMap**存储字符与其所有当前已知下标索引值。（可能因为数据结构比较复杂，所以运行非常耗时 仅beat 8%）
 * 第二种思路利**用字符的ASCII码值，用int数组搭建一个简单的hash映射表**，并且模拟滑动窗口的移动规律进行实现，没有借助java的高级数据结构，具体思路如下（beat 61%）：
 
@@ -561,3 +561,7 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 6.直到end遍历到S的结尾位置，算法结束。
 
 * 第二种思路具体的细节可参看代码实现。
+
+字符串问题的模板解法参考链接：[对大部分string的子串问题的模板解法，一定要看！](https://leetcode.com/problems/minimum-window-substring/discuss/26808/Here-is-a-10-line-template-that-can-solve-most-'substring'-problems)
+
+**67.（97:Hard）（非常非常经典题）Interleaving String** ++++
