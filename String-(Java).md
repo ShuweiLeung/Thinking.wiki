@@ -574,4 +574,17 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 ![](https://img-blog.csdn.net/20160314093939175)
 
-**68.（214:Hard）（非常非常经典题）Shortest Palindrome** ++++
+**<68>.（214:Hard）（非常非常经典题）Shortest Palindrome** ++++
+
+**In this problem, we don’t need to use KMP to match strings but instead we use the lookup table in KMP to find the palindrome.**
+* 先讲一下思路：让在前面补一些字符使得给定的字符串变成回文，观察可以发现我们需要添加多少个字符与给定字符串的前缀子串回文的长度有关。也就是说**去掉其前缀的回文子串，我们只需要补充剩下的子串的逆序就可以了**，例如：aacecaaa，其前缀的最大回文子串是aacecaa，剩下了一个a，因此我们只需要在前面加上一个a的逆序a就行了。再例如abcd，其前缀的最大回文是a，因此剩下的子串就为bcd，所以需要在前面加上bcd的逆序，就变成了dcbabcd．所以这样问题就转化为求字符串的前缀最大回文长度。简单来说，就是**找到从第一个字母起始的最长的回文字符串，然后把剩下的倒置加到前面，就得到了最短的回文字符串**。
+* 对于具体实现，**一个naive的方法**是先判断整个字符串是否回文，否的话再判断前n-1个子串是否回文，这样依次缩减长度，直到找到一个回文子串就是最大的前缀回文子串．这种方法简单粗暴，容易理解和实现，如果在面试中要求不是很严格的情况下说不定可以过关, 反正总比不会好点^.^．其时间复杂度是O(n!)．但该暴力解法无法通过OJ，我们得想出更高效的解法。
+* 首先确认一点基本知识，如果某个字符串str是回文的，那么str == reverse(str)。因此，将s逆转之后拼接在s后面，即news=s+reverse(s)，该新字符串news首尾相同的部分，即为s中以s[0]为起始的最长回文子串pres。只不过这里我不用上述的遍历来求最长回文前缀串，而**用类似KMP算法求next数组**来做。**在KMP算法中求next数组就是s自我匹配的过程，next[i]的值就表示s[i]之前有几个元素是与s开头元素相同的**。我们还需要在这两个字符串之间加一个冗余字符，因为形如aaaaa这种字符串如果不加一个冗余字符最大前缀和后缀会变大（We add “#” here to force the match in reverse(s) starts from its first index）所以news=s+"#"+reverse(s)。因此，next[news.size()]的值就表示news中首尾相同的部分的长度。（s的前缀必然是一个回文串（长度可能为1），任务就是求这个回文串的最长长度，因此拼接之后的 s+"#"+s.reverse 必然有公共前缀后缀）
+
+参考链接：
+
+[DISCUSS：详细讲述KMP算法及该题应用](https://leetcode.com/problems/shortest-palindrome/discuss/60113/Clean-KMP-solution-with-super-detailed-explanation)
+
+[中文博客：Shortest Palindrome@LeetCode（以及关于KMP的理解）](https://segmentfault.com/a/1190000003059361)
+
+`The only purpose of ‘#’ is to reset the length of matched prefix.并不是很理解“#”的作用，下次复习时再请教同学`
