@@ -648,3 +648,6 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 ![](https://img-blog.csdn.net/20160415214554814)
 
 **参考链接**：[该题非常清楚的中文解析](https://blog.csdn.net/hk2291976/article/details/51165010)
+
+**70.（32:Hard）（经典题） Longest Valid Parentheses**
+* 
