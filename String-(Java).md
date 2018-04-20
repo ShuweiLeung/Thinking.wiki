@@ -621,3 +621,20 @@ p = “a*ab*”
 * 如果j遇到的不是"\*"，那么我们就直接看s[i]和p[j]是否相等，不相等就说明错了，返回。
 
 * 再考虑退出的情况：如果j已经<0了说明p已经匹配完了，这时候，如果s匹配完了，说明正确，如果s没匹配完，说明错误；如果i已经<0了说明s已经匹配完，这时候，s可以没匹配完，只要它还有"\*"存在，我们继续执行代码（即正则表达式未解析的部分必须凑成"X\*"才能返回true，*可以取0个X）。
+
+**思路2——DP**
+
+DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：用2维布尔数组，dp[i][j]的含义是s[0..i] 与 s[0..j]是否匹配，即正则表达式的前j个字符是否能正确解析字符串的前i个字符。
+
+```
+1. p.charAt(j) == s.charAt(i) : dp[i][j] = dp[i-1][j-1]
+2. If p.charAt(j) == ‘.’ : dp[i][j] = dp[i-1][j-1];
+3. If p.charAt(j) == ‘*’:
+   here are two sub conditions:
+      if p.charAt(j-1) != s.charAt(i) : dp[i][j] = dp[i][j-2] //in this case, X* only counts as empty
+      if p.charAt(i-1) == s.charAt(i) or p.charAt(i-1) == ‘.’:
+           dp[i][j] = dp[i-1][j] //in this case, X* counts as multiple X（X可以算作1个或多个，j没变，i减小）
+           dp[i][j] = dp[i][j-2] // in this case, X* counts as empty（i没变，j减2）
+```
+
+这里用的布尔数组比较巧妙。前两种情况好理解，如果匹配成功就维持之前的真假值。程序的目的是看真值能不能传递下去。**如果遇到第三种情况，我们就看哪种情况有真值可以传递，就继续传递下去**。
