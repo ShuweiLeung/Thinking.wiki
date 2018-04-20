@@ -587,7 +587,7 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 `The only purpose of ‘#’ is to reset the length of matched prefix.并不是很理解“#”的作用，下次复习时再请教同学`
 
-**69.（10:Hard）（非常非常经典题）Regular Expression Matching** ++++
+**<69>.（10:Hard）（非常非常经典题）Regular Expression Matching**
 * 该题刚开始设想是从左到右依次读取，先读取正则表达式，然后再解析字符串，虽然能解决大部分正常的解析式，但对如s="aaa" p="ab*a*c*a"的测试例无法通过，如果仍按照该思路，只能利用“递归调用”来解决。实际上，该题有两种正确的解题思路：**DP**或**回溯(递归调用)**。下面我将其他博客上的内容及个人理解摘录至此：
 
 **思路**
