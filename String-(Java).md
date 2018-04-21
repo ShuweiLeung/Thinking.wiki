@@ -649,5 +649,18 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 
 **参考链接**：[该题非常清楚的中文解析](https://blog.csdn.net/hk2291976/article/details/51165010)
 
-**70.（32:Hard）（经典题） Longest Valid Parentheses**
-* 
+**70.（32:Hard）（非常非常经典题） Longest Valid Parentheses**
+* 该题是普通括号匹配问题的扩展，因此我们自然要想到使用**Stack堆栈**的数据结构。但该题**关键是要分辨出有效的括号串，即有效串何时开始何时结束**。
+* The workflow of the solution is as below.(beat 22%)
+
+1. Scan the string from beginning to end.
+
+2. **If current character is ‘(’**,push its index to the stack. 
+
+   **If current character is ‘)’** and the character at the index of the top of stack is ‘(’, we just find amatching pair so pop from the stack. Otherwise, we push the index of ’)’ to the stack.
+	    
+3. After the scan is done, **the stack will only contain the indices of characters which cannot be matched**. Then let’s use the opposite side - **substring between adjacent indices should be valid parentheses**.
+	    
+4. If the stack is empty, the whole input string is valid. Otherwise, we can scan the stack to get longest valid substring as described in step 3.
+
+`该题还可以用DP动态规划来求解，下次复习时参考discuss学习研究`
