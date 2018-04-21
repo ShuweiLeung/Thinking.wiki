@@ -590,7 +590,7 @@ There are several cases to be considered that isPalindrome(s1 + s2):
 
 `The only purpose of ‘#’ is to reset the length of matched prefix.并不是很理解“#”的作用，下次复习时再请教同学`
 
-**<69>.（10:Hard）（非常非常经典题）Regular Expression Matching**
+**<69>.（10:Hard）（非常非常经典题）（面试必考题）Regular Expression Matching**
 * 该题刚开始设想是从左到右依次读取，先读取正则表达式，然后再解析字符串，虽然能解决大部分正常的解析式，但对如s="aaa" p="ab*a*c*a"的测试例无法通过，如果仍按照该思路，只能利用“递归调用”来解决。实际上，该题有两种正确的解题思路：**DP**或**回溯(递归调用)**。下面我将其他博客上的内容及个人理解摘录至此：
 
 **思路**
@@ -678,4 +678,17 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 
 `该题还有DP的方法，可能更高效，下次复习时再研究学习`
 
-**73.（44:Hard）（非常非常经典题）Wildcard Matching**
+**73.（44:Hard）（非常非常经典题）（面试必考题）Wildcard Matching**
+* 该题其实与第69题（10）思路非常相近，甚至还更简单，当然开始想到的就是在第69题（10）已通过的**递归调用（DFS）**代码的基础上进行一些小的修改。为了尽可能降低耗时，在正则表达式中读到'*'时，应该尽可能的先匹配'*'后第一个字母字符，这样才能减少递归的分支（具体可以参看代码），但无奈没有通过OJ，**超时**了，可能是因为回溯分支过多。
+* 第二种方式是**对递归调用的改进**，思路基本相同，只不过我们**不进行递归向下搜索**，而是维护两个变量match、starIdx起到记录回溯的作用。该优化后的回溯方法时间复杂度为O(n)，空间复杂度为O(1)，beat 90%+。**与未优化的递归DFS相比**：每一个‘*’会产生一些分支，用没有优化过的递归是所有‘*’产生的分支都会被回溯直到发现match为止；**而用这个方法只会回溯最后一个‘*’的分支**，不会继续往上。把这个结构看成一棵树，**这个方法只回溯最后一层**。（具体思路可以参看代码及其注释）
+* 同第69题（10）题一样，该题也可以用**动态规划DP**来解决，思路更加简单清晰，但我并没有进行实现，具体代码参看参考链接。
+
+**参考链接：**
+
+[递归调用原理及DP原理解释](http://shmilyaw-hotmail-com.iteye.com/blog/2154716)
+
+[改进的回溯代码](https://leetcode.com/problems/wildcard-matching/discuss/17810/Linear-runtime-and-constant-space-solution)
+
+[改进的回溯原理讨论](http://yucoding.blogspot.com/2013/02/leetcode-question-123-wildcard-matching.html)
+
+[改进的回溯视频讲解](https://www.youtube.com/watch?v=-8QnRMyHo_o)
