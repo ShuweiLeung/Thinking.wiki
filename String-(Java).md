@@ -664,3 +664,7 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 4. If the stack is empty, the whole input string is valid. Otherwise, we can scan the stack to get longest valid substring as described in step 3.
 
 `该题还可以用DP动态规划来求解，下次复习时参考discuss学习研究`
+
+**71.（273:Hard）（经典题） Integer to English Words**
+* 该题只需要**以1000为一个单位分块进行处理**即可，可以借助**递归调用**。（beat 88%）
+* 实现时采用一个技巧，将数字对应的英文字母存储在一个数组成员变量中，保证数字对应的下标索引的元素就是相应的英文单词。注意，1-9的英文是必须存储的，10-19也需要特殊进行存储（含eleven、twelve、-teen），此外还有20、30...90的英文单词。
