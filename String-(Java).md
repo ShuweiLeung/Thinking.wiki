@@ -698,3 +698,8 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 3. [改进的回溯原理讨论](http://yucoding.blogspot.com/2013/02/leetcode-question-123-wildcard-matching.html)
 
 4. [改进的回溯视频讲解](https://www.youtube.com/watch?v=-8QnRMyHo_o)
+
+**74.（65:Hard）（奇葩题）Valid Number**
+* 该题我使用的是正则表达式的解法，除了正则表达式的构造非常麻烦以外（"[-+]?(\\d+\\.?|\\.\\d+)\\d*(e[-+]?\\d+)?"），思路都非常清晰，但效率较低，只beat 8%。
+
+`discuss中还有利用DFS有限状态机的思路，效率应更高，下次复习时再研究`
