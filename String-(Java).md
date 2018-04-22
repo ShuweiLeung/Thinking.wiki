@@ -712,3 +712,5 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 参考视频：[Text Justification 中文讲解视频](https://www.youtube.com/watch?v=g6Vrsg1W46Y)
 
 `该题并没有仔细做，直接粘贴答案。此外，该题好像还能用DP解决，下次复习时再仔细研究`
+
+**76.（564:Hard）Find the Closest Palindrome**
