@@ -31,3 +31,6 @@
 
 **9.（415:Easy）Add Strings**
 * 该题和String类Medium难度43题multiply strings的思路一样，维护一个进位即可
+
+**10.（202:Easy）Happy Number**
+* 循环对每个digit求平方后取和，直到和为1时返回true。对于非happy number，我们需要建立一个set集合，存储每一个digit平方和的结果，若某结果重复出现则说明有循环，返回false。
