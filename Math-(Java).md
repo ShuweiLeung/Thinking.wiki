@@ -28,3 +28,6 @@
 
 **8.（453:Easy）（经典题+）Minimum Moves to Equal Array Elements**
 * 该题用了一个**逻辑反转**的技巧，我们将n-1个数字加一，相当于将剩余的那个数减一。因此，最优的方法是将n-1个数都减至n个数中的最小值。
+
+**9.（415:Easy）Add Strings**
+* 该题和String类Medium难度43题multiply strings的思路一样，维护一个进位即可
