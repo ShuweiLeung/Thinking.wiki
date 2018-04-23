@@ -6,3 +6,18 @@
 
 **2.（728:Easy）Self Dividing Numbers**
 * 只需要让区间内的数字分别除以它的各个digits即可，注意若某一位为0则直接跳过该数。
+
+**3.（812:Easy）Largest Triangle Area**
+* 用三个for循环，在最内层算出三个点构成的三角形的边，然后根据面积公式求解即可。
+
+**4.（258:Easy）Add Digits**
+* 该题只需要将int数转化为char数组，然后返回求和直到结果为个位数即可。
+* 该题还有O(1)的解法，具体解释和实现参看链接：[O(1)-time O(1)-space 1 Solution](https://leetcode.com/problems/add-digits/discuss/68580/Accepted-C++-O(1)-time-O(1)-space-1-Line-Solution-with-Detail-Explanations)
+
+**5.（171:Easy）（经典题）Excel Sheet Column Number**
+* 该题类似于26进制数转化为10进制数，需要用到幂函数。
+
+**6.（168:Easy）（经典题）Excel Sheet Column Title**
+* 本质是10进制数转为26进制数，注意：由于下标从1开始而不是从0开始，因此要减一操作。
+
+`10进制数向其他进制数的转化还不熟悉，需要强化练习`
