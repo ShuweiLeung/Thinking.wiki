@@ -49,4 +49,32 @@
 **14.（645:Easy）（经典题）Set Mismatch**
 * 该题与Array类中Medium类第43题（565）非常相似，因为数组中的元素值在[1,n]之间，所以对于长度为n的数组，对应的数组下标在[0,n-1]之间。从左至右遍历数组，当nums[abs(nums[i])-1]为正数时，将其置为对应的相反数；若为负数，则说明之前有相同的元素值abs(nums[x])=abs(nums[i])已将其置为负，那么此时该负数的下标索引+1就是重复数字。之后再次遍历数组，剩余唯一的正数对应的下标+1就是缺失的证书。
 
-**15.（367:Easy）Valid Perfect Square**
+**15.（367:Easy）（经典题）Valid Perfect Square**
+* 该题的解法有很多，第一种当然是最容易想到的**brute force暴力解法**，可惜**超时**。
+* 第二种解法利用一条**数学性质**：完全平方数是一系列奇数之和，时间复杂度为O(sqrt(n))。例如：
+1 = 1
+
+4 = 1 + 3
+
+9 = 1 + 3 + 5
+
+16 = 1 + 3 + 5 + 7
+
+25 = 1 + 3 + 5 + 7 + 9
+
+36 = 1 + 3 + 5 + 7 + 9 + 11
+
+....
+
+1+3+...+(2n-1) = (2n-1 + 1)n/2 = n*n
+* 第三种解法是**二分查找**，时间复杂度为O(logN)，在这里直接贴上代码：
+>     public boolean isPerfectSquare(int num) {
+>        long left = 0, right = num;
+>        while (left <= right) {
+>            long mid = left + (right - left) / 2, t = mid * mid;
+>            if (t == num) return true;
+>            else if (t < num) left = mid + 1;
+>            else right = mid - 1;
+>        }
+>        return false;
+>     }
