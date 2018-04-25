@@ -125,3 +125,22 @@
 >       }
 >       return false;
 >     }
+
+**20.（400:Easy）（经典题）Nth Digit**
+* 先判断第n位是在几位整数上，然后判断这个几位整数具体是哪个整数，然后返回对应整数的对应位，思路直接参考下面的代码：（beat 99%）
+>     public int findNthDigit(int n) {
+>           int len = 1;        //从个位数开始尝试
+>     	    long count = 9;     //从1-9开始算起
+>           int start = 1;      //个位数的起始值是1
+>     
+>     	    while (n > len * count) {
+>     		    n -= len * count;
+>     		    len += 1;       //尝试2位数、3位数...
+>     		    count *= 10;    //尝试10-99（90个数），100-999（900个数）...
+>     		    start *= 10;    //2位数的起始值是10，3位数的起始值是100...
+>     	    }
+>     
+>     	    start += (n - 1) / len;     //定位第n位是在哪一个整数上
+>     	    String s = Integer.toString(start);     
+>     	    return Character.getNumericValue(s.charAt((n - 1) % len));      //返回对应整数上的对应位
+>     }
