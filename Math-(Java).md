@@ -104,3 +104,24 @@
 * 一种方法是求出num的所有因子，但不能使用brute force的暴力方法，会超时。为了避免time out，我们需要让i从1开始测试到num/2，若num%i=0，那么与i对应的另外一个因子是num/i，当num/i >= i时说明因子还不会出现重复，所以可以向因子集合中持续添加，但若num/i < i，说明因子开始与之前结果对称出现，即之前i是3，num/i是4；现在i是4，num/i是3，此刻应退出循环，已找齐num的所有因子。（其实i*i < num的i值才可能是num的因子）
 
 `上面的方法只beat 9%，下次复习时需要参看discuss学习更高效的解法`
+
+**19.（633:Easy）（经典题）Sum of Square Numbers**
+* 思路同第18题（507）类似，i从0开始增大，当i * i < num时才进入循环，然后计算sqrt(num - i * i)，得到的值若为一个整数则返回true，否则i+1进行下一次循环。当sqrt(num - i * i) < i时，退出循环返回false，道理同第18题（507）中所述一样。（beat 41%）
+* 该题也可用**双指针法**进行求解，更高效beat 90%+，初始值low = 0，high = sqrt(num)，cur = left * left + right * right，当cur < num, left++；若cur > num，right--；若cur = num，返回true。代码如下：
+>     public boolean judgeSquareSum(int c) {
+>       if (c < 0) {
+>           return false;
+>       }
+>       int left = 0, right = (int)Math.sqrt(c);
+>       while (left <= right) {
+>           int cur = left * left + right * right;
+>           if (cur < c) {
+>               left++;
+>           } else if (cur > c) {
+>               right--;
+>           } else {
+>               return true;
+>           }
+>       }
+>       return false;
+>     }
