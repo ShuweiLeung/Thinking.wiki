@@ -1,6 +1,17 @@
 ### 该页笔记始于"2018.4.22"，结于“2018.x.x”，使用Java语言
 
 ***
+### Let's write down all of 12's factors:
+```
+2 × 6 = 12
+3 × 4 = 12
+4 × 3 = 12
+6 × 2 = 12
+```
+As you can see, calculations of 4 × 3 and 6 × 2 are not necessary. Therefore,** we only need to consider factors up to √n because, if n is divisible by some number p, then n = p × q and since p ≤ q, we could derive that p ≤ √n.**
+
+***
+
 **1.（9:Easy）Palindrome Number**
 * 很简单，考察回文序列的定义，可以把int转成String，然后将其倒置reverse后，比较其与原数是否相等，相等返回true，否则返回false。
 
@@ -147,3 +158,11 @@
 
 **21.（69:Easy）（经典题）Sqrt(x)**
 * 该题和第15题（367）的第三种解法**“二分查找”**的思路相同，只需要一直比较mid*mid与x的值即可。需要**注意**，为了**避免平方值越过int的上界，这里我们将low、high、mid都设为long型**。
+
+**22.（204:Easy）（非常经典题）Count Primes**
+* 该题最直观的方法，就是暴力尝试从2到n-1的每一个数，查看是否能被n除尽，显然该法是**超时**的。
+* 第二种方法运用了小的技巧，我们知道，一个数的因子，我们只需要遍历从i=1到i=sqrt(n)，即可全部得出，对大于sqrt(n)的因子，可通过其对应的另一半因子得到n/i(i < sqrt(n))。基于此，我们尝试从i=2到i=sqrt(n)的每一个数，若存在某个i能被n整除则n为非质数，否则n为质数。虽然时间复杂度为O(sqrt(n))，但也**超时**。
+* 正确的高效的解法是**埃拉托斯特尼筛法Sieve of Eratosthenes**。这个算法的过程如下图所示，我们从2开始遍历到根号n，先找到第一个质数2，然后将其所有的倍数全部标记出来，然后到下一个质数3，标记其所有倍数，一次类推，直到根号n，此时数组中未被标记的数字就是质数。（时间复杂度为O(nloglogn)，空间复杂度为O(n)）
+
+![](https://upload.wikimedia.org/wikipedia/commons/b/b9/Sieve_of_Eratosthenes_animation.gif)
+
