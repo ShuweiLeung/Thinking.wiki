@@ -144,3 +144,6 @@
 >     	    String s = Integer.toString(start);     
 >     	    return Character.getNumericValue(s.charAt((n - 1) % len));      //返回对应整数上的对应位
 >     }
+
+**21.（69:Easy）（经典题）Sqrt(x)**
+* 该题和第15题（367）的第三种解法**“二分查找”**的思路相同，只需要一直比较mid*mid与x的值即可。需要**注意**，为了**避免平方值越过int的上界，这里我们将low、high、mid都设为long型**。
