@@ -1,14 +1,16 @@
 ### 该页笔记始于"2018.4.22"，结于“2018.x.x”，使用Java语言
 
 ***
-### Let's write down all of 12's factors:
+### 当我们求一个数的所有因子时，We only need to consider factors up to √n because, if n is divisible by some number p, then n = p × q and since p ≤ q, we could derive that p ≤ √n.
+
+Let's write down all of 12's factors:
 ```
 2 × 6 = 12
 3 × 4 = 12
 4 × 3 = 12
 6 × 2 = 12
 ```
-As you can see, calculations of 4 × 3 and 6 × 2 are not necessary. Therefore,** we only need to consider factors up to √n because, if n is divisible by some number p, then n = p × q and since p ≤ q, we could derive that p ≤ √n.**
+As you can see, calculations of 4 × 3 and 6 × 2 are not necessary.
 
 ***
 
