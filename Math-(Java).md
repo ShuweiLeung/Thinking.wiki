@@ -176,3 +176,6 @@ As you can see, calculations of 4 × 3 and 6 × 2 are not necessary.
 
 **25.（462:Medium）Minimum Moves to Equal Array Elements II**
 * 该题与Minimum Moves to Equal Array Elements I有一些区别，II中可以一次增加1个元素的值，但I中只能一次增加n-1个元素的值。因此我们不能采取与I相同的策略，而应该寻找nums中的中位数，即离所有数最近的一个数作为变化标准
+
+**26.（535:Medium）Encode and Decode TinyURL**
+* 该天是一个设计类题目，想Accepted很容易，关键是借助HashMap如何做好key:longUrl到value:shortUrl的映射。这里个人认为最好是使用hash函数，那么如何设计hash函数，**设计一个合理的不重复的hash函数就是关键**。
