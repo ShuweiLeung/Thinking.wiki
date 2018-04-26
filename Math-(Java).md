@@ -213,3 +213,5 @@ As you can see, calculations of 4 × 3 and 6 × 2 are not necessary.
 3 + 4                                         (on, on, off, off)
 
 1 + 2 + 3 == 3 + 3                            (on, on, on, on)
+
+`该题下次复习时还需和其他同学讨论，感觉考察的知识有点偏`
