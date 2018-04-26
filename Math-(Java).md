@@ -171,5 +171,5 @@ As you can see, calculations of 4 × 3 and 6 × 2 are not necessary.
 **23.（7:Easy）Reverse Integer**
 * 该题比较简单，通过将其转化为字符串然后进行反转即可。需要注意：1. x若为负数则需要注意**“负号”** 2. 当数字反转的结果超过int的表示上下界时，用Java的**异常机制**进行捕捉判断。
 
-**24.（413:Easy）Arithmetic Slices**
-* 
+**24.（413:Medium）Arithmetic Slices**
+* 该题一开始考虑用滑动窗口的思路去求解，但仔细分析后发现其实没有那么复杂。我们只需要用指针i从左到右遍历数组，把每一个位置都当作slice (P, Q)的起点P，然后先进行长度为3的sequence试探，判断是否为arithmetic slice，若是，记录当前相邻元素的差值diff，继续进行长度为4、5...的sequence试探直到不满足条件为止，然后i+1，进行下一个位置P的尝试。
