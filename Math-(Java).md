@@ -170,3 +170,6 @@ As you can see, calculations of 4 × 3 and 6 × 2 are not necessary.
 
 **23.（7:Easy）Reverse Integer**
 * 该题比较简单，通过将其转化为字符串然后进行反转即可。需要注意：1. x若为负数则需要注意**“负号”** 2. 当数字反转的结果超过int的表示上下界时，用Java的**异常机制**进行捕捉判断。
+
+**24.（413:Easy）Arithmetic Slices**
+* 
