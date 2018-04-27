@@ -251,4 +251,28 @@ As you can see, calculations of 4 × 3 and 6 × 2 are not necessary.
 
 ....
 
-* 那么通过观察上面的规律，我们可以看出从5开始，数字都需要先拆出所有的3，一直拆到剩下一个数为2或者4，因为剩4就不用再拆了，拆成两个2和不拆没有意义，而且4不能拆出一个3剩一个1，这样会比拆成2+2的乘积小。那么这样我们就可以写代码了，先预处理n为2和3的情况，然后先将结果res初始化为1，然后当n大于4开始循环，我们结果自乘3，n自减3，根据之前的分析，当跳出循环时，n只能是2或者4，再乘以res返回即可。
+* 那么通过观察上面的规律，我们可以看出**从5开始，数字都需要先拆出所有的3，一直拆到剩下一个数为2或者4，因为剩4就不用再拆了，拆成两个2和不拆没有意义，而且4不能拆出一个3剩一个1，这样会比拆成2+2的乘积小**。那么这样我们就可以写代码了，先预处理n为2和3的情况，然后先将结果res初始化为1，然后当n大于4开始循环，我们结果自乘3，n自减3，根据之前的分析，当跳出循环时，n只能是2或者4，再乘以res返回即可。
+
+**32.（357:Medium）（非常经典题）Count Numbers with Unique Digits**
+* 该题有两种方法，一种是**类似于DP动态规划**的解法（其实可以不使用DP），另一种是**DFS深度搜索**的解法。
+* **类DP解法**：简单来说就是从最高位开始算起，因为n位数的最高位不能是0，所以有1-9共9个数字可以选择，而次高位除去最高位数字，加上0的话有9个数字可供选择安放，同理次次高位有8个数字...而11位数必定有两位数字出现重复，因为单个位的数字只有0-9共10个数字。具体的推导见下：
+
+This is a **digit combination problem**. Can be solved in at most 10 loops.
+
+When n == 0, return 1. I got this answer from the test case.
+	
+When n == 1, _ can put 10 digit in the only position. [0, ... , 10]. Answer is 10.
+	
+When n == 2, _ _ first digit has 9 choices [1, ..., 9], second one has 9 choices excluding the already chosen one. So totally 9 * 9 = 81. answer should be 10 + 81 = 91
+
+When n == 3, _ _ _ total choice is 9 * 9 * 8 = 684. answer is 10 + 81 + 648 = 739
+	
+When n == 4, _ _ _ _ total choice is 9 * 9 * 8 * 7.
+	
+...
+	
+When n == 10, _ _ _ _ _ _ _ _ _ _ total choice is 9 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2 * 1
+	
+When n == 11, _ _ _ _ _ _ _ _ _ _ _ total choice is 9 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2 * 1 * 0 = 0。当某数字有11位的时候必定重复
+
+* **DFS深度搜索**：DFS其实一开始并不容易想到，为了使用DFS，我们需要维护一个**长度为10的布尔数组used，它的数组下标为0-9代表某一位上可以安放的数字**，当当前位要放置i的时候，used[i]置为true，代表已经使用过，那么当再往深层搜索时，我们只能在下一位上放置之前没有出现过的数字（used[i]为false的数字i)，而在计数时，我们**用count变量保存当前层的数字"ab"和以"ab"为前缀的其他位数不重复的数字"abXYZ..."**。因为搜索同时是横向进行的，当我们在某一层置used[i]=true并调用递归函数后，需要再将used[i]置为false，因为在下一次"循环"(注意不是"递归"),我们要置used[i+1]为true从而保持搜索深度相同。
