@@ -278,6 +278,20 @@ When n == 11, _ _ _ _ _ _ _ _ _ _ _ total choice is 9 * 9 * 8 * 7 * 6 * 5 * 4 * 
 * **DFS深度搜索**：DFS其实一开始并不容易想到，为了使用DFS，我们需要维护一个**长度为10的布尔数组used，它的数组下标为0-9代表某一位上可以安放的数字**，当当前位要放置i的时候，used[i]置为true，代表已经使用过，那么当再往深层搜索时，我们只能在下一位上放置之前没有出现过的数字（used[i]为false的数字i)，而在计数时，我们**用count变量保存当前层的数字"ab"和以"ab"为前缀的其他位数不重复的数字"abXYZ..."**。因为搜索同时是横向进行的，当我们在某一层置used[i]=true并调用递归函数后，需要再将used[i]置为false，因为在下一次"循环"(注意不是"递归"),我们要置used[i+1]为true从而保持搜索深度相同。（具体实现请参看代码实现及注释）
 
 **33.（592:Medium）Fraction Addition and Subtraction**
-* 该题其实难度并不大，关键就是将分数从字符串中分离出来。我在这里是用两个ArrayList容器分别存储分子和分母，相同位置i的分子和分母组成对应的分数。同时，减一个分数看作加上一个负的分数，那么运算可以大大化简。我们只需要将所有分母相乘后计算所有对应倍数的分子的和，然后利用辗转相除法找到最大公因数化简后即可得到答案。
+* 该题其实难度并不大，关键就是**将分数从字符串中分离出来**。我在这里是用两个ArrayList容器分别存储分子和分母，相同位置i的分子和分母组成对应的分数。同时，减一个分数看作加上一个负的分数，那么运算可以大大化简。我们只需要将所有分母相乘后计算所有对应倍数的分子的和，然后利用辗转相除法找到最大公因数化简后即可得到答案。
 
-**34.（423:Medium）Reconstruct Original Digits from English**
+**34.（423:Medium）（经典题）Reconstruct Original Digits from English**
+* 该题需要用到一个**小技巧**：
+
+`zero`: Only digit with `z`
+
+`two`: Only digit with `w`
+
+`four`: Only digit with `u`
+
+`six`: Only digit with `x`
+
+`eight`: Only digit with `g`
+
+对于`one`, `three`, `five`, `seven`, `nine`，The odd ones for easy looking, each one's letters all also appear in other digit words.因此我们需要先将偶数digit算出来，然后再依次算奇数digit。
+* so we only need to count the unique letter of each word, because the input is always valid.（具体思路可以参看代码实现）
