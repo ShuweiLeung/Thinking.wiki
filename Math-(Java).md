@@ -295,3 +295,12 @@ When n == 11, _ _ _ _ _ _ _ _ _ _ _ total choice is 9 * 9 * 8 * 7 * 6 * 5 * 4 * 
 
 对于`one`, `three`, `five`, `seven`, `nine`，The odd ones for easy looking, each one's letters all also appear in other digit words.因此我们需要先将偶数digit算出来，然后再依次算奇数digit。
 * so we only need to count the unique letter of each word, because the input is always valid.（具体思路可以参看代码实现）
+
+**35.（593:Medium）（经典题）Valid Square**
+* 该题需要借用**向量的性质**：对于vector1 = (x1,y1) vector2 = (x2,y2)  若**两向量平行**：x1 * y2 = x2 * y1； 若**两向量垂直**：x1 * x2 + y1 * y2 = 0。
+* 因此我们首先确定四边形的四边相等后，利用上述向量的性质进行进一步判断。
+* **注意**，若以p1点作为基准，我们需要将p4替换为p1的对点，即p1p4边是四边形的最长对角线。（beat 92%）
+
+**36.（640:Medium）Solve the Equation**
+* 该题思路比较清晰，只需要根据'='将输入的等式划分为两部分，分别统计各部分的x系数和实数值，最后分别进行对比即可。
+* **注意**：当x的系数为1时，i=j，应显式设置数字为1，而不是通过截取子串的方式获得系数。
