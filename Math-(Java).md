@@ -352,3 +352,9 @@ count[i]的值实际上是nums[i]对nums数组中“**所有**”小于nums[i]�
 此外，为了在一次遍历后直接取得count[]数组中最大的值，我们需要维护两个变量maxCount（largest divisible subset的大小）和对应的数字下标索引index（最大整除集合中最后一个数字的位置）。
 
 * 为了按上面的思路进行求解，我们需要将nums数组进行升序排序，以便对所有的j<i，nums[j]<nums[i]。
+
+**42.（223:Medium）（非常经典题）Rectangle Area**
+* 该题直观上就知道答案应该是“**两矩形的面积和-重叠矩形面积**”。但第一个想法就是**根据两个矩形的相对位置进行分类讨论**，对不同情况的位置由两个对角坐标进行表示并进行面积的求解，当然该方法是**暴力求解**，虽然也能通过OJ，分类讨论的情况很多，非常易出错（具体分类情况请参看代码实现）。
+* 高效的思路是**根据重叠矩形四边的位置关系确定其面积**。如下图，重叠矩形的四边位置坐标分别为：left = max(A, E)、right = Math.min(C, G)、top = min(D, H)、bottom = max(B, F)。从而重叠矩形的面积overlap = (right - left) * (top - bottom)。
+
+![](https://leetcode.com/static/images/problemset/rectangle_area.png)
