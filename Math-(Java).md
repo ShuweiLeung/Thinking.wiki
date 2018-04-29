@@ -339,7 +339,7 @@ When n == 11, _ _ _ _ _ _ _ _ _ _ _ total choice is 9 * 9 * 8 * 7 * 6 * 5 * 4 * 
 **41.（368:Medium）（非常非常经典题）Largest Divisible Subset**
 * 该题使用的是**DP动态规划思想**，需要**注意上边的总结感想中提到的DP注意事项：某个状态的dp值一旦确定不能更改**。且**该题中dp数组是count[]**，count[i]代表nums[i]在可能的largest subset中出现的位次。**为了说明该题的解决原理，我们以下例作为说明**：
 
-nums = [1, 2, 4, 6, 8]
+nums =&nbsp;[1, 2, 4, 6, 8]
 
 count=&nbsp;&nbsp;1&nbsp;&nbsp;2&nbsp;&nbsp;3&nbsp;&nbsp;3&nbsp;&nbsp;4&nbsp;&nbsp;这里6其实是在1、2、6这个subset中，而8是在1、2、4、8这个subset中
 
