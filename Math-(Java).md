@@ -341,9 +341,9 @@ When n == 11, _ _ _ _ _ _ _ _ _ _ _ total choice is 9 * 9 * 8 * 7 * 6 * 5 * 4 * 
 
 nums = [1, 2, 4, 6, 8]
 
-count=  1  2  3  3  4       这里6其实是在1、2、6这个subset中，而8是在1、2、4、8这个subset中
+count=&nbsp;&nbsp;1&nbsp;&nbsp;2&nbsp;&nbsp;3&nbsp;&nbsp;3&nbsp;&nbsp;4&nbsp;&nbsp;这里6其实是在1、2、6这个subset中，而8是在1、2、4、8这个subset中
 
-pre  = -1  0  1  1  2       这里pre数组其实是为了维护subset的一个次序，相当于将subset前后元素用一根线串起来
+pre&nbsp;&nbsp;=&nbsp;-1&nbsp;&nbsp;0&nbsp;&nbsp;1&nbsp;&nbsp;1&nbsp;&nbsp;2 &nbsp;&nbsp;这里pre数组其实是为了维护subset的一个次序，相当于将subset前后元素用一根线串起来
 
 count[i]的值实际上是nums[i]对nums数组中“**所有**”小于nums[i]的值进行整除尝试得出的，并随着除数nums[j](j<i)的增大，从而更新count[i]的值，即若nums[i]%nums[j]=0，则count[i]=max(count[i],count[j]+1)（等号右边的count[i]是“**之前**”算出的nums[i]所在集合,count[j]+1是“**当前**”算出的nums[i]所在集合）
 
