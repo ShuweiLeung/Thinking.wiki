@@ -347,7 +347,7 @@ pre  = -1  0  1  1  2       这里pre数组其实是为了维护subset的一个�
 
 count[i]的值实际上是nums[i]对nums数组中“**所有**”小于nums[i]的值进行整除尝试得出的，并随着除数nums[j](j<i)的增大，从而更新count[i]的值，即若nums[i]%nums[j]=0，则count[i]=max(count[i],count[j]+1)（等号右边的count[i]是“**之前**”算出的nums[i]所在集合,count[j]+1是“**当前**”算出的nums[i]所在集合）
 
-而**pre数组存在的意义实际上是为后面返回ArrayList数组提供了方便**。
+而**pre数组存在的意义实际上是为后面返回ArrayList数组提供了方便**。pre=-1，作为nums[i]是当前集合中第一个元素的标志。
 
 此外，为了在一次遍历后直接取得count[]数组中最大的值，我们需要维护两个变量maxCount（largest divisible subset的大小）和对应的数字下标索引index（最大整除集合中最后一个数字的位置）。
 
