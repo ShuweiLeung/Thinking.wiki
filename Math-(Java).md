@@ -358,3 +358,38 @@ count[i]的值实际上是nums[i]对nums数组中“**所有**”小于nums[i]�
 * 高效的思路是**根据重叠矩形四边的位置关系确定其面积**。如下图，重叠矩形的四边位置坐标分别为：left = max(A, E)、right = Math.min(C, G)、top = min(D, H)、bottom = max(B, F)。从而重叠矩形的面积overlap = (right - left) * (top - bottom)。
 
 ![](https://leetcode.com/static/images/problemset/rectangle_area.png)
+
+**43.（396:Medium）（经典题）Rotate Function**
+* 该题有两种方法，一种是根据题意进行粗暴的解法，一种是根据规律推算。
+* **粗暴解法**：按照题目，每次顺时针移动一个元素并计算最新的F值，然后更新已知F的最大值。效率很低，只beat 4%。
+* **规律推算**：下面是逻辑推导出的公式，具体实现参看代码。（beat 99%）
+
+F(k) = 0 * Bk[0] + 1 * Bk[1] + ... + (n-1) * Bk[n-1]
+
+F(k-1) = 0 * Bk-1[0] + 1 * Bk-1[1] + ... + (n-1) * Bk-1[n-1]
+
+       = 0 * Bk[1] + 1 * Bk[2] + ... + (n-2) * Bk[n-1] + (n-1) * Bk[0]
+
+两式相减得：
+
+F(k) - F(k-1) = Bk[1] + Bk[2] + ... + Bk[n-1] + (1-n)Bk[0]
+
+              = (Bk[0] + ... + Bk[n-1]) - nBk[0]
+
+              = sum - nBk[0]
+
+将F(k-1)移到等式右边得：
+
+F(k) = F(k-1) + sum - nBk[0]
+
+那么只要求得Bk[0]，我们便可以求得递推式
+
+k = 0; B[0] = A[0];
+
+k = 1; B[0] = A[len-1];
+
+k = 2; B[0] = A[len-2];
+
+...
+
+基于上面公式推导，只要我们算出F(0)便可递推出F(1)...F(n-1)
