@@ -415,5 +415,12 @@ k = 2; B[0] = A[len-2];
 
 参考链接：[Bit Manipulation](https://segmentfault.com/a/1190000007318944)
 
-**45.（60:Medium）Permutation Sequence**
-* 该题和Array类Medium第31题思路类似。
+**45.（60:Medium）（非常经典题）Permutation Sequence**
+* 该题和Leetcode Array类Medium第31题思路类似，完全借鉴该题的思路即可，从最小的1234...序列开始推算。该思路虽然能通过OJ，但耗时非常长，仅能beat 0%。
+
+`下次复习时应参看discuss中更高效的方法`
+
+**46.（2:Medium）Add Two Numbers**
+* 该题其实就是一个链表处理的问题，一开始尝试将链表的值转化为整型，但无奈test case给的值对应的int、long均越界溢出。于是，只能尝试像String类中某个字符串加法的题目一样，进行字符串的加法，维护一个carryBit的进位变量，然后进行计算。可能数据结构选取不合适，只能beat 5%。
+
+`该题可能一边读取链表，一边进行加法计算，这样的效率会更高。下次复习时应参看discuss中解法，看看是否有该边读取边计算思路`
