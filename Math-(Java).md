@@ -455,4 +455,6 @@ k = 2; B[0] = A[len-2];
 * 所以首先我们要确定step，最后一个数用sum来表示，**如果target > sum说明还没加够，需要继续增加步数，必须让sum >= target**，然后才能进行分析。当sum - target为偶数，说明target与sum有相同的奇偶性，target就在此行，直接输出；如果sum - target为奇数，说明sum与target一奇一偶，那么step必须还得往后数，此时，如果step为偶数时 + 1， step为奇数时 + 2（简单来说就是使最终的step的sum值成为与target有相同奇偶性的下一个符合条件的行）
 
 **49.（50:Medium）Pow(x, n)**
-* 不知道该题想考察什么，直接使用Java自带的pow函数即可，为了避免越界，需要将n的类型由int强转为double。
+* 直接使用Java自带的pow函数即可，为了避免越界，需要将n的类型由int强转为double。
+
+`该题可能本意是希望让我们自己实现幂次运算，下次复习时需要参看学习discuss中的方法`
