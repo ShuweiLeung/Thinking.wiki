@@ -516,3 +516,5 @@ k = 2; B[0] = A[len-2];
 比如 (x + 3y) % y = x, 所以只需要一步从(x + 3y, y) -> (x, y)
 ```
 * 那么当我们在某一层得到tx、ty时，当tx > ty, tx = tx % ty，因为reach (tx,ty)时，最后一步一定是**tx** = tx + ty；类似的，当tx < ty， ty = ty % tx，因为reach (tx,ty)时，最后一步一定是**ty** = tx + ty。我们可以想象为，**这是一种借助取余的逆回溯方法**。
+
+**57.（233:Hard）Number of Digit One**
