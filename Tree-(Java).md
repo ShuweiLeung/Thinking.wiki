@@ -26,3 +26,14 @@
 **7.（538:Easy）（非常经典题）Convert BST to Greater Tree**
 * 该题一种方法是，先遍历所有的结点并将每个结点的val值保存到list中并升序排序，然后第二次遍历树，用indexOf()在list中找到当前结点的值，并将当前结点的val值更新为greater node。
 * 此外，因为是**二叉排序树**，所以所有比当前结点的val值大的结点都在右子树上，为了遍历更新所有的结点，我们采用**逆中序遍历**的顺序，先遍历所有右子树，得到右子树的所有结点值之和，也是所有比当前结点的val值大的结点值之和，然后再遍历左子树。我们**用sum值存储所有比当前结点值大的其他所有结点的val值之和**，包括当前结点的右子树结点，和当前结点的上层父结点和曾祖父结点以及它们的右子树等等。
+
+**8.（100:Easy）（非常经典题）Same Tree**
+* 一种方法是根据第一个树使用中序遍历存储到list中，然后再依照完成的中序遍历list顺序对比第二个树。这里可以每验证完一个结点，就从list中将当前头结点删除来确保同步。
+* 另一种方法是同时进行递归搜索对比，代码很简洁，思路如下：
+>     public boolean isSameTree(TreeNode p, TreeNode q) {
+>          if(p == null && q == null) return true;
+>          if(p == null || q == null) return false;
+>          if(p.val == q.val)
+>              return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+>          return false;
+>     }
