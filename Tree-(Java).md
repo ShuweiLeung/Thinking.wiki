@@ -29,7 +29,7 @@
 
 **8.（100:Easy）（非常经典题）Same Tree**
 * 一种方法是根据第一个树使用中序遍历存储到list中，然后再依照完成的中序遍历list顺序对比第二个树。这里可以每验证完一个结点，就从list中将当前头结点删除来确保同步。
-* 另一种方法是同时进行递归搜索对比，代码很简洁，思路如下：
+* 另一种方法是按照相同的搜索顺序**同时进行递归搜索DFS**对比，代码很简洁，思路如下：
 >     public boolean isSameTree(TreeNode p, TreeNode q) {
 >          if(p == null && q == null) return true;
 >          if(p == null || q == null) return false;
