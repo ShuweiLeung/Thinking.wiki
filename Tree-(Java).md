@@ -65,4 +65,5 @@
 >         }
 >     }
 
-**11.（108:Easy）Convert Sorted Array to Binary Search Tree**
+**11.（108:Easy）（经典题）Convert Sorted Array to Binary Search Tree**
+* 该题要求每个树和子树都是一个平衡树，所以我们需要递归的找中点，即先在nums数组中找到中点，然后再以nums数组的中点为分界线找左半部分数组的中点和右半部分数组的中点，然后递归的去建立。**找中点的公式可以为：(start + end) / 2，start和end是当前数组开始和结束索引**。
