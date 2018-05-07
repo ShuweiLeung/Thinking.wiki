@@ -37,3 +37,7 @@
 >              return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
 >          return false;
 >     }
+
+**9.（404:Easy）Sum of Left Leaves**
+* 该题只需求和左子树的左叶子节点值即可，可以用一个方向参数来指示当前递归的是否是左子树。
+* **注意**：求和的一定是**叶子**，而不能是中间节点！
