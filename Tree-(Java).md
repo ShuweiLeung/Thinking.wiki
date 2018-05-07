@@ -41,3 +41,26 @@
 **9.（404:Easy）Sum of Left Leaves**
 * 该题只需求和左子树的左叶子节点值即可，可以用一个方向参数来指示当前递归的是否是左子树。
 * **注意**：求和的一定是**叶子**，而不能是中间节点！
+
+**10.（563:Easy）（非常经典题，尤其笔记第二点）Binary Tree Tilt**
+* 该题要理解题意：**absolute difference** between the sum of **all left subtree node values** and the sum of **all right subtree node values**。注意这里的当前搜索到的根节点也要算进去，它也算父节点的子树中的节点。
+* Java中，我们可以**通过一个成员变量实现值的共享同步**，类似于ArrayList中，以该题的代码为例来理解：
+>     public class _563_BinaryTreeTilt {
+>         int result = 0;		//通过一个成员变量实现值的共享同步
+>         
+>         public int findTilt(TreeNode root) {
+>             postOrder(root);
+>             return result;
+>         }
+>         
+>         private int postOrder(TreeNode root) {
+>             if (root == null) return 0;
+>             
+>             int left = postOrder(root.left);
+>             int right = postOrder(root.right);
+>             
+>             result += Math.abs(left - right);
+>             
+>             return left + right + root.val;
+>         }
+>     }
