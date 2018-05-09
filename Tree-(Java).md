@@ -128,3 +128,5 @@
 
 **23.（111:Easy）Minimum Depth of Binary Tree**
 * 该题只是一个简单的DFS问题，当遍历的结点是叶子时返回当前叶子的深度，否则取左右子树中深度较小值返回即可，具体思路可参看代码实现。
+
+**24.（687:Easy）Longest Univalue Path**
