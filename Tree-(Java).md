@@ -114,3 +114,17 @@
 >         res += findPath(root.right, sum - root.val);
 >         return res;
 >     }
+
+`该题好像还有利用prefix来求解的方法，更高效，下次复习时参考discuss学习`
+
+**21.（235:Easy）（非常经典题）Lowest Common Ancestor of a Binary Search Tree**
+* 该题一定要注意到**题目中的关键字"Binary Search Tree"（二叉排序树）**，所以我们可以直接根据二叉排序树的性质求得答案。**假设p、q结点的值为p<q，当当前遍历的结点node.val < p时，那么Lowest Common Ancestor一定在node的右子树中；当node.val > q时，那么Lowest Common Ancestor一定在node的左子树中，当p < node.val < q时，当前结点node就是Lowest Common Ancestor**。（见代码实现1）
+* 对于更一般的没有特殊性质的二叉树，我们可以递归搜索整个树，统计以某个结点为起点的路径上是否包含p、q结点，若均包含，则在LCA指针为null的情况下当前结点就是Lowest Common Ancestor，否则Lowest Common Ancestor一定在深度更低的下层某个结点上；若只包含其一或者一个都不包含，则Lowest Common Ancestor一定在上层结点上，最糟糕的情况是整个树的根节点。（见代码实现2）
+
+**22.（501:Easy）（经典题）Find Mode in Binary Search Tree**
+* 该题我是用了HashMap来统计每一个结点val值的频率，最后取频率最高的val值加入返回数组中。
+
+`上面的方法只beat33%，discuss中应还有更高效的方法，不借助额外空间，下次复习时应该再研究`
+
+**23.（111:Easy）Minimum Depth of Binary Tree**
+* 该题只是一个简单的DFS问题，当遍历的结点是叶子时返回当前叶子的深度，否则取左右子树中深度较小值返回即可，具体思路可参看代码实现。
