@@ -90,3 +90,27 @@
 
 **18.（110:Easy）Balanced Binary Tree**
 * 该题只需要**记录每个结点左右子树的深度，然后作差比较**即可。用一个**成员变量作为全局变量，来表示目前遍历的所有子树是否均是平衡二叉树**。
+
+**19.（112:Easy）Path Sum**
+* 该题比较简单，只需要在递归到叶子结点时比较当前的搜索路径的val值之和是否等于sum即可。
+
+### Tree类问题一定要注意test case中root=null的情况，此外，还要注意当整个树只由一个根节点构成时，要注意该情况的特殊处理。
+
+**20.（437:Easy）（非常经典题）Path Sum III**
+* 该题的**难度在于"如何变换路径搜索的起点且保持路径上结点值之和同步"**。我们可以**递归的调用"主函数"，并且传入当前结点的左右孩子来更改路径的起点位置**。然后就可以按照Path Sum一中的递归传值来判断是否路径val和为sum。参考的代码如下：
+>     public int pathSum(TreeNode root, int sum) {
+>         if(root == null)
+>             return 0;
+>         return findPath(root, sum) + pathSum(root.left, sum) + pathSum(root.right, sum);	//注意pathSum是变换路径的起点，findPath是以传入结点为起点进行搜索
+>     }
+>      
+>     public int findPath(TreeNode root, int sum){		//以root为起点的向下搜索路径，sum值与主函数中的sum值不同，是剩余结点和应等于的sum值
+>         int res = 0;
+>         if(root == null)
+>             return res;
+>         if(sum == root.val)
+>             res++;
+>         res += findPath(root.left, sum - root.val);	//剩余结点值的和应为sum-root.val
+>         res += findPath(root.right, sum - root.val);
+>         return res;
+>     }
