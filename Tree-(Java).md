@@ -145,7 +145,8 @@
 第二种情况：
 该连续路径是一条折线段，所以我们需要比较分叉点左右两侧相同路径的长度，并把左右的长度加起来。
 该情况需要注意：
-1、交叉点为pathLen = 1的中间结点，我们在比较它左右两侧的值时，需要让交叉点左右两侧返回的leftLen和rightLen减去当前的pathLen（1），因为折现段并不包含第一个pathLen = 0的树根节点
+1、交叉点为pathLen = 1的中间结点，我们在比较它左右两侧的值时，需要让交叉点左右两侧返回的leftLen和rightLen减去当前的pathLen（1），
+因为折现段并不包含第一个pathLen = 0的树根节点
 2、交叉点在向上层返回值的时候，应取leftLen和rightLen中的较大值
    2    pathLen = 0
    |
@@ -158,7 +159,8 @@
 
 ```
 第三种情况：并不是针对路径长度，而是针对返回值
-对于pathLen = 2的val值为1的中间节点，它向上层返回时，应返回0，但由于pre结点（pathLen = 1的结点）在比较折线段长度时会减去它的pathLen（1），所以并不影响；当前层的pathLen-1（1）与上一层的pathLen（1）相等，所以也不影响返回值（Max(leftLen, rightLen)）。
+对于pathLen = 2的val值为1的中间节点，它向上层返回时，应返回0，但由于pre结点（pathLen = 1的结点）在比较折线段长度时会减去它的
+pathLen（1），所以并不影响；当前层的pathLen-1（1）与上一层的pathLen（1）相等，所以也不影响返回值（Max(leftLen, rightLen)）。
    2    pathLen = 0
    |
    2	pathLen = 1
@@ -167,3 +169,12 @@
       \
        1  pathLen = 1
 ```
+
+**25.（814:Medium）Binary Tree Pruning**
+* 该题很简单，只需要递归的判断左右子树是否不含1即可。具体思路参看代码实现。
+
+**26.（654:Medium）Maximum Binary Tree**
+* 该题很简单，维护一个max最大值变量和index最大值索引即可。递归建树，具体思路参看代码实现。
+
+**27.（513:Medium）Find Bottom Left Tree Value**
+* 维护两个全局变量leftmostVal和leftmostLayer，分别存储最左侧结点值和对应的深度，当我们便利到当前的左侧结点值时，若它比之前的左侧结点还深，则更新对应的leftmostVal和leftmostLayer变量。
