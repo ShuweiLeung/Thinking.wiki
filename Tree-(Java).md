@@ -158,7 +158,7 @@
 
 ```
 第三种情况：并不是针对路径长度，而是针对返回值
-对于pathLen = 2的val值为1的中间节点，它向上层返回时，应返回0。代表pathLen = 1的结点的右子树中，连续相同结点值路径长度为0。
+对于pathLen = 2的val值为1的中间节点，它向上层返回时，应返回0，但由于pre结点（pathLen = 1的结点）在比较折线段长度时会减去它的pathLen（1），所以并不影响；当前层的pathLen-1（1）与上一层的pathLen（1）相等，所以也不影响返回值（Max(leftLen, rightLen)）。
    2    pathLen = 0
    |
    2	pathLen = 1
