@@ -178,3 +178,6 @@ pathLen（1），所以并不影响；当前层的pathLen-1（1）与上一层�
 
 **27.（513:Medium）Find Bottom Left Tree Value**
 * 维护两个全局变量leftmostVal和leftmostLayer，分别存储最左侧结点值和对应的深度，当我们便利到当前的左侧结点值时，若它比之前的左侧结点还深，则更新对应的leftmostVal和leftmostLayer变量。
+
+**28.（515:Medium）（经典题）Find Largest Value in Each Tree Row**
+* 该题是一个非常典型的**BFS广度优先搜索**题目。需要注意的是，test case中会存在负数，且最后一个test case测试例是int型的最小值-2147483648，所以需要关注更新策略，将`val > max` 改为 `val >= max`。
