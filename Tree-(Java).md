@@ -368,7 +368,7 @@ j个结点的所有unique trees情况  n-j-1个结点的所有unique trees情况
 **44.（450:Medium）（经典题）Delete Node in a BST**
 * 该题其实是**一个删去二分搜索树中间结点后重构的问题**，因为删去中间结点后涉及到树结构的重建，所以需要分几种情况讨论。示例图如下：
 ```
-假设key=4
+假设被删节点的key=4
 第一种情况：被删结点的左右子树至少有一个为null
          10              10
         /               /
@@ -395,3 +395,6 @@ j个结点的所有unique trees情况  n-j-1个结点的所有unique trees情况
       /            /
      5            1
 ```
+
+**45.（103:Medium）Binary Tree Zigzag Level Order Traversal**
+* 该题很简单，就是一个BFS的应用，类似于第39题（102），在第39题的基础上，只需要维护一个dir方向变量，当dir=1时正序搜索，当dir=-1时倒序搜索。
