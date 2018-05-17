@@ -412,4 +412,12 @@ j个结点的所有unique trees情况  n-j-1个结点的所有unique trees情况
 
 `该题在discuss中还有其他更高效的答案，不需要使用BFS及队列，只需要用递归，下次复习时再研究`
 
-**49.（113:Medium）Path Sum II**
+**<49>?.（113:Medium）（经典题）（有疑问）Path Sum II**
+* 该题其实和第19题（112）一样，只不过多了一个路径的存储。
+
+`疑问：在传List引用的时候传的应该是指针地址，所以避免list集合的共享应该新建list将其中元素拷贝后再往下层传。但discuss中答案却直接传的地址而且还被accept，不懂为什么，下次复习时与其他同学讨论`
+
+**50.（117:Medium）Populating Next Right Pointers in Each Node II**
+* 该题好像去掉了“完全二叉树”的限制，成为了一个普通的二叉树。使用与第48题（116）相同的代码（BFS思路）也能通过OJ被accept。
+
+**<51>.（95:Medium）（非常非常经典题）Unique Binary Search Trees II**
