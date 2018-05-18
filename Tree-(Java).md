@@ -450,3 +450,41 @@ public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
         return null;
 }
 ```
+
+**53.（222:Medium）（非常经典题）Count Complete Tree Nodes**
+* 该题使用BFS或者DFS求解均超时，只不过DFS的效率要比BFS高而已。正确的方法当然还是利用完全二叉树的性质。
+* 因为该题并没有将结点存入数组中，所以不能使用左右孩子结点的位置是根节点的二倍或者二倍加一的性质。而应该利用完全二叉树的高度特性，比较以某一个结点为根的左右子树高度，从而求得树的结点数量。代码见下：
+
+```
+public int countNodes(TreeNode root) {
+	int leftDepth = leftDepth(root);
+	int rightDepth = rightDepth(root);
+
+	if (leftDepth == rightDepth)		//说明叶子结点布满了最后一层，对这样的满二叉树，结点总数为2^h-1，h为树高
+		return (int)Math.pow(2, leftDepth) - 1;
+		//return (1 << leftDepth) - 1;
+	else//说明以当前结点为根的子树上，最后一层并不是2^(h-1),即该子树不是满二叉树，所以递归求其左右子树的节点数，看看是否为满二叉树，1代表当前的根节点
+		return 1+countNodes(root.left) + countNodes(root.right);
+
+	}
+
+private int rightDepth(TreeNode root) {
+	// TODO Auto-generated method stub
+	int dep = 0;
+	while (root != null) {
+		root = root.right;
+		dep++;
+	}
+	return dep;
+}
+
+private int leftDepth(TreeNode root) {
+	// TODO Auto-generated method stub
+	int dep = 0;
+	while (root != null) {
+		root = root.left;
+		dep++;
+	}
+	return dep;
+}
+```
