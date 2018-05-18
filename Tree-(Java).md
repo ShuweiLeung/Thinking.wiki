@@ -493,3 +493,11 @@ private int leftDepth(TreeNode root) {
 
 **54.（98:Medium）（经典题）Validate Binary Search Tree**
 * 该题其实难度并不大，但需要注意几点：1. 对于右子树，右子树上的**所有**结点值**都要**比根节点值大，左子树上的**所有**结点值**都要**比根节点值小，因此我们在向下层递归搜索时，需要向函数传入一个上限值、一个下限值。 2. 最后几个test case中，结点值全部都是int的最大值2147483647或最小值-2147483648，所以我们应该**将上限值和下限值参数的类型调整为long型**。
+
+**55.（145:Hard）（非常经典题）Binary Tree Postorder Traversal**
+* 该题的递归DFS方法很简单，也很高效，beat 98%。
+* 对于该题的迭代循环解法，相比于之前的前序和中序遍历而言可能稍复杂。但我们仍可以将其转化为先序遍历，假如每次我们都将当前结点插入结果集的最开始位置，则有：根节点->右子树、根节点->左子树、右子树、根节点，巧妙地将其转化为另一种版本的中序遍历。具体可以参考代码实现。
+
+参考链接：[前序、中序、后序遍历迭代写法，只有一层while循环，强烈建议看](https://leetcode.com/problems/binary-tree-postorder-traversal/discuss/45551/Preorder-Inorder-and-Postorder-Iteratively-Summarization)
+
+`下次复习时应参看上面的参考链接，其中的迭代循环解法只涉及到一层while循环，面试时更容易想到且易理解`
