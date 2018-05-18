@@ -453,7 +453,7 @@ public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
 
 **53.（222:Medium）（非常经典题）Count Complete Tree Nodes**
 * 该题使用BFS或者DFS求解均超时，只不过DFS的效率要比BFS高而已。正确的方法当然还是利用完全二叉树的性质。
-* 因为该题并没有将结点存入数组中，所以不能使用左右孩子结点的位置是根节点的二倍或者二倍加一的性质。而应该利用完全二叉树的高度特性，比较以某一个结点为根的左右子树高度，从而求得树的结点数量。代码见下：
+* 因为该题并没有将结点存入数组中，所以不能使用左右孩子结点的位置是根节点的二倍或者二倍加一的性质。而应该**利用完全二叉树的高度特性**，比较以某一个结点为根的左右子树高度，从而求得树的结点数量。代码见下：
 
 ```
 public int countNodes(TreeNode root) {
@@ -488,3 +488,5 @@ private int leftDepth(TreeNode root) {
 	return dep;
 }
 ```
+
+`该题中，在求满二叉树的结点个数时，discuss中是按位移操作计算的，(1 << Depth) - 1。但自己并不懂这是什么意思，且该计算方法应该要比调用Math包的pow函数效率高的多。下次复习时再和别的同学请教。`
