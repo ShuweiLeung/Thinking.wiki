@@ -501,3 +501,7 @@ private int leftDepth(TreeNode root) {
 参考链接：[前序、中序、后序遍历迭代写法，只有一层while循环，强烈建议看](https://leetcode.com/problems/binary-tree-postorder-traversal/discuss/45551/Preorder-Inorder-and-Postorder-Iteratively-Summarization)
 
 `下次复习时应参看上面的参考链接，其中的迭代循环解法只涉及到一层while循环，面试时更容易想到且易理解`
+
+**56.（297:Hard）（非常非常经典题）Serialize and Deserialize Binary Tree**
+* 该题类似于第38题（449），只不过第38题需要序列化的是一个二分查找树，而此题只是一个普通的二叉树。
+* 正如在第38题中的分析，**对于普通的二叉树，我们必须用一个字符来代表null结点**。在Discuss中，高票答案思路是：**用先序遍历来存储树的搜索结果，null结点用"X"表示，每个结点值用","分隔以便反序列化时读取。在反序列化时，我们用一个队列从队头开始依次取出结点，而每次取出的结点都是该子树的树根，同时也是之前结点的子树，于是便可按该思想建树**。具体的实现细节参看代码实现。
