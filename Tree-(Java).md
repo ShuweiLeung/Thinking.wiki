@@ -426,5 +426,27 @@ j个结点的所有unique trees情况  n-j-1个结点的所有unique trees情况
 
 `该题除了DP思路以外，discuss中还有直接建树的方法，下次复习时应研究学习`
 
-**52.（236:Medium）Lowest Common Ancestor of a Binary Tree**
-* 
+**52.（236:Medium）（非常经典题）Lowest Common Ancestor of a Binary Tree**
+* 该题是第21题（235）的扩展，一开始尝试使用第21题（235）第二种更一般的解法，但发现该题的树节点val值可以重复，所以需要单独处理左右子树中p、q结点的个数。但是经过代码的修改，一直不能通过第30/31个test case。
+* discuss中有高票答案，非常巧妙。当遍历到的某一个结点值非null且等于p或q时，直接返回该结点给上层，此时包含**两种情况**：一种是root及其子树上只有一个p**或**q结点，此时当然是返回root；第二种情况是，root及其子树上包含有p**和**q结点，此时root就是最小的祖先，应返回root。如果当前的结点不为null，但也不等于p和q，则继续递归搜索左右子树，当左右子树递归函数返回值只有一个非空结点，则将其返回给上层；若均不为null，则当前层遍历的结点就是最小祖先，将其返回；否则返回null。该代码如下：
+
+```
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+	//当root不为null时，包含两种情况：一种是root及其子树上只有一个p“或”q结点，此时当然是返回root；第二种情况是，root及其子树上
+	//包含有p“和”q结点，此时root就是最小的祖先，应返回root
+	if (root == null || root == p || root == q) return root;	
+	    TreeNode left = lowestCommonAncestor(root.left, p, q);
+	    TreeNode right = lowestCommonAncestor(root.right, p, q);
+	    if(left!=null && right!=null)
+            return root;
+        
+        if(left!=null && right==null)	//如果直到根节点那层都只有一侧子树返回有具体结点，而另一侧返回null,说明p、q均在那个返回为非空结点的子树上
+            return left;
+        
+        if(left==null && right!=null)
+            return right;
+
+        //左右结点均为null
+        return null;
+}
+```
