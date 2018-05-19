@@ -534,8 +534,10 @@ private int leftDepth(TreeNode root) {
 
 **参考链接：**[Redundant connection I/II详解含代码](http://zxi.mytechroad.com/blog/?s=685.+Redundant+Connection+II)
 
-**60.（124:Hard）（非常非常经典题）（有疑问）Binary Tree Maximum Path Sum**
+**60.（124:Hard）（非常非常经典题）（有疑问，已解答）Binary Tree Maximum Path Sum**
 * 该题其实和前面某道题相似，不仅需要比较单边支路的和，也需要以某一个结点为中心的折线段的和，区别在于：**该题的path路径终点不一定是叶子结点，而起始结点和前面那道题一样，不一定是树的根节点**。
 * 该题同样也是用递归做，然后在每层递归的时候，比较单边支路和、折现段和，并且将较大单边支路返回给上层。
 
 `如果该题中结点值均小于0，已提交的accept代码是不是会有问题？下次复习时再仔细研究`
+
+`回答上面的疑问，答案是否定的，已提交代码没问题，因为每层向上一层返回时，返回的值是return Math.max(left, right) + node.val，即返回的至少是根节点大小的值，当左右路径和均小于0时，前面的代码已将left和right置为0，所以当整棵树的结点值均小于0时，程序结果应为root.val即树根的值`
