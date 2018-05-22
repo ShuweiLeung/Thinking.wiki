@@ -57,4 +57,8 @@
 * **为了方便处理，我们应先将输入的数组按"长度大小"和"字典序"排序，让短的字符串考前，让长度相同的情况下，字典序小的字符串靠前排列。这样当我们从左至右遍历数组的过程中，遍历到某个单词"abcd"，只要可建立集合set中存在它的前缀"abc"，那么"abcd"就是可构建的(根据集合的迭代构建)**。具体实现细节可以参看代码实现和参考讲解视频。
 * 参考链接：[简单方法讲解](https://www.youtube.com/watch?v=BpkEnyfJUag) [复杂全面方法讲解](http://zxi.mytechroad.com/blog/?s=720.+Longest+Word+in+Dictionary)
 
-**16.（594:Easy）Longest Harmonious Subsequence**
+**16.（594:Easy）（非常经典题）Longest Harmonious Subsequence**
+* **该题虽然涉及到Subsequence，但其实与subsequence没有多大关系，或者说subsequence中的元素位置对该题没有影响**。题目中说道**最大最小元素值只能差1，所以说明该subsequence只能由一种或者两种元素构成**。
+* 题目的关键就是用一个map集合来存储数组中各个元素以及各个元素的出现次数，然后遍历map集合，看看是否有比当前元素值大1的元素存在，若存在则计算这**两个元素出现的次数之和(即subsequence的长度)**，并与之前已求出的longest subsequence长度进行比较。
+* 这里的map集合可以选择**TreeMap，该集合在存储时自动按照key值升序来排列**，所以之后遍历的时候我们只需要比较后一个元素的值与前一个元素的值是否差1，若相差1则求其出现次数之和。当然也可以用普通的**HashMap**，之后遍历的时候只需要**通过map.contains(key+1)判断是否有比当前元素大1的元素值存在**。
+* 从上面的分析可以看出，**元素在数组中的位置并不影响结果**，即3223和2233效果是一样的。
