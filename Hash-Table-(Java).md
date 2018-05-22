@@ -63,9 +63,30 @@
 * 这里的map集合可以选择**TreeMap，该集合在存储时自动按照key值升序来排列**，所以之后遍历的时候我们只需要比较后一个元素的值与前一个元素的值是否差1，若相差1则求其出现次数之和。当然也可以用普通的**HashMap**，之后遍历的时候只需要**通过map.contains(key+1)判断是否有比当前元素大1的元素值存在**。
 * 从上面的分析可以看出，**元素在数组中的位置并不影响结果**，即3223和2233效果是一样的。
 
-**17.（205:Easy）（非常经典题）Isomorphic Strings**
+**<17>.（205:Easy）（非常经典题）Isomorphic Strings**
 * 一开始解决问题的思路是：把类似于“paper”和“title”的单词**全部转化为“ABACD”形式**表示，然后比较他们转化为统一表示后值是否对应相等 beat 10%
-* 之后在accept答案中**非常高效的一种解法**：我们可以**统计每个字符出现的频率，并比较每一个时刻当前位置两字符的频率是否相等**。因为若两个字符不是统一表示的话，字符出现的频率一定会有偏差，即可能在某一时刻'b'在s串中出现了2次，但在t串中只出现了1次，此时直接返回false即可。只有在每一个时刻，当前遍历的字符在之前出现的次数都相等时，两个字符串s和t才能被统一表示。
+* 之后在accept答案中**非常高效的一种解法**：存储每个字符最后一次出现的位置，而不是严格意义上的寻找映射关系。即对于s字符串和t字符串的第i个位置字符，我们判断这两个串中对应的字符上次出现的位置是否相同，若不相同说明这两个字符不能严格对应，若相同就可以继续比较。该思路beat 80%。
+* 上面的第二个思路并不是严格意义上的字符映射，我们可以也设立两个长度为257的数组（ascii表共256个字符，数组初始化为0）：一个是int类型的smap，它代表s串中字符与t串字符的映射关系；一个是boolean类型的tmap，它代表t串中字符与s串中字符是否已经建立了映射关系。该思路beat 84%，具体思路见下边代码及注释：
+```
+public boolean isIsomorphic(String s, String t) {
+	int[] smap = new int[257];	//asc码的值从1-256，代表s中字符映射的字符
+	boolean[] tmap = new boolean[257];		//true代表该字符已经被映射使用
+	
+	for(int i = 0; i < s.length(); i++) {
+		if(smap[s.charAt(i)] == 0) {
+			if(tmap[t.charAt(i)] == true)	//即t串中该字符之前已经被映射使用过了，不能再映射。即一个字符不能映射两个值，返回false
+				return false;
+			smap[s.charAt(i)] = t.charAt(i);	//t串中该字符之前没有被映射过才能继续比较
+			tmap[t.charAt(i)] = true;
+		}
+		else {
+			if((char)smap[s.charAt(i)] != t.charAt(i))	//对于已经建立映射关系的字符，查看s中该字符之前映射的字符与当前t中第i个字符是否相同
+				return false;
+		}
+	}
+	return true;
+}
+```
 
 **<18>.（438:Easy）（非常经典题）Find All Anagrams in a String**
 * 该题**最直接的方法**是：从左至右遍历s串，对于每一个位置，都比较s中从当前位置开始长度为p的子串是否与p相等。比较的方法也同样是利HashTable，在某一时刻看当前元素出现的次数是否与另外一个子串中对应元素相同，代码如下，比较a、b两个字符串是否相等：
@@ -89,3 +110,5 @@ public boolean helper(String a, String b) {
 `上面该粗暴的直接做法也能accept，但只beat 8.72%。Discuss中高效解法是滑动窗口算法，且有人给出了滑动窗口算法的模板，没怎么看懂，下次复习时再和同学一起研究讨论`
 
 **参考链接**：[Sliding Window algorithm template to solve all the Leetcode substring search problem.](https://leetcode.com/problems/find-all-anagrams-in-a-string/discuss/92007/Sliding-Window-algorithm-template-to-solve-all-the-Leetcode-substring-search-problem.)
+
+**19.（290:Easy）Word Pattern**
