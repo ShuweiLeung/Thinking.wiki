@@ -111,4 +111,24 @@ public boolean helper(String a, String b) {
 
 **参考链接**：[Sliding Window algorithm template to solve all the Leetcode substring search problem.](https://leetcode.com/problems/find-all-anagrams-in-a-string/discuss/92007/Sliding-Window-algorithm-template-to-solve-all-the-Leetcode-substring-search-problem.)
 
-**19.（290:Easy）Word Pattern**
+**19.（290:Easy）（非常经典题）Word Pattern**
+* 该题其实和第17题（205）的本质一模一样，但因为该题中str是一个以空格分隔的单词组合，即我们将str分隔成数组后，元素是长度大于1的字符串，所以只能使用第17题（205）的第三种思路来解决。又考虑到str分解后的数组元素是单词而不是字符，所以我们这里将smap作为单词向pattern中字符映射的HashMap，key是String单词，value是其映射到pattern的字符；同样用pmap来表示pattern中字符是否已经有映射关系，只不过此处pmap仍是长度为257的boolean数组。具体实现过程参看代码实现，breat 96%。
+
+**20.（739:Easy）（非常经典题）Daily Temperatures**
+* 该题使用**堆栈**，从左往右遍历，对不能处理的元素先存入堆栈，堆栈中元素是降序排列的，即栈顶元素最小。直接看代码实现和备注来理解该题的求解思路，beat 73%：
+```
+public int[] dailyTemperatures(int[] temperatures) {
+    Stack<Integer> stack = new Stack<>();
+    int[] res = new int[temperatures.length];	//数组初始化时元素值为你0，所以在下面for循环中未处理的元素值就为0，同时也说明这些元素的值非常大，后面没有比它们更大的元素
+    for(int i = 0; i < temperatures.length; i++) {
+    	//注意是while循环，当i位置比之前位置元素值大的时候，循环判断是否比之前堆栈里所有元素都大，而不是只判断和单前栈顶一个元素的关系
+        while(!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {	
+            int top = stack.pop();
+            res[top] = i - top;	//注意处理的是数组下标为top的结果
+        }	
+        stack.push(i);	//注意存入的是i，位置下标，若temperatures[i] > temperatures[stack.peek()]，则在上面的while循环中已经处理了比temperatures[i]小的元素，所以堆栈中元素是降序的，栈顶元素最小
+    }
+    return res;
+}
+```
+* 该题好像是[leetcode 496题](https://leetcode.com/problems/next-greater-element-i/description/)的扩展
