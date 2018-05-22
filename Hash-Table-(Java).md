@@ -67,5 +67,25 @@
 * 一开始解决问题的思路是：把类似于“paper”和“title”的单词**全部转化为“ABACD”形式**表示，然后比较他们转化为统一表示后值是否对应相等 beat 10%
 * 之后在accept答案中**非常高效的一种解法**：我们可以**统计每个字符出现的频率，并比较每一个时刻当前位置两字符的频率是否相等**。因为若两个字符不是统一表示的话，字符出现的频率一定会有偏差，即可能在某一时刻'b'在s串中出现了2次，但在t串中只出现了1次，此时直接返回false即可。只有在每一个时刻，当前遍历的字符在之前出现的次数都相等时，两个字符串s和t才能被统一表示。
 
-**18.（438:Easy）Find All Anagrams in a String**
-* 
+**<18>.（438:Easy）（非常经典题）Find All Anagrams in a String**
+* 该题**最直接的方法**是：从左至右遍历s串，对于每一个位置，都比较s中从当前位置开始长度为p的子串是否与p相等。比较的方法也同样是利HashTable，在某一时刻看当前元素出现的次数是否与另外一个子串中对应元素相同，代码如下，比较a、b两个字符串是否相等：
+```
+public boolean helper(String a, String b) {
+      if (a == null || b == null || a.length() != b.length()) return false;
+      int[] dict = new int[26];
+      for (int i = 0; i < a.length(); i++) {
+          char ch = a.charAt(i);
+          dict[ch-'a']++;
+      }
+      for (int i = 0; i < b.length(); i++) {
+          char ch = b.charAt(i);
+          dict[ch-'a']--;
+          if (dict[ch-'a'] < 0) return false;
+      }
+      return true;
+}
+```
+
+`上面该粗暴的直接做法也能accept，但只beat 8.72%。Discuss中高效解法是滑动窗口算法，且有人给出了滑动窗口算法的模板，没怎么看懂，下次复习时再和同学一起研究讨论`
+
+**参考链接**：[Sliding Window algorithm template to solve all the Leetcode substring search problem.](https://leetcode.com/problems/find-all-anagrams-in-a-string/discuss/92007/Sliding-Window-algorithm-template-to-solve-all-the-Leetcode-substring-search-problem.)
