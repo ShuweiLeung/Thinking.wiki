@@ -121,7 +121,7 @@ public int[] dailyTemperatures(int[] temperatures) {
     Stack<Integer> stack = new Stack<>();
     int[] res = new int[temperatures.length];	//数组初始化时元素值为你0，所以在下面for循环中未处理的元素值就为0，同时也说明这些元素的值非常大，后面没有比它们更大的元素
     for(int i = 0; i < temperatures.length; i++) {
-    	//注意是while循环，当i位置比之前位置元素值大的时候，循环判断是否比之前堆栈里所有元素都大，而不是只判断和单前栈顶一个元素的关系
+    	//注意是while循环，当i位置比之前位置元素值大的时候，循环判断是否比之前堆栈里所有元素都大，而不是只判断和当前栈顶一个元素的关系
         while(!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {	
             int top = stack.pop();
             res[top] = i - top;	//注意处理的是数组下标为top的结果
