@@ -112,7 +112,7 @@ public boolean helper(String a, String b) {
 **参考链接**：[Sliding Window algorithm template to solve all the Leetcode substring search problem.](https://leetcode.com/problems/find-all-anagrams-in-a-string/discuss/92007/Sliding-Window-algorithm-template-to-solve-all-the-Leetcode-substring-search-problem.)
 
 **19.（290:Easy）（非常经典题）Word Pattern**
-* 该题其实和第17题（205）的本质一模一样，但因为该题中str是一个以空格分隔的单词组合，即我们将str分隔成数组后，元素是长度大于1的字符串，所以只能使用第17题（205）的第三种思路来解决。又考虑到str分解后的数组元素是单词而不是字符，所以我们这里将smap作为单词向pattern中字符映射的HashMap，key是String单词，value是其映射到pattern的字符；同样用pmap来表示pattern中字符是否已经有映射关系，只不过此处pmap仍是长度为257的boolean数组。具体实现过程参看代码实现，breat 96%。
+* **该题其实和第17题（205）的本质一模一样**，但因为该题中str是一个以空格分隔的单词组合，即我们将str分隔成数组后，元素是长度大于1的字符串，所以只能使用第17题（205）的第三种思路来解决。又考虑到str分解后的数组元素是单词而不是字符，所以我们这里将smap作为单词向pattern中字符映射的HashMap，key是String单词，value是其映射到pattern的字符；同样用pmap来表示pattern中字符是否已经有映射关系，只不过此处pmap仍是长度为257的boolean数组。具体实现过程参看代码实现，breat 96%。
 
 **20.（739:Easy）（非常经典题）Daily Temperatures**
 * 该题使用**堆栈**，从左往右遍历，对不能处理的元素先存入堆栈，堆栈中元素是降序排列的，即栈顶元素最小。直接看代码实现和备注来理解该题的求解思路，beat 73%：
