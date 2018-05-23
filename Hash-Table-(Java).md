@@ -114,7 +114,7 @@ public boolean helper(String a, String b) {
 **19.（290:Easy）（非常经典题）Word Pattern**
 * **该题其实和第17题（205）的本质一模一样**，但因为该题中str是一个以空格分隔的单词组合，即我们将str分隔成数组后，元素是长度大于1的字符串，所以只能使用第17题（205）的第三种思路来解决。又考虑到str分解后的数组元素是单词而不是字符，所以我们这里将smap作为单词向pattern中字符映射的HashMap，key是String单词，value是其映射到pattern的字符；同样用pmap来表示pattern中字符是否已经有映射关系，只不过此处pmap仍是长度为257的boolean数组。具体实现过程参看代码实现，breat 96%。
 
-**20.（739:Easy）（非常经典题）Daily Temperatures**
+**20.（739:Medium）（非常经典题）Daily Temperatures**
 * 该题使用**堆栈**，从左往右遍历，对不能处理的元素先存入堆栈，堆栈中元素是降序排列的，即栈顶元素最小。直接看代码实现和备注来理解该题的求解思路，beat 73%：
 ```
 public int[] dailyTemperatures(int[] temperatures) {
@@ -133,4 +133,14 @@ public int[] dailyTemperatures(int[] temperatures) {
 ```
 * 该题好像是[leetcode 496题](https://leetcode.com/problems/next-greater-element-i/description/)的扩展
 
-**21.（451:Easy）Sort Characters By Frequency**
+**21.（451:Medium）（非常经典题）Sort Characters By Frequency**
+* 该题其实解决思路还是比较简单的，就是统计每个字符的频率，然后按频率从高到低输出字符即可，但关键是如何获取词频并由高到低进行排序。
+* 该题显然使用**Map**来解决，但在初始化Map时无法建立一个**按value值排序**的比较器，只能建立按key值排序的比较器。若需要按value值排序，我们**需要另外借用Collections的方法**，在使用Collections.sort()方法时，参数中传入一个比较器对象参数才可以。（beat 52%）
+* **参考链接**：[Map按Key和Value分别进行排序](https://blog.csdn.net/wthfeng/article/details/51934704)
+
+`该题除了利用比较器进行排序以外，Discuss中貌似还有不借用比较器进行排序的方法，下次复习时研究学习`
+
+**22.（748:Medium）（经典题）Shortest Completing Word**
+* 因为licensePlate中存在非字母字符，所以一开始想用正则表达式过滤出非字母字符，但后来发现并没有必要，我们在遍历licensePlate的时候判断当前字符的asc码是大于等于'a'同时小于等于'z'，那么该字符一定就是字母。**正则表达式过滤很耗时**。过滤出字母后，我们就可以统计出每个字符的频率map，该map集合用长度为26的int数组实现。
+* 之后遍历words数组，因为每个word都需要以map数组作参照，所以我们并不直接在map数组上进行运算，而是对每个word都新建一个长度为26的int数组，通过统计出单词字符的频率后与map数组作比较，求出答案。具体的实现细节直接参看代码实现。
+
