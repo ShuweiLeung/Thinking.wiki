@@ -132,3 +132,5 @@ public int[] dailyTemperatures(int[] temperatures) {
 }
 ```
 * 该题好像是[leetcode 496题](https://leetcode.com/problems/next-greater-element-i/description/)的扩展
+
+**21.（451:Easy）Sort Characters By Frequency**
