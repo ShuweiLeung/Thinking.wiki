@@ -144,7 +144,7 @@ public int[] dailyTemperatures(int[] temperatures) {
 * 因为licensePlate中存在非字母字符，所以一开始想用正则表达式过滤出非字母字符，但后来发现并没有必要，我们在遍历licensePlate的时候判断当前字符的asc码是大于等于'a'同时小于等于'z'，那么该字符一定就是字母。**正则表达式过滤很耗时**。过滤出字母后，我们就可以统计出每个字符的频率map，该map集合用长度为26的int数组实现。
 * 之后遍历words数组，因为每个word都需要以map数组作参照，所以我们并不直接在map数组上进行运算，而是对每个word都新建一个长度为26的int数组，通过统计出单词字符的频率后与map数组作比较，求出答案。具体的实现细节直接参看代码实现。（beat 55%）
 
-**23.（347:Medium）（经典题）Top K Frequent Elements**
+**23.（347:Medium）（非常经典题）Top K Frequent Elements**
 * 该题一种思路和第21题（451）一样，通过使用Comparator自定义比较器，将map集合中键值对按value值大小降序排列，最后输出前k个key即可。（beat 50%+）
 * 另外一种方法是，建立好map集合后，再次遍历map的keyset，建立一个以频率排序的数组，数组元素存储的是频率为当前下标的元素列表集合，之后从该数组的最后一个位置往前遍历，当元素值不为null时，添加进res结果集中，直到res结果集中有k个元素为止。简单来说，**先建立key-value映射，之后又根据keu-value映射关系建立value-key映射**。具体实习参考代码。（beat 89%）
 
@@ -195,3 +195,11 @@ public int leastBricks(List<List<Integer>> wall) {
         return wall.size() - count;
 }
 ```
+
+**28.（525:Medium）（非常经典题）Contiguous Array**
+* 该题一开始想要**DP动态规划**做，但发现**递推式并不容易推导出来，每一项状态互相牵扯的因素有很多**。
+* 正确的思路当然还是使用**Hash表**：先**将所有的0元素全部都改为-1**，这样的话，如果找到sum(i,j)==0，那么说明从i到j是一个连续的满足条件的子数组。累计计算从开始位置到目前遍历位置的所有元素值之和，然后查看map集合中有没有与当前sum和值一样的记录，若有的话，说明从之前求得该sum值的索引下标start开始，到当前遍历位置的索引下标end之间的元素值之和为0。**例如前10个元素和为10，前20个元素和也为10，说明从第11到第二十之间的元素和为0，且是连续的**。**map集合的key是sum值，value是第一次求得该sum值的位置索引**。
+* **注意**：当我们当前求得的sum已经存在于Map集合中时，并**不更新该sum值对应的value**（最开始的下标索引），因为我们要取**最长的**contiguous Array。
+
+**29.（692:Medium）（非常经典题）Top K Frequent Words**
+* 该题完全参照第23题（347）第二种思路做即可，beat 85%。同样也是先建立word-frequency的map集合，然后再遍历一遍map集合，建立frequency-words的映射集合（用数组实现），然后根据频率从高到低添加进结果集中返回即可。
