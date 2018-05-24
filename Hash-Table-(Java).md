@@ -158,3 +158,19 @@ public int[] dailyTemperatures(int[] temperatures) {
 * 该题容易想到的方法是：将字符串以空格作为间隔拆分成数组，然后对每个单词，使用**indexOf()方法**搜索dict前缀中有没有匹配项，有则将匹配项加入结果集中，没有则将原来单词加入结果集中，beat 17%。
 * 另外一种思路是使用**前缀树**。`该思路之前没有接触过，相关算法及数据结构也没有学习，等下次复习时再研究，该方法更高效，大概是第一种思路的四到五倍。`
 
+**26.（648:Medium）（非常经典题）Replace Words**
+* 该题一**开始尝试按照Leetcode 第18题4 sum的思路求解**，但需要做一些**额外的准备工作**：将四个数组中的元素及其所属集合分别在map中记录，然后将4个数组合并为一个数组并排序，之后使用**4指针解法**（同LC 18题），只是在每次求得一个符合条件的4元素元组后，需要判断4个元素是否来自4个不同的集合。但是，该方法涉及到大量的集合建立、读取、以及数组元素复制的操作，理论上思路正确，但“**超时**”。
+* 正确的方法并不是使用集合的复制、合并等，而是从A、B集合中各取两个值存入map集合，value是该两数和的数量，同时从C、D集合中各取两个值，它应该是A、B集合中两元素和的相反数。即，Take the arrays A and B, and compute all the possible sums of two elements. Put the sum in the Hash map, and increase the hash map value if more than 1 pair sums to the same value.Compute all the possible sums of the arrays C and D. If the hash map contains the opposite value of the current sum, increase the count of four elements sum to 0 by the counter in the map.
+* **注意**：What about the other combinations like (B,C), (A,D), (A,C) and (B,D)
+
+Let us take the four numbers as :**1,2,-6,3**
+
+Possible combinations are:
+		
+(1+2) and (-6+3)
+(1-6) and (2+3)
+(1+3) and (2-6)
+(2-6) and (1+3)
+(2+3) and (1-6)
+
+In all the above cases, as you can see, the total sum is Zero. So, we can choose to combine any two arrays and we get the same result.
