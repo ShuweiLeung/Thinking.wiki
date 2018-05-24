@@ -202,4 +202,4 @@ public int leastBricks(List<List<Integer>> wall) {
 * **注意**：当我们当前求得的sum已经存在于Map集合中时，并**不更新该sum值对应的value**（最开始的下标索引），因为我们要取**最长的**contiguous Array。
 
 **29.（692:Medium）（非常经典题）Top K Frequent Words**
-* 该题完全参照第23题（347）第二种思路做即可，beat 85%。同样也是先建立word-frequency的map集合，然后再遍历一遍map集合，建立frequency-words的映射集合（用数组实现），然后根据频率从高到低添加进结果集中返回即可。
+* 该题**完全参照第23题（347）第二种思路做即可**，beat 85%。同样也是先建立word-frequency的map集合，然后再遍历一遍map集合，建立frequency-words的映射集合（用数组实现），然后根据频率从高到低添加进结果集中返回即可。
