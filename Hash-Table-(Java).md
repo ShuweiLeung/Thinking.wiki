@@ -160,8 +160,8 @@ public int[] dailyTemperatures(int[] temperatures) {
 
 **26.（648:Medium）（非常经典题）Replace Words**
 * 该题一**开始尝试按照Leetcode 第18题4 sum的思路求解**，但需要做一些**额外的准备工作**：将四个数组中的元素及其所属集合分别在map中记录，然后将4个数组合并为一个数组并排序，之后使用**4指针解法**（同LC 18题），只是在每次求得一个符合条件的4元素元组后，需要判断4个元素是否来自4个不同的集合。但是，该方法涉及到大量的集合建立、读取、以及数组元素复制的操作，理论上思路正确，但“**超时**”。
-* 正确的方法并不是使用集合的复制、合并等，而是从A、B集合中各取两个值存入map集合，value是该两数和的数量，同时从C、D集合中各取两个值，它应该是A、B集合中两元素和的相反数。即，Take the arrays A and B, and compute all the possible sums of two elements. Put the sum in the Hash map, and increase the hash map value if more than 1 pair sums to the same value.Compute all the possible sums of the arrays C and D. If the hash map contains the opposite value of the current sum, increase the count of four elements sum to 0 by the counter in the map.
-* **注意**：What about the other combinations like (B,C), (A,D), (A,C) and (B,D)
+* **正确的方法**并不是使用集合的复制、合并等，而是从A、B集合中各取两个值存入map集合，value是该两数和的数量，同时从C、D集合中各取两个值，它应该是A、B集合中两元素和的相反数。即，Take the arrays A and B, and compute all the possible sums of two elements. Put the sum in the Hash map, and increase the hash map value if more than 1 pair sums to the same value.Compute all the possible sums of the arrays C and D. If the hash map contains the opposite value of the current sum, increase the count of four elements sum to 0 by the counter in the map.
+* **注意**：What about the other combinations like (B,C), (A,D), (A,C) and (B,D)？
 
 Let us take the four numbers as :**1,2,-6,3**
 
@@ -174,3 +174,24 @@ Possible combinations are:
 (2+3) and (1-6)
 
 In all the above cases, as you can see, the total sum is Zero. So, we can choose to combine any two arrays and we get the same result.
+
+`该题好像还有binary search的解法，下次复习时再研究`
+
+**27.（554:Medium）（非常经典题）Brick Wall**
+* 该题其实需要从每行公共长度最多的位置切下，那么穿过的砖块数量就是最少的。因此我们用一个HashMap来存储每一行以砖块为分界点的不同长度数量，取其中公共长度数量最多的地方向下且，即是答案，墙的高度减去这个公共长度最多的数量就是答案，具体的思路见下边代码：
+```
+public int leastBricks(List<List<Integer>> wall) {
+	if(wall.size() == 0) return 0;
+        int count = 0;
+        Map<Integer, Integer> map = new HashMap<Integer, Integer>();	//key是每一行的每一块砖块截止位置的长度，value是该长度在每一行的个数
+        for(List<Integer> list : wall){
+            int length = 0;
+            for(int i = 0; i < list.size() - 1; i++){
+                length += list.get(i);
+                map.put(length, map.getOrDefault(length, 0) + 1);		
+                count = Math.max(count, map.get(length));		//取公共长度最多的位置来切，count是每一行有该长度的数量
+            }
+        }
+        return wall.size() - count;
+}
+```
