@@ -226,3 +226,13 @@ public int leastBricks(List<List<Integer>> wall) {
 **33.（187:Medium）（经典题）Repeated DNA Sequences**
 * 该题还算比较简单，通常的做法是，用一个map来存储已经遍历的字符串，key是已遍历字符串，value是出现次数，在遍历过程中我们会多次存取map以判断该字符串序列是否已出现过，若出现过则加入res集合即可。
 * 简化的方法是，我们不用map存储已遍历集合，而是使用set，若当前字符串已出现在set集合，则将其直接加入res结果集中即可，省去了多余的修改map中value值出现次数的操作，大大提高了效率。
+
+**34.（355:Medium）（非常非常经典题）Design Twitter**
+* 该题应该是**常见的FLAG面试题，System Design**。
+* 我们**用两个Map集合存储两种关系，一种是follower-followee关系，另一种是user-tweet关系（这里只是指某一个user发过的消息）**。开始的时候尝试使用user-recentTweets关系，虽然getNewsFeed操作在这样的设计下实现非常简单，但unfollow等操作实现非常复杂，即使实现的思路正确，却被OJ判为超时。此外，**为了辨别所有的tweets中，哪个tweet是先发的，我们需要设立一个成员变量（全局变量）作为时间戳，每有一个user发布了一个tweet，我们将tweet标记为当前时间戳，并将时间戳加1**。**在这样的结构设计下，核心难点在于实现getNewsFeed操作**。
+* getNewsFeed操作需要遍历指定user的所有followee的tweet，并取其中时间戳最大的10个（因为时间戳越大，说明越是最新发布的）。对于时间戳的比较，这里使用了优先队列并自定义了一个比较器，从而实现**最小堆**，维持堆中元素的数量最大为10个。当堆元素已经有10个时，我们比较当前的tweet时间戳和堆顶（时间戳最小）的tweet，如果当前tweet时间戳大，则加入堆，并删去当前的堆顶tweet，否则说明该followee的所有tweet发布时间都早于当前堆顶的tweet发布时间，直接break，进行下一个followee的遍历。
+
+`该题其实设计起来还是有一些复杂的，下次复习时需要再看，beat 21%`
+
+**35.（138:Medium）Copy List with Random Pointer**
+* 
