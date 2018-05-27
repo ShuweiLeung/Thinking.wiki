@@ -1,6 +1,28 @@
 ### 该页笔记始于"2018.5.27"，结于“2018.xxxx”，使用Java语言
 
+## 关于链表问题中pre指针的初始化
+### 链表处理的过程中常涉及到"cur和pre指针的互操作"，当cur为头结点时，它没有前一个结点，此时我们常把pre设为null。当cur不为头结点，pre一般情况下就是当前cur的前一个结点。
+
 ***
 
-**1.（237:Easy）Delete Node in a Linked List**
-* 
+**1.（237:Easy）（非常经典题）Delete Node in a Linked List**
+* 该题主要对链表存储的考察。**在一般情况下，要删除链表的一个节点，需要知道当前节点的前驱节点。该题没有给出前驱节点，所以就需要将当前节点的后继节点的值复制到当前节点，然后删除后继节点即可**。
+
+**2.（206:Easy）（非常经典题）Reverse Linked List**
+* **iterative 解法**：总结就是得到下一个节点，更改当前节点指向，将指针往下移动，直到过完整个linkedlist.
+* **recursive 解法**：总结是传给helper method两个节点，cur和pre（最开始是head和null), 先用n1存当前节点的next，然后把当前节点的next指向pre，然后一直recursively call help method直到过完整个linkedlist.
+* 具体思路参看代码实现。
+
+**参考链接**：[迭代和递归解法](https://segmentfault.com/a/1190000004708243)
+
+`该题用dfs不知道为什么会内存溢出，下次复习时与同学请教讨论`
+
+**3.（21:Easy）（经典题）Merge Two Sorted Lists**
+* 设立两个指针cur1和cur2分别指向l1和l2，然后设立pre指向合并后的链表，比较cur1和cur2的结点值，将较小的节点插入新链表，并将pre指针后移。
+
+**4.（83:Easy）Remove Duplicates from Sorted List**
+* 设立一个pre指针，设立一个cur指针指向pre之后的结点，当pre的结点值和cur的结点值相同的时候，cur后移直到第一个与pre结点值不相同的结点，然后更新pre指针位置和cur指针，重复上述操作。
+
+**5.（141:Easy）（非常非常经典题）Linked List Cycle**
+* 首先需要注意：链表中的环不一定是首尾相连，也可能是链表中间某个结点和尾结点相连接。
+* 正如Array类中的一题相似，我们需要**设立两个快慢指针，若有环，这两个指针一定会相遇**。
