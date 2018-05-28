@@ -26,3 +26,37 @@
 **5.（141:Easy）（非常非常经典题）Linked List Cycle**
 * 首先需要**注意**：**链表中的环不一定是首尾相连，也可能是链表中间某个结点和尾结点相连接**。
 * 正如Array类中的一题相似，我们需要**设立两个快慢指针，若有环，这两个指针一定会相遇**。
+
+**6.（203:Easy）Remove Linked List Elements**
+* 只需要遍历链表寻找节点值与给定值相等的结点，然后将其删去就可以了
+
+**7.（234:Easy）（非常非常经典题）Palindrome Linked List**
+* 使用**快慢指针**和**链表倒置**进行判断。
+* This can be solved by reversing the 2nd half and compare the two halves. Let's start with an example `[1, 1, 2, 1]`.
+* In the beginning, set two pointers `fast` and `slow` starting at the head.
+
+1 -> 1 -> 2 -> 1 -> _null_ 
+
+sf
+
+(1) **Move**: `fast` pointer goes to the end, and `slow` goes to the middle.
+
+```
+1 -> 1 -> 2 -> 1 -> _null_ 
+          s          f
+```
+
+(2) **Reverse**: the right half is reversed, and `slow` pointer becomes the 2nd head.
+
+```
+1 -> 1    null <- 2 <- 1      
+h                      s
+```
+
+(3) **Compare**: run the two pointers `head` and `slow` together and compare.
+
+```
+1 -> 1    null <- 2 <- 1             
+     h            s
+```
+
