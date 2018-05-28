@@ -60,3 +60,17 @@ h                      s
      h            s
 ```
 
+**8.（160:Easy）（非常非常经典题）Intersection of Two Linked Lists**
+* 一开始尝试**使用set集合**存储listA的链表结点，之后再遍历listB的结点，并判断listB当前结点是否在set集合中，但该方法**超时**。
+* 其实，该题的关键是，**使listA和listB的遍历起点是在同一起跑线上的，在这里我们使用一个小的技巧，当listA遍历到结尾后，跳转到listB的起点继续遍历。同理，当listB遍历到结尾后，跳转到listA的起点继续遍历**。示意图如下：
+```
+listA: A1-A2-A3-A4-C1-C2-C3
+listB: B1-B2-C1-C2-C3
+我们将listA与listB连起来，那么遍历路径将变为
+A: A1-A2-A3-A4-C1-C2-C3-B1-B2-C1-C2-C3
+	 	        *     ^
+B: B1-B2-C1-C2-C3-A1-A2-A3-A4-C1-C2-C3
+		        *     ^
+```
+* 我们可以发现经过两个链表头尾的连接，从*号位置开始两个链表指针从相同起点开始进行遍历，在^处发现相交点。具体实现请参看代码。
+* 参考链接：[中文思路视频讲解](https://www.youtube.com/watch?v=boL6SCyQqSk)
