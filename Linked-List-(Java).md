@@ -73,4 +73,4 @@ B: B1-B2-C1-C2-C3-A1-A2-A3-A4-C1-C2-C3
 		        *     ^
 ```
 * 我们可以发现经过两个链表头尾的连接，从*号位置开始两个链表指针从相同起点开始进行遍历，在^处发现相交点。具体实现请参看代码。
-* 参考链接：[中文思路视频讲解](https://www.youtube.com/watch?v=boL6SCyQqSk)
+* **参考链接**：[中文思路视频讲解](https://www.youtube.com/watch?v=boL6SCyQqSk)
