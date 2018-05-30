@@ -96,3 +96,6 @@ int moreThan1 = len - avgLen * k;  //比平均长度多1的分段个数（利用
 
 **13.（24:Medium）（经典题）Swap Nodes in Pairs**
 * 该题其实和第12题（328）相似，但难度并没有第12题（328）大，也是设立两个指针pair1和pair2分别指向奇偶对的第一元素和第二个元素，交换两结点位置后，向后移动即可。此外需要设立一个pre指针指向之前已交换结点位置的链表结尾，用于连接新旧链表。
+
+**14.（109:Medium）（非常非常经典题）Convert Sorted List to Binary Search Tree**
+* 
