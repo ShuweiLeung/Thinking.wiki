@@ -20,7 +20,7 @@
 * 正常的**思考过程**是，我们用一个min变量在push时保存当前stack中最小的数值，但当pop时，若出栈数字等于min，那么我们需要更新min值，但此时我们没有之前比较的历史记录，因此，需要设立一个minStack来保存之前的历史最小值记录。**具体思路**是，用minStack保存到当前元素的最小值集合，在push时，只有x比minStack栈顶元素小时，才将x同时push进minStack，**minStack维护的是一个"递减"数列**。在出栈时，若stack.pop() != minStack.peek()，那么不对minStack进行处理，否则应同时将minStack出栈（stack.pop() = minStack.peek()）。
 * 那么我们可能就会想到，**如果stack.pop()的元素比minStack栈顶元素大,却比minStack栈底元素小,那么在pop出minStack的栈顶元素后,当前最小元素是否应为之前stack出栈的元素,这样便发生错误呢**?其实不然，假如依次`5，4，6，2，3`入stack栈，minStack为`5，4，2`。在pop时，直接将3出栈，因为3 > 2，所以不对minStack进行操作。但我们会发现，此时并不会出现开始提到的问题，因为元素3是后入栈的，所以在它出栈时，并不会对之前已入栈元素的大小关系造成影响。具体实现参看代码。
 
-**6.（503:Easy）（非常经典题）Next Greater Element II**
+**6.（503:Medium）（非常经典题）Next Greater Element II**
 * 该题和第2题（496）的思路相近，都**需要用到map和stack集合**，**区别**在于：1. 该题nums数组中可能会出现**重复元素**，所以map的key应为nums中的下标索引，value为该位置的next greater element的值。 2. 该题nums数组是circular的，为一个环，因此我们应该循环遍历两遍nums数组，求解所有的next greater element。具体思路看代码。**该思路优化：不用map集合，而改用长度为nums的数组作为map功能，应该更高效**。（beat 22%）
 
 `该题应该还有其他更高效的方法，下次复习时参看discuss`
