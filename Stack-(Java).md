@@ -24,3 +24,10 @@
 * 该题和第2题（496）的思路相近，都**需要用到map和stack集合**，**区别**在于：1. 该题nums数组中可能会出现**重复元素**，所以map的key应为nums中的下标索引，value为该位置的next greater element的值。 2. 该题nums数组是circular的，为一个环，因此我们应该循环遍历两遍nums数组，求解所有的next greater element。具体思路看代码。**该思路优化：不用map集合，而改用长度为nums的数组作为map功能，应该更高效**。（beat 22%）
 
 `该题应该还有其他更高效的方法，下次复习时参看discuss`
+
+**7.（636:Medium）（非常经典题）Exclusive Time of Functions**
+* 根据题目中给的例子，我们可以看出来，当一个函数start了之后，并不需要必须有end，可以直接被另一个程序start的时候强行关闭。而且，在某个时间点上调用end时，也不需要前面非得调用start，可以直接在某个时间点来个end，这样也算执行了1秒，得+1秒（end是指在某一秒的末尾结束，那一秒也算该程序运行的时间）。且end与堆顶的function id一定是相等的，类似于括号匹配。具体实现看代码。
+
+**8.（341:Medium）（经典题）Flatten Nested List Iterator**
+* 该题**给了NestedInteger的接口，不是让我们继承该接口来进行方法的重写实现，而是像一个"目录"一样，告诉我们该类有哪些方法我们可以直接调用**。
+* 该题主要是在构造方法初始化时，将传入的list进行递归的搜索，按搜索顺序存入一个全局的list成员变量中，之后设立一个全局成员指针i，当i<list.size()时，hasNext()返回true；调用next()方法，返回list.get(i)，并将i指针加1即可。
