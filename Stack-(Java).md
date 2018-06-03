@@ -57,4 +57,8 @@
 
 `自己的实现代码写的并不简洁，下次复习时可以参看discuss中的代码`
 
-**12.（150:Medium）Evaluate Reverse Polish Notation**
+**12.（150:Medium）（经典题）Evaluate Reverse Polish Notation**
+* 该题其实就是逆波兰表达式（后缀表达式）的计算，借用堆栈即可。该题简单的地方在于，题目的输入已经将中缀表达式转化为了后缀表达式，所以比较容易。
+
+**13.（补）（844:Easy）Backspace String Compare**
+* 该题类似于word中文字编辑与删除的底层实现，借用堆栈stack即可。
