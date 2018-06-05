@@ -77,5 +77,36 @@
 **16？？.（未做）（770:Hard）Basic Calculator IV**
 * 太复杂，要毕设答辩没做，**下次复习时再做**，该题同样也属于String类题目，当时也没做。
 
-**17.（316:Hard）Remove Duplicate Letters**
-* 
+**17.（316:Hard）（非常经典题）Remove Duplicate Letters**
+* 该题需要**注意**：字典序最小的序列必须是存在于字符串中的，不能是自己取每个distinct字符然后自己排序然后返回，而这个排序后的序列可能不存在与字符串中。
+* 该题参考的Discuss中高票答案，思路如下：
+
+The basic idea is to **find out the smallest result letter by letter** (one letter at a time). Here is the thinking process for input "cbacdcbc":
+
+1. find out the last appeared position for each letter;
+
+```
+数字代表每个字母最后一次出现的位置
+    c - 7
+    b - 6
+    a - 2
+    d - 4
+```
+
+2. find out the smallest index from the map in step 1 (a - 2);  找出map中最小的索引，即某个字母最后一次出现的位置位于最前面
+3. the first letter in the final result must be the smallest letter from index 0 to index 2;  从[0,2]中找出最小的字母，因为a最后在2处出现，所以必须在[0,2]中选一个字母
+4. repeat step 2 to 3 to find out remaining letters.
+```
+    the smallest letter from index 0 to index 2: a
+    the smallest letter from index 3 to index 4: c
+    the smallest letter from index 4 to index 4: d
+    the smallest letter from index 5 to index 6: b
+```
+
+so the result is "acdb"
+
+**Notes:**
+
+1. after one letter is determined in step 3, it need to be **removed from the "last appeared position map"**, and the same letter should be ignored in the following steps
+2. in step 3, the **beginning index of the search range should be the index of previous determined letter plus one**,end指针可能后移，也可能不后移，比如[0,2]中存在字母比'a'还小，则搜索区域截止的位置不变，只改变搜索的起始位置(该选定字符索引下标加1)
+
