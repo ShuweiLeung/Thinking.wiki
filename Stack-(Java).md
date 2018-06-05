@@ -110,3 +110,4 @@ so the result is "acdb"
 1. after one letter is determined in step 3, it need to be **removed from the "last appeared position map"**, and the same letter should be ignored in the following steps
 2. in step 3, the **beginning index of the search range should be the index of previous determined letter plus one**,end指针可能后移，也可能不后移，比如[0,2]中存在字母比'a'还小，则搜索区域截止的位置不变，只改变搜索的起始位置(该选定字符索引下标加1)
 
+`该题被分为Greedy贪心算法类题目，"贪心"体现的位置可能在于指定搜索区域内找出最小字母，下次复习时与同学讨论请教。此外该题应该还有其他思路，下次复习时再研究学习`
