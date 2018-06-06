@@ -34,3 +34,45 @@ for (char c : str.toCharArray())
 
 **5.（826:Medium）（非常经典题）Most Profit Assigning Work**
 * 该题其实难度并不大，只需要**让每个worker做尽量大难度的任务而且该任务的收益还必须尽量高**，同时，为了一次遍历的同时确定每个人的具体任务，我们需要从worker最小的数开始，因此要将worker数组排序，这样后面的worker一定会比之前的worker能做的任务难度大，且收益可能也会多，便能一次便利获取所有worker的最大总收益。但需要**注意几点**：1. worker数组不一定顺序排列，因此要排序 2. difficulty数组不一定有序，但difficulty和profit对应位置一定正确，因此要用map绑定难度和收益，并根据难度排序 3. **可能某两个任务的难度相同而收益不同，这样在建立map集合时要记录收益大的那个任务**
+* **参考链接**：[花花讲解，包括另一种Greedy思路](http://zxi.mytechroad.com/blog/greedy/leetcode-826-most-profit-assigning-work/)
+
+**6.（845:Medium）（经典题）Longest Mountain in Array**
+* 该题其实类似于滑动窗口，我们固定左边界不动，一直向右移动右窗口，在保证当前[left,right]之间有一个最高点的时候，若再次出现上升趋势的序列，则要比较当前mountain的长度与之前的最长长度并更新，然后将左边界移动到当前上升序列开始的第一个元素位置，继续新的搜索。若当前窗口内全是递减序列，则将左边界右移，即窗口向右滑动。
+
+**7.（828:Hard）（非常经典题）Unique Letter String**
+* 如果考虑每一个子串，那么不仅情况很多，而且非常耗时，一定会超时。正确的方法是"变换一种思路"：**与其考虑每个字符串中有哪些distinct字符，不如考虑让每一个字符若成为子串中的distinct字符，有多少个符合条件的子串**。具体思路见下：
+
+Let's think about **how a character can be found as a unique character**.
+
+Think about string `"XAXAXXAX"` and focus on making the second `"A"` a unique character.
+
+We can take `"XA(XAXX)AX"` and between `"()"` is our substring.
+
+We can see here, to make the second `"A"` counted as a uniq character, we need to:
+
+1. insert `"("` somewhere between the first and second `A`
+2. insert `")"` somewhere between the second and third `A`
+
+For step 1 we have `"A(XA"` and `"AX(A"`, 2 possibility.
+
+For step 2 we have `"A)XXA"`, `"AX)XA"` and `"AXX)A"`, 3 possibilities.
+
+So there are in total `2 * 3 = 6` ways to make the second `A` a unique character in a substring.
+
+In other words, there are only 6 substring, in which this `A` contribute 1 point as unique string.
+
+**Instead of** counting all unique characters and struggling with all possible substrings,
+we can count for every char in S, how many ways to be found as a unique char.
+We count and sum, and it will be out answer.
+
+**Explanation:**
+
+1. `index[26][2]` record **last two occurrence index** for every upper characters.记录当前字符之前出现的最后两次位置
+2. Initialise all values in `index` to `-1`.
+3. Loop on string S, for every character `c`, update its last two occurrence index to `index[c]`.
+4. Count when loop. For example, if "A" appears once at index 3, 6, 9 seperately, we need to count:
+```
+        For the first "A": (6-3) * (3-(-1))"
+        For the second "A": (9-6) * (6-3)"
+        For the third "A": (N-9) * (9-6)"
+```
