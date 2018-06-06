@@ -24,7 +24,7 @@ for (char c : str.toCharArray())
 **3.（838:Medium）（经典题）Push Dominoes**
 * 该题之所以被分为双指针问题，个人认为多米诺骨牌的关键就需要找到最近的两个向左或向右偏的位置，然后利用夹逼原则，决定出中间初始为静止竖立位置的后续状态。分情况讨论并编写代码即可，具体的分类参看代码实现。
 
-**4.（567:Medium）（非常非常经典题）Permutation in String**
+**<4>.（567:Medium）（非常非常经典题）Permutation in String**
 * 该题是Permutation题目，当然可以使用以前的方法，**求出s1中字符所有的permutations**，然后在s2中使用indexOf()来求得是否存在该permutation，否则求下一个permutation。若所有的permutation都不存在与s2中，则返回false。但显然该方法比较麻烦，也不是本体考察的重点。
 * 真正的方法是使用**滑动窗口思想**，我们首先统计出s1中字符及出现次数的map映射集合，然后在s2中设定一个窗口，右移右边界直到某一时刻找到一个permutation或者超出了map集合中对应字符的出现次数。当出现第二种情况时，右移左边界，使重新满足map集合出现次数的条件。具体思路参看代码实现及参考链接。
 * 参考链接：[非常形象的滑动窗口及其本质讲解，强烈建议反复参看！](https://leetcode.com/problems/permutation-in-string/discuss/102590/8-lines-slide-window-solution-in-Java)
