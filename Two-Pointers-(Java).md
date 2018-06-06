@@ -42,6 +42,8 @@ for (char c : str.toCharArray())
 **7.（828:Hard）（非常经典题）Unique Letter String**
 * 如果考虑每一个子串，那么不仅情况很多，而且非常耗时，一定会超时。正确的方法是"变换一种思路"：**与其考虑每个字符串中有哪些distinct字符，不如考虑让每一个字符若成为子串中的distinct字符，有多少个符合条件的子串**。具体思路见下：
 
+**Intuition:**
+
 Let's think about **how a character can be found as a unique character**.
 
 Think about string `"XAXAXXAX"` and focus on making the second `"A"` a unique character.
