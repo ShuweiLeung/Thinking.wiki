@@ -17,3 +17,29 @@
 * 该题感觉**有一定难度**，思路需要整理清楚才能求解。
 
 `该题还有其他思路，下次复习时可以学习`
+
+**<4>.（743:Medium）（难题）（非常经典题）Network Delay Time**
+* 该题使用 **Djikstra's 算法**，它是一个有向图，具体思路参考代码。
+
+It is a **direct graph**.
+
+1. Use Map<Integer, Map<Integer, Integer>> to store the source node, target node and the distance between them.
+2. Offer the node K to a PriorityQueue.
+3. Then keep getting the closest nodes to the current node and calculate the distance from the source (K) to this node (absolute distance). Use a Map to store the shortest absolute distance of each node.
+4. Return the node with the largest absolute distance.
+ 
+`该题大方向使用Djikstra's 算法，实现细节比较复杂，下次复习时还需要再看再研究`
+
+**5.（373:Medium）Find K Pairs with Smallest Sums**
+* 该题我是用的**最直接的方法**，直接用一个PriorityQueue，建立一个比较器，让二元数组和最小的排在堆顶（最小堆），然后将所有排列组合情况都加入到优先队列中，最后取前k个返回。（beat 17%）
+
+`上面的实现方法没有使用元素升序的性质，所以下次复习时应该参考更高效的方法`
+
+**<6>.（787:Medium）Cheapest Flights Within K Stops**
+* 该题同样是一道graph题目，和第4题（743）类似，我们用 Dijkstra's algorithm算法求最短路径，同时维护一个可继续前进的步数，该步数必须大于等于0，否则返回-1。具体思路请参看代码实现及注释。
+
+**<7>.???（778:Medium）（该题不会做）Swim in Rising Water**
+* 该题不会做，下次复习时与其他同学请教
+
+**8.（407:Medium）Trapping Rain Water II**
+* 该题是Leetcode Array类题目中的第42题的扩展，
