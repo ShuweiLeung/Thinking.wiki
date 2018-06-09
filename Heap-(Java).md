@@ -70,5 +70,11 @@ It is a **direct graph**.
 
 `上面的思路是二分搜索（beat 92%），下次复习时可以参看其他discuss中的思路`
 
-**12.（295:Hard）Find Median from Data Stream**
-* 
+**12.（295:Hard）（非常非常经典题）Find Median from Data Stream**
+* 该题一种方法是使用Heap，设立两个Heap，一个最大堆less，一个最小堆bigger，当添加的num比less的堆顶元素小或相等时加入到less堆，否则加入到bigger堆。此外要保证两个堆的元素数量不超过1，这样确保中位数只需要从两个堆的堆顶元素获取即可。具体可以参看下图示例和参考链接。
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/09/295-ep51-2.png)
+
+* 参考链接：[花花讲解视频，Heap和Binary Search两种方法](http://zxi.mytechroad.com/blog/?s=295.+Find+Median+from+Data+Stream)
+
+`该题还有二分法的解法，下次复习时再参考花花的讲解视频学习`
