@@ -58,12 +58,17 @@ It is a **direct graph**.
 
 `该题还有其他更高效的方法，下次复习时参考discuss`
 
-**11.（786:Hard）K-th Smallest Prime Fraction**
+**11.（786:Hard）（非常经典题）K-th Smallest Prime Fraction**
 * **参考链接**：[Summary of solutions for problems "reducible" to LeetCode 378](https://leetcode.com/problems/k-th-smallest-prime-fraction/discuss/115819/Summary-of-solutions-for-problems-"reducible"-to-LeetCode-378)。Discuss中关于第k小问题的总结
 * **对于数组长度上千的问题规模，算法时间复杂度在O(n^2)的算法是一定会超时的，只能为O(n)或O(nlogn)**。
 * 这里参考花花的**二分搜索思路**，**该思路同样适用于Leetcode 378/719题**，同样的思路。**二分搜索并不是直接找到第K个分数，而是设立一个上限m，当小于m的分数为k个时，我们寻找到k个分数中的最大值即为答案**；否则调整二分搜索的low和high，使小于m的分数个数为合适值。
 
 ![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/02/786-ep168.png)
 
-* 我们参考图片右上角的矩阵，我们在实现时并不是将其构造出来，而是虚拟的用两个i指针i、j来模拟。矩阵中的元素M[i][j]=A[i]/A[j]。且对于某个位置M[i][j]，M[i][j] < M[i][j-1]（即左面的分数比右边的分数大），M[i][j] > M[i-1][j]（即上面的分数比下面的分数小）。右下角的表格是二分搜索的一个过程。那么当low和high固定后，我们扫描每一行寻找比当前m小的分数个数，当扫描到某个位置A[i]/A[j]>m时，则该行不用再往后扫描，根据上面的性质，当前的i、j代表的分数是当前小于m的分数中最大的。具体实现思路可以参看代码及参考链接视频。
+* 我们参考图片右上角的矩阵，我们在实现时并不是将其构造出来，而是虚拟的用两个i指针i、j来模拟。矩阵中的元素**M[i][j]=A[i]/A[j]**。且对于某个位置M[i][j]，**M[i][j] < M[i][j-1]**（即左面的分数比右边的分数大），**M[i][j] > M[i-1][j]**（即上面的分数比下面的分数小）。右下角的表格是二分搜索的一个过程。那么当low和high固定后，我们扫描每一行寻找比当前m小的分数个数，当扫描到某个位置A[i]/A[j]>m时，则该行不用再往后扫描，根据上面的性质，当前的i、j代表的分数是当前小于m的分数中最大的。具体实现思路可以参看代码及参考链接视频。
 * **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/two-pointers/leetcode-786-k-th-smallest-prime-fraction/)
+
+`上面的思路是二分搜索（beat 92%），下次复习时可以参看其他discuss中的思路`
+
+**12.（295:Hard）Find Median from Data Stream**
+* 
