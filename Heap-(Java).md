@@ -88,4 +88,7 @@ It is a **direct graph**.
 * 该题**对于每一个"渐入点"，将当前"最大"高度和渐入点的x轴坐标存入结果集中;对于每一个"离开点"，将当前"次大"高度和离开点的x轴坐标存入结果集中**。为了解决当离开点的次大高度为0的情况，我们初始时将0加入到优先队列中。该题的**具体思路请参看代码及详细代码注释，和参考链接视频**。
 * **参考链接**：[花花讲解视频](http://zxi.mytechroad.com/blog/tree/leetcode-218-the-skyline-problem/) [Edward Shi讲解(只有一半讲解)](https://www.youtube.com/watch?v=7AE-VCGEhtI)
 
+**14.（818:Hard）Race Car**
+* 非常难的题目，参考视频教程：[花花两种方法讲解](http://zxi.mytechroad.com/blog/?s=818.+Race+Car)
 
+`该题可以用DP或Binary Search来求解，因为题目较难，讲解视频时间较长，第一次做时没看，下次复习时参考花花视频学习研究`
