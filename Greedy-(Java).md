@@ -66,7 +66,7 @@ Step 1: First we check our requirement is to get small number. As 1<2 so the ser
 ```
 
 ```
-Step 2: Now we need big number **that is  greater than** 1. As 4>1 so series  will be 2,1,4
+Step 2: Now we need big number that is  greater than 1. As 4>1 so series  will be 2,1,4
 ```
 
 ```
