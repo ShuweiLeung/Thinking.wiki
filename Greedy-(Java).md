@@ -51,3 +51,50 @@ public int findMinArrowShots(int[][] points) {
 
 **7.（649:Medium）（非常经典题）Dota2 Senate**
 * 该题是贪心算法题，**为了争取利益的最大化，R党派参议员一定优先禁止相邻最近的下一个D党派参议员的权利，同样D党派也是优先禁止相邻下一个最近的R党派参议员权利**。为了便于做出上述决策，我们**分别用两个队列保存两个党派参议员的下标索引，同时取队列头进行比较**，索引低的参议员会禁止另一个其他党派索引高的参议员，然后**将该索引小的参议员的索引加n再次插入队尾，代表该参议员可以进入下一轮的投票过程**。
+
+**8.（376:Medium）（非常非常经典题）Wiggle Subsequence**
+* 该题用贪心算法思想非常经典，非常奇妙。我们可以发现，如果要使数字序列相邻两数的difference上下摆动，要做到：小->大->小->大->...，而**应用贪心算法思想，若要使该符合条件的子序列长度尽量长，应使小的数尽量小，大的数尽量大，这样才能找到一个最长子序列**。我们可以参考下面的示例进行理解：
+
+Now for explanation, we take example series:`2,1,4,5,6,3,3,4,8,4`
+
+```
+First we check if the series is starting as (big, small) or (small, big). So as 2,1 is big, small. So we will start the loop as we need small number first that is 1 as 2 is already there.
+```
+
+```
+Step 1: First we check our requirement is to get small number. As 1<2 so the series will be 2,1
+```
+
+```
+Step 2: Now we need big number **that is  greater than** 1. As 4>1 so series  will be 2,1,4
+```
+
+```
+Step 3: Now we need small number. But 5>4 so 4 will be replaced by 5. So the series will become 2,1,5
+```
+
+```
+Step 4:  We need small number. But 6>5. Series will be 2,1,6
+```
+
+```
+Step 5: Require small number. 3<6. Series will be 2,1,6,3
+```
+
+```
+Step 6: Require big number. 3=3. No change in series 2,1,6,3
+```
+
+```
+Step 7: Require big number. 4>3. Series will become 2,1,6,3,4
+```
+
+```
+Step 8:  Require small number. 8>4. 8 will  replace 4 and series will become 2,1,6,3,8
+```
+
+```
+Step 9: Require small number. 4<8. So final series will  be 2,1,6,3,8,4
+```
+
+Answer is 6.
