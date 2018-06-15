@@ -57,44 +57,24 @@ public int findMinArrowShots(int[][] points) {
 
 Now for explanation, we take example series:`2,1,4,5,6,3,3,4,8,4`
 
-```
-First we check if the series is starting as (big, small) or (small, big). So as 2,1 is big, small. So we will start the loop as we need small number first that is 1 as 2 is already there.
-```
+`First we check if the series is starting as (big, small) or (small, big). So as 2,1 is big, small. So we will start the loop as we need small number first that is 1 as 2 is already there.`
 
-```
-Step 1: First we check our requirement is to get small number. As 1<2 so the series will be 2,1
-```
+`Step 1: First we check our requirement is to get small number. As 1<2 so the series will be 2,1`
 
-```
-Step 2: Now we need big number that is  greater than 1. As 4>1 so series  will be 2,1,4
-```
+`Step 2: Now we need big number that is  greater than 1. As 4>1 so series  will be 2,1,4`
 
-```
-Step 3: Now we need small number. But 5>4 so 4 will be replaced by 5. So the series will become 2,1,5
-```
+`Step 3: Now we need small number. But 5>4 so 4 will be replaced by 5. So the series will become 2,1,5`
 
-```
-Step 4:  We need small number. But 6>5. Series will be 2,1,6
-```
+`Step 4:  We need small number. But 6>5. Series will be 2,1,6`
 
-```
-Step 5: Require small number. 3<6. Series will be 2,1,6,3
-```
+`Step 5: Require small number. 3<6. Series will be 2,1,6,3`
 
-```
-Step 6: Require big number. 3=3. No change in series 2,1,6,3
-```
+`Step 6: Require big number. 3=3. No change in series 2,1,6,3`
 
-```
-Step 7: Require big number. 4>3. Series will become 2,1,6,3,4
-```
+`Step 7: Require big number. 4>3. Series will become 2,1,6,3,4`
 
-```
-Step 8:  Require small number. 8>4. 8 will  replace 4 and series will become 2,1,6,3,8
-```
+`Step 8:  Require small number. 8>4. 8 will  replace 4 and series will become 2,1,6,3,8`
 
-```
-Step 9: Require small number. 4<8. So final series will  be 2,1,6,3,8,4
-```
+`Step 9: Require small number. 4<8. So final series will  be 2,1,6,3,8,4`
 
 Answer is 6.
