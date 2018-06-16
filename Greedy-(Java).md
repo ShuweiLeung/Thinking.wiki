@@ -133,21 +133,20 @@ Answer is 6.
 
 **14.（630:Hard）（非常非常经典题）Course Schedule III**
 * 该题直接贴代码，参考下边的注释：
-```
-public int scheduleCourse(int[][] courses) {
-    //贪心策略，优先上截止日期早的课程
-    Arrays.sort(courses,(a,b)->a[1]-b[1]); //Sort the courses by their deadlines (Greedy! We have to deal with courses with early deadlines first)
-    PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->b-a);//用来存储已经上过的课，按课程时长大小降序排列
-    int time=0;
-    for (int[] c:courses) 
-    {
-       time+=c[0]; // add current course to a priority queue
-       pq.add(c[0]);
-       //这里是用if而不是while，原因是，在上一轮循环结束时，time一定是小于当前的c[1]的，那么此时如果上了c课程，则会超过c的截止日期。于是此时的选择
-       //是：从pq中删去课程时长最长的课程。这个持续时间最长的课程有两种情：1.一种是之前上过的课程中有比c的持续时间更长的课，我们将其drop掉 2.当前的
-       //c课程持续时间就是最长的，那么我们只好放弃这门课。无论是哪种情况，均会保证time再次符合条件（这也是一种贪心策略）
-       if (time>c[1]) time-=pq.poll(); //If time exceeds, drop the previous course which costs the most time. (That must be the best choice!)
-    }        
-    return pq.size();
-}
-```
+
+>     public int scheduleCourse(int[][] courses) {
+>         //贪心策略，优先上截止日期早的课程
+>         Arrays.sort(courses,(a,b)->a[1]-b[1]); //Sort the courses by their deadlines (Greedy! We have to deal with courses with early deadlines first)
+>         PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->b-a);//用来存储已经上过的课，按课程时长大小降序排列
+>         int time=0;
+>         for (int[] c:courses) 
+>         {
+>            time+=c[0]; // add current course to a priority queue
+>            pq.add(c[0]);
+>            //这里是用if而不是while，原因是，在上一轮循环结束时，time一定是小于当前的c[1]的，那么此时如果上了c课程，则会超过c的截止日期。于是此时的选择
+>            //是：从pq中删去课程时长最长的课程。这个持续时间最长的课程有两种情：1.一种是之前上过的课程中有比c的持续时间更长的课，我们将其drop掉 2.当前的
+>            //c课程持续时间就是最长的，那么我们只好放弃这门课。无论是哪种情况，均会保证time再次符合条件（这也是一种贪心策略）
+>            if (time>c[1]) time-=pq.poll(); //If time exceeds, drop the previous course which costs the most time. (That must be the best choice!)
+>         }        
+>         return pq.size();
+>     }
