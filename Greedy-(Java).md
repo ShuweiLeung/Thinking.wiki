@@ -118,3 +118,36 @@ Answer is 6.
 3. **二者有两个及两个以上数字的交集**，那么不用做任何处理。
 
 `该题只有一个数字相交的情况逻辑比较绕，下次复习时最好再仔细琢磨一下，具体实现参看代码及注释`
+
+**13.（330:Hard）（非常经典题）Patching Array**
+* 这是贪心算法的一个应用。举个例子，对于数组 [1, 2, 3, 8] ：
+1. 用一个miss来表示当前缺失的数，初始时为1，num[0] = 1，它的覆盖范围为 [1, 1] ，可以补足miss = 1
+2. 那么哪个数是num[0]达不到的呢？答案是：miss + nums[0] = 2。那么向数组申请一个新的数nums[1]，它们的覆盖范围为 [1, 3] 发现可以补足miss = 2。
+3. 那么哪个数是它们两达不到的呢？答案是：miss + nums[1] = 4。那么向数组申请一个新的数nums[2]，它们的覆盖范围为 [1, 6] 发现3可以补足miss = 4
+4. 那么哪个数是它们三达不到的呢？答案是：miss + nums[2] = 7。那么向数组申请一个新的数nums[3]，发现由于8大于7，因此miss要自己申请一个7，此时由于7的加入，覆盖范围变为了 [1, 13]
+5. 那么下一个 [1, 2, 3, 7]达不到的呢？答案是：miss + miss(补丁7) = 14。由于8 < 14因此可以覆盖到14，且它们的覆盖范围变为[1, 21]
+* 对于情况5，当前的miss由nums[0..i]的和不能构成，nums[0..i]的和最大为miss-1，现在将其加入到数组中，他们最大的和可能为2*miss-1，2*miss可能不能达到
+* 依此思维类推进行实现，具体思路参看代码及注释
+
+`每次miss+nums[i]的原因还不是很懂，下次复习时与其他同学请教`
+
+**14.（630:Hard）（非常非常经典题）Course Schedule III**
+* 该题直接贴代码，参考下边的注释：
+```
+public int scheduleCourse(int[][] courses) {
+    //贪心策略，优先上截止日期早的课程
+    Arrays.sort(courses,(a,b)->a[1]-b[1]); //Sort the courses by their deadlines (Greedy! We have to deal with courses with early deadlines first)
+    PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->b-a);//用来存储已经上过的课，按课程时长大小降序排列
+    int time=0;
+    for (int[] c:courses) 
+    {
+       time+=c[0]; // add current course to a priority queue
+       pq.add(c[0]);
+       //这里是用if而不是while，原因是，在上一轮循环结束时，time一定是小于当前的c[1]的，那么此时如果上了c课程，则会超过c的截止日期。于是此时的选择
+       //是：从pq中删去课程时长最长的课程。这个持续时间最长的课程有两种情：1.一种是之前上过的课程中有比c的持续时间更长的课，我们将其drop掉 2.当前的
+       //c课程持续时间就是最长的，那么我们只好放弃这门课。无论是哪种情况，均会保证time再次符合条件（这也是一种贪心策略）
+       if (time>c[1]) time-=pq.poll(); //If time exceeds, drop the previous course which costs the most time. (That must be the best choice!)
+    }        
+    return pq.size();
+}
+```
