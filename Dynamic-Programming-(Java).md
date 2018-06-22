@@ -29,5 +29,10 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 ***
 
-**1.（70:Easy）Climbing Stairs**
-* 该题与之前Dynamic Programming类第746题Min Cost Climbing Stairs思路很相似。该题要求我们找出到达第n个阶梯的所有走法数量，我们可以想到，ways[n] = ways[n-1] + ways[n-2]，即到达第n个阶梯可以从第n-1个阶梯走一步或n-2个阶梯走两步到达，这便得到了最优子结构及递推关系式，初始变量为ways[0] = ways[1] = 1。
+**1.（70:Easy）（经典题）Climbing Stairs**
+* 该题与之前Dynamic Programming类第746题Min Cost Climbing Stairs思路很相似。该题要求我们找出到达第n个阶梯的所有走法数量，我们可以想到，ways[n] = ways[n-1] + ways[n-2]，即**到达第n个阶梯可以从第n-1个阶梯走一步或n-2个阶梯走两步到达**，这便得到了最优子结构及递推关系式，初始变量为ways[0] = ways[1] = 1。
+
+**2.（198:Easy）（非常非常经典题）House Robber**
+* 该题有两种解法，思路一样，只是一个化简一个没化简，可参考如下：
+* 我们设立两个数组yes和no分别代表抢第i个房子和不抢第i个房子，那么**最优子结构**就是：我们如果要抢第i个房子，则第i-1个房子肯定不能抢，那么yes[i]的值就应该是"抢或不抢第i-2个房子的最大值+第i个房子的价值"；如果不抢第i个房子，则小偷经过第i个房子所能获得的最大价值no[i]是抢或不抢第i-1个房子的最大价值。这样便可得到**递推式**：yes[i] = Math.max(yes[i-2] + nums[i], no[i-2] + nums[i])和no[i] = Math.max(yes[i-1], no[i-1])。最终返回的是偷第n个房子或者不偷第n个房子的最大值。（beat 2%）
+* 上面的思路其实可以进行**化简**，我们会发现，如果**只设立一个rob数组来存储偷到第i个房子的最大价值**，那么rob[i] = max(rob[i-2]+money[i],rob[i-1])，从而将空间复杂度从O(n)降为O(1)。
