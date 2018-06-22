@@ -14,4 +14,10 @@ In particular, problems to which greedy algorithms apply have optimal substructu
 
 ***
 
+### The difference between DP and Divide-and-Conquer
+
+A problem for which a **divide-and-conquer approach** is suitable usually **generates brand-new problems at each step of the recursion**. **Dynamic-programming algorithms** typically take advantage of **overlapping subproblems by solving each subproblem once** and then **storing the solution in a table** where it can be looked up when needed, using constant time per lookup.
+
+***
+
 **1.（70:Easy）Climbing Stairs**
