@@ -23,11 +23,11 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 ## DP问题求解步骤（白话文表示，更精确的表述请参考《算法导论》）
 
 1. 找出最优子结构，用自然语言描述出来
-2. 根据自然语言表示出数值之间的关系
-3. 根据数值之间的关系自底向上或从上到下编写程序
+2. 根据自然语言表示出数值之间的等式关系（递推式）
+3. 根据数值之间的等式关系自底向上或从上到下编写程序
 4. 在程序实现过程中，记录最优的答案（可选）
 
 ***
 
 **1.（70:Easy）Climbing Stairs**
-* 
+* 该题与之前Dynamic Programming类第746题Min Cost Climbing Stairs思路很相似。该题要求我们找出到达第n个阶梯的所有走法数量，我们可以想到，ways[n] = ways[n-1] + ways[n-2]，即到达第n个阶梯可以从第n-1个阶梯走一步或n-2个阶梯走两步到达，这便得到了最优子结构及递推关系式，初始变量为ways[0] = ways[1] = 1。
