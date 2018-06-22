@@ -1,6 +1,6 @@
 ### 该页笔记始于"2018.6.22"，结于“2018.XX.XX”，使用Java语言
 
-### What is DP?
+## What is DP?
 
 **Divide-and-conquer algorithms** partition the problem into **disjoint subproblems**, solve the subproblems recursively, and then combine their solutions to solve the original problem. In contrast, **dynamic programming** applies when the **subproblems overlap**—that is, when subproblems share subsubproblems.In this context, a divide-and-conquer algorithm does more work than necessary, repeatedly solving the common subsubproblems. A dynamic-programming algorithm solves each subsubproblem just once and then saves its answer in a table, thereby avoiding the work of recomputing the answer every time it solves each subsubproblem.
 
@@ -8,13 +8,13 @@ We typically apply dynamic programming to **optimization** problems. Such proble
 
 ***
 
-### The difference between DP and Greedy
+## The difference between DP and Greedy
 
 In particular, problems to which greedy algorithms apply have optimal substructure. One major difference between greedy algorithms and dynamic programming is that instead of first finding optimal solutions to subproblems and then making an informed choice, greedy algorithms first make a “greedy” choice—the choice that looks best at the time—and then solve a resulting subproblem, without bothering to solve all possible related smaller subproblems.
 
 ***
 
-### The difference between DP and Divide-and-Conquer
+## The difference between DP and Divide-and-Conquer
 
 A problem for which a **divide-and-conquer approach** is suitable usually **generates brand-new problems at each step of the recursion**. **Dynamic-programming algorithms** typically take advantage of **overlapping subproblems by solving each subproblem once** and then **storing the solution in a table** where it can be looked up when needed, using constant time per lookup.
 
