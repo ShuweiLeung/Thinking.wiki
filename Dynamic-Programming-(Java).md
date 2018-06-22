@@ -20,4 +20,14 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 ***
 
+## DP问题求解步骤（白话文表示，更精确的表述请参考《算法导论》）
+
+1. 找出最优子结构，用自然语言描述出来
+2. 根据自然语言表示出数值之间的关系
+3. 根据数值之间的关系自底向上或从上到下编写程序
+4. 在程序实现过程中，记录最优的答案（可选）
+
+***
+
 **1.（70:Easy）Climbing Stairs**
+* 
