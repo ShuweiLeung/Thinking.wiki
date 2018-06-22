@@ -4,6 +4,10 @@
 
 We typically apply dynamic programming to **optimization** problems. Such problems can have many possible solutions. Each solution has a value, and we wish to find a solution with the optimal (minimum or maximum) value. We call such a solution **an** optimal solution to the problem, as opposed to **the** optimal solution, since there may be several solutions that achieve the optimal value.
 
+**The difference between DP and Greedy**:
+
+In particular, problems to which greedy algorithms apply have optimal substructure. One major difference between greedy algorithms and dynamic programming is that instead of first finding optimal solutions to subproblems and then making an informed choice, greedy algorithms first make a “greedy” choice—the choice that looks best at the time—and then solve a resulting subproblem, without bothering to solve all possible related smaller subproblems.
+
 ***
 
 **1.（70:Easy）Climbing Stairs**
