@@ -54,4 +54,14 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 **6.（646:Medium）（非常经典题）Maximum Length of Pair Chain**
 * 该题其实就是一道典型的**Greedy贪心算法**题目，我们将pairs按尾结点从小到大排序，然后从头开始遍历，在尾元素位置相同的情况下，取头元素较大的片段，即pair范围较小的片段，这样才能容纳尽量多的pair（**贪心策略**）。
-* 当然该题也属于**DP问题**，一开始很难想出，后来看了Discuss后发现，我们也是从头遍历数组(前提也需要**排序**)，对于第i个pair，我们搜索前i-1个pairs，看看pair是否能加到前面某些pair后，并更新dp[i]=dp[j]+1，dp[i]存储前i个pair的链的最大长度。
+* 当然该题也属于**DP问题**，一开始很难想出，后来看了Discuss后发现，我们也是从头遍历数组(前提也需要**排序**)，对于第i个pair，我们搜索前i-1个pairs，看看pair是否能加到前面某些pair后，并更新dp[i]=dp[j]+1，dp[i]存储前i个pair的链的最大长度。用DP解该题有点杀鸡用牛刀。
+
+**7.（638:Medium）（非常非常经典题）（Goodle面试题）Shopping Offers**
+* 该题采用**自顶向下的DP方法**，应带**备忘录机制**，但该题备忘录并不明显，个人感觉是在每层的needs处克隆时采用了备忘。
+* 该题需要**注意**两点：1.当前的special offer是否与needs的数量满足条件，即不会多买 2.买了当前的special offer会不会省钱
+* 具体的实现思路请参考视频及代码实现备注
+* **参考链接**：[中文超清晰思路讲解](https://www.youtube.com/watch?v=hVnWYVRpiSY)
+
+`该题下次复习时应与同学讨论，哪里体现了自顶向下的备忘录机制`
+
+**8.（638:Medium）（非常非常经典题）（Goodle面试题）Shopping Offers**
