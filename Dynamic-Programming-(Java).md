@@ -71,3 +71,4 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 ![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/03/486-ep185.png)
 
 * **从上面的递归树中我们可以发现，对于相同的l、r标记的数组片段，单纯的递归会有多次重复求解，因此我们可以使用备忘机制加快程序速度**，对于已经求解过的l至r数组片段，直接返回该数组片段上两者的分数差即可；若没有求解过，则按上面的递归方法求解即可。
+* **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/leetcode/leetcode-486-predict-the-winner/)
