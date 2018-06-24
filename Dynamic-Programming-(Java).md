@@ -64,4 +64,10 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 `该题下次复习时应与同学讨论，哪里体现了自顶向下的备忘录机制`
 
-**8.（638:Medium）（非常非常经典题）（Goodle面试题）Shopping Offers**
+**8.（486:Medium）（非常非常经典题）Predict the Winner**
+* **博弈类题目**，使用minMax思想,使自己分数最大化，对手分数尽量小，**递归自顶向下求解**。
+* 该题**不使用备忘机制同样能通过测试例**，只不过耗时相对较长，**单纯的比较取数后两players的分数差即可**：Math.max(nums[l] - getScore(nums, l + 1, r), nums[r] - getScore(nums, l, r - 1)); 
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/03/486-ep185.png)
+
+* **从上面的递归树中我们可以发现，对于相同的l、r标记的数组片段，单纯的递归会有多次重复求解，因此我们可以使用备忘机制加快程序速度**，对于已经求解过的l至r数组片段，直接返回该数组片段上两者的分数差即可；若没有求解过，则按上面的递归方法求解即可。
