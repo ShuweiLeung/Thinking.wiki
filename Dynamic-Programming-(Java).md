@@ -74,4 +74,32 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 * **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/leetcode/leetcode-486-predict-the-winner/)
 
 **9.（650:Medium）（非常经典题）2 Keys Keyboard**
-* 
+1. 首先手写几个答案，可以看到：
+
+   n=1, minSteps=0;
+
+　　n=2, 步骤：cp，minSteps=2
+
+　　n=3, 步骤：cpp, minSteps=3
+
+　　n=4, 步骤: cppp或者 cpcp（复制S[2]并粘贴一次），minSteps=4
+
+　　n=5, 步骤：cpppp=c+p*4，minSteps=5
+
+　　n=6, 步骤：c+p*5 或者 cp(cpp) (复制S[2]并粘贴2次) 或者 cpp(cp)(复制S[3]并粘贴1次)， minSteps=5
+
+　　。。。。。
+
+　　n=12, 步骤：c+p*11
+
+　　　　　　　  或者 先取得“AA”然后c+p*5（这里5=(12-2)/2），S[n] = S[n/2] + 1+(n-2)/2 = S[n/2] + n/2
+
+                       或者 先取得 “AAA”然后c+p*3（这里3=(12-3)/3），S[n] = S[n/3] + 1+(n-3)/3 = S[n/3] + n/3
+
+                       或者 先取得“AAAA”然后c+p*2（这里2=(12-4)/4），S[n] = S[n/4] + 1+(n-4)/4 = S[n/4] + n/4
+
+    **相当于先构造n的一个因子i，然后将该因子复制n/i遍**。
+
+2. 从上面可以得出如下规律
+
+　　S[n] = min(S[n/i]+n/i) 其中i为能被n整除的数，n/i是该因子被复制的次数
