@@ -98,7 +98,7 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
    或者 先取得“AAAA”然后c+p*2（这里2=(12-4)/4），S[n] = S[n/4] + 1+(n-4)/4 = S[n/4] + n/4
 
-    **相当于先构造n的一个因子i，然后将该因子复制n/i遍**。
+   **相当于先构造n的一个因子i，然后将该因子复制n/i遍**。
 
 2. 从上面可以得出如下规律
 
