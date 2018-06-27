@@ -108,3 +108,6 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 **10.（740:Medium）（非常经典题）Delete and Earn**
 * 
+
+**11.（416:Medium）（非常经典题）Partition Equal Subset Sum**
+* 
