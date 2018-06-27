@@ -102,4 +102,9 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 2. 从上面可以得出如下规律
 
-　　S[n] = min(S[n/i]+n/i) 其中i为能被n整除的数，n/i是该因子被复制的次数
+　　S[n] = min(S[n/i]+n/i) 其中i为能被n整除的数，n/i是该因子被复制的次数，尝试n的所有因子并取其中最小值得出答案
+
+`该题上面的思路是O(n^2)的，应该还可以再化简再提高效率，下次复习时再研究`
+
+**10.（740:Medium）（非常经典题）Delete and Earn**
+* 
