@@ -109,6 +109,7 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 **10.（740:Medium）（非常非常经典题）Delete and Earn**
 * **该题可以简化到Leetcode 第198题House Robber**。关键题意理解：对于nums = [2, 2, 3, 3, 3, 4]，如果我们选了数字3，则要删除**每一个**2和4，之后数组变为[3, 3]，此时如果再选3，并不会删除其他元素，剩余数组变为[3]，再选3，数组变为空，返回结果是3+3+3=9。
 * 那么既然如此，我们可以将上面的例子转化为House Robber的形式，nums' = [0, 0, 2*2, 3*3, 4]，nums'[i]代表值为i的数字的总数和，**每次若选择nums'数组的一个元素，则相邻元素不能在下一次被选中，相当于被删去**。转化后，用House Robber的思路来处理nums'数组即可。
+* **参考视频**：[花花中文讲解](https://www.youtube.com/watch?v=YzZd-bsMthk)
 
 **11.（416:Medium）（非常经典题）Partition Equal Subset Sum**
 * 
