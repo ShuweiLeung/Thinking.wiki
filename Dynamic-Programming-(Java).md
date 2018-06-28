@@ -111,5 +111,19 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 * 那么既然如此，我们可以将上面的例子转化为House Robber的形式，nums' = [0, 0, 2*2, 3*3, 4]，nums'[i]代表值为i的数字的总数和，**每次若选择nums'数组的一个元素，则相邻元素不能在下一次被选中，相当于被删去**。转化后，用House Robber的思路来处理nums'数组即可。
 * **参考视频**：[花花中文讲解](https://www.youtube.com/watch?v=YzZd-bsMthk)
 
-**11.（416:Medium）（非常经典题）Partition Equal Subset Sum**
-* 
+**<11>.（494:Medium）（非常非常经典题）Target Sum**
+* 该题是一道**非常经典**的题目，在面试中很可能会考到。该题有多种解法。
+* 第一种解法：**DFS，brute force**。我们对**nums数组中的每个数字，都尝试在其前面添加正号和负号**，最后暴力求解，统计数组中各数字组合值为target的情况。
+* 第二种解法：**DP**。我们使用Vi来表示数组中的前i个数所能求得的和的集合。初始化时
+>     V0 = {0}     //表示前0个数的和为0
+>     Vi = {V(i-1) + ai} U {V(i-1) - ai}
+>     Vn就是nums数组所有数字的组合值之和的集合
+* 根据上面的思路，我们知道数组中数字若全为正号其和为sum，全为负号其和为-sum。若不选数组中任何一个数，则和为0。因此，我们设立一个长度为2*sum+1的数组ways，ways[i]表示我们选择前m个数，其和可能为i的情况数，m = 0,1,...nums.length。可参考下图
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/01/494-ep156-2.png)
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/01/494-ep156-3.png)
+* 那么对于前m个数，其和的情况已经记录在ways数组中，当加入第m+1个数，我们可以根据ways[i+num]求出前m+1个数的和为i+num的情况数，以及ways[i-num]求出前m+1个数的和为i-num的情况数。具体可以参考视频及代码实现。
+* **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-494-target-sum/)
+
+`花花讲解视频分上下两部，我只看了上部，下部没看且会讲效率更高的解法，下次复习时再学习`
