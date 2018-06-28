@@ -137,6 +137,7 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 **13.（516:Medium）（非常非常经典题）Longest Palindromic Subsequence**
 * **该题与Leetcode String类第647题思路类似**，该题可以进行参考。
+
 `dp[i][j]`: the longest palindromic subsequence's length of substring(i, j), here i, j represent left, right indexes in the string
 
 `State transition`:
