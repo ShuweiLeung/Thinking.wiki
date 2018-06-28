@@ -149,3 +149,6 @@ otherwise, `dp[i][j] = Math.max(dp[i+1][j], dp[i][j-1])`
 `Initialization`: `dp[i][i] = 1`
 
 * **注意**：**i**从s.length()-1开始**从后往前遍历**，是因为在下面的for循环里面要用到i+1，所以bottom-up要用到之前的信息而不是未知的信息，因此从后往前遍历
+
+**14.（377:Medium）（非常经典题）Combination Sum IV**
+* 
