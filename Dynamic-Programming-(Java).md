@@ -135,5 +135,14 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 * **Transition function**: For each number, if we **don't pick it**, dp[i][j] = dp[i-1][j], which means if the first i-1 elements has made it to j, dp[i][j] would also make it to j (we can just ignore nums[i]). If we **pick nums[i]**. dp[i][j] = dp[i-1][j-nums[i]], which represents that j is composed of the current value nums[i] and the remaining composed of other previous numbers. Thus, the transition function is dp[i][j] = dp[i-1][j] || dp[i-1][j-nums[i]]
 * 该题我们其实可以**将二维数组优化为一维数组**，因为在递推过程中，其实我们只用到了dp[i]和dp[i-1]两行。
 
-**13.（516:Medium）（非常经典题）Longest Palindromic Subsequence**
-* 
+**13.（516:Medium）（非常非常经典题）Longest Palindromic Subsequence**
+* **该题与Leetcode String类第647题思路类似**，该题可以进行参考。
+`dp[i][j]`: the longest palindromic subsequence's length of substring(i, j), here i, j represent left, right indexes in the string
+
+`State transition`:
+
+`dp[i][j] = dp[i+1][j-1] + 2` if s.charAt(i) == s.charAt(j)
+
+otherwise, `dp[i][j] = Math.max(dp[i+1][j], dp[i][j-1])`
+
+`Initialization`: `dp[i][i] = 1`
