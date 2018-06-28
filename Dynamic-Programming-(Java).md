@@ -134,3 +134,6 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 * **Base case**: dp[0][0] is true; (zero number consists of sum 0 is true)
 * **Transition function**: For each number, if we **don't pick it**, dp[i][j] = dp[i-1][j], which means if the first i-1 elements has made it to j, dp[i][j] would also make it to j (we can just ignore nums[i]). If we **pick nums[i]**. dp[i][j] = dp[i-1][j-nums[i]], which represents that j is composed of the current value nums[i] and the remaining composed of other previous numbers. Thus, the transition function is dp[i][j] = dp[i-1][j] || dp[i-1][j-nums[i]]
 * 该题我们其实可以**将二维数组优化为一维数组**，因为在递推过程中，其实我们只用到了dp[i]和dp[i-1]两行。
+
+**13.（516:Medium）（非常经典题）Longest Palindromic Subsequence**
+* 
