@@ -151,4 +151,9 @@ otherwise, `dp[i][j] = Math.max(dp[i+1][j], dp[i][j-1])`
 * **注意**：**i**从s.length()-1开始**从后往前遍历**，是因为在下面的for循环里面要用到i+1，所以bottom-up要用到之前的信息而不是未知的信息，因此从后往前遍历
 
 **14.（377:Medium）（非常经典题）Combination Sum IV**
-* 
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/12/377-ep135.png)
+
+* 该题**按之前Combination Sum I、II、III的思路用DFS求解**，枚举所有可能的情况，会**超时**。
+* 正确的思路是**动态规划**，我们Solution(target) = Solution(target - num) for num in nums。相当于我们将num加在组合和值为target-num的序列前，即构成了target序列。
+* **参考链接**：[花花DP讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-377-combination-sum-iv/)
