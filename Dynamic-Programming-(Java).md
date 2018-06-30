@@ -173,7 +173,7 @@ rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
 `该题自己的分析感觉并不恰当，状态转移关系还是有一些不理解，为什么这样划分状态是完备的，下次复习时需与同学请教。且该题的状态数还可以继续简化为2个`
 
 **16.（813:Medium）（非常非常经典题）Largest Sum of Averages**
-* **寻找最佳分割点问题**
+* **寻找最佳分割点问题**，与Leetcode 第139、312题相似。
 
 ![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/04/813-ep179.png)
 
@@ -181,3 +181,5 @@ rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
 * **参考链接**：[花花中文讲解](http://zxi.mytechroad.com/blog/?s=813.+Largest+Sum+of+Averages)
 
 **17.（688:Medium）（非常经典题）Knight Probability in Chessboard**
+* 我们设置一个N*N的二维数组，代表走了k步后落在棋盘上各个位置的路线数量，dp[k][i][j]表示从初始位置走k步到达(i,j)路线数，它应该是在dp[k-1][x][y]的基础上，从(x,y)向八个方向前进，有某一方向到达(i,j)的路线数之和。**具体参看代码实现及参考视频**。
+* **参考链接**：[花花讲解视频](http://zxi.mytechroad.com/blog/?s=688.+Knight+Probability+in+Chessboard)
