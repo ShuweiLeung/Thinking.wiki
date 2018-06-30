@@ -172,3 +172,12 @@ rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
 
 `该题自己的分析感觉并不恰当，状态转移关系还是有一些不理解，为什么这样划分状态是完备的，下次复习时需与同学请教。且该题的状态数还可以继续简化为2个`
 
+**16.（813:Medium）（非常非常经典题）Largest Sum of Averages**
+* **寻找最佳分割点问题**
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/04/813-ep179.png)
+
+* 该题的思路是，将0~i-1个数字以第j个数字为分界线，前j个元素分为k-1组，第j+1至i个数字分为单独的一组。用dp[k][i]表示将前i个数字分为k组情况的最大平均值之和。递推公式为dp[k][i] = max(dp[k-1][j] + avg(a[j],a[i-1]))，**最佳划分点j需要通过暴力求解才能得出**（导致时间复杂度为O(n^2)）。通过Bottom-up从k=1开始求解至K，从i=1开始求解至n，最后返回dp[K][n]即得答案。
+* **参考链接**：[花花中文讲解](http://zxi.mytechroad.com/blog/?s=813.+Largest+Sum+of+Averages)
+
+**17.（688:Medium）（非常经典题）Knight Probability in Chessboard**
