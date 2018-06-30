@@ -157,3 +157,18 @@ otherwise, `dp[i][j] = Math.max(dp[i+1][j], dp[i][j-1])`
 * 该题**按之前Combination Sum I、II、III的思路用DFS求解**，枚举所有可能的情况，会**超时**。
 * 正确的思路是**动态规划**，我们Solution(target) = Solution(target - num) for num in nums。相当于我们将num加在组合和值为target-num的序列前，即构成了target序列。
 * **参考链接**：[花花DP讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-377-combination-sum-iv/)
+
+**<15?>.（309:Medium）（非常非常经典题）Best Time to Buy and Sell Stock with Cooldown**
+* 该题与Leetcode Array类 第714题 Best Time to Buy and Sell Stock with Transaction Fee非常相似，但涉及的状态会更多。
+* 该题仍然用s0表示未持有股票状态，s1表示持有股票状态，因为题目中设计到cooldown冷却状态，所以引入rest用以表示，而且只有在s0状态卖出股票时才能进入cooldown。因此为了便于分析，这里**要求s0只能表示卖出股票，不能表示维持原未持有股票状态不变**。后一个维持未持有股票的情况在rest的递推过程中来表示，因此状态划分还是完全的。
+* 递推关系如下：
+```
+int t = s0;
+s0 = s1 + prices[i];
+s1 = Math.max(s1, rest - prices[i]);    //维持原状或cooldown后买入
+rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
+```
+* **参考链接**：[花花中文讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-309-best-time-to-buy-and-sell-stock-with-cooldown/)
+
+`该题自己的分析感觉并不恰当，状态转移关系还是有一些不理解，为什么这样划分状态是完备的，下次复习时需与同学请教。且该题的状态数还可以继续简化为2个`
+
