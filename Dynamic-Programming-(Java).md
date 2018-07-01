@@ -185,4 +185,10 @@ rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
 * **参考链接**：[花花讲解视频](http://zxi.mytechroad.com/blog/?s=688.+Knight+Probability+in+Chessboard)
 
 **18.（300:Medium）（非常经典题）Longest Increasing Subsequence**
-* 
+* 该题和之前做过的一道动态规划题目非常相似(忘记是哪道了)。我们设置一个长度为nums.length的数组dp，**dp[i]表示0..i个数字序列中，以nums[i]结尾的最长升序序列长度**，递推公式如下，比较nums[i]以前的元素nums[0..i-1]，若nums[i]>nums[j]，则dp[i]应更新为以nums[j]结尾的序列长度值+1或维持不变。时间复杂度O(n^2)。
+>     for(int i = 1; i < nums.length; i++) {
+>     	for(int j = 0; j < i; j++) {
+>     	   if(nums[j] < nums[i])
+>     	      dp[i] = Math.max(dp[i], dp[j]+1);
+>     	}	
+>     }
