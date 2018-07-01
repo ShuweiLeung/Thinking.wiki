@@ -183,3 +183,6 @@ rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
 **17.（688:Medium）（非常经典题）Knight Probability in Chessboard**
 * 我们设置一个N*N的二维数组，代表走了k步后落在棋盘上各个位置的路线数量，dp[k][i][j]表示从初始位置走k步到达(i,j)路线数，它应该是在dp[k-1][x][y]的基础上，从(x,y)向八个方向前进，有某一方向到达(i,j)的路线数之和。**具体参看代码实现及参考视频**。
 * **参考链接**：[花花讲解视频](http://zxi.mytechroad.com/blog/?s=688.+Knight+Probability+in+Chessboard)
+
+**18.（300:Medium）（非常经典题）Longest Increasing Subsequence**
+* 
