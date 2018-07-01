@@ -245,3 +245,5 @@ first introducebest strategyto guess:
     suppose the range is [start, end]
 
     the strategy here is to iterate through all number possible and select it as the starting point, say for any k between start and end, the worst cost for this is: `k+ max(DP( start, k-1 ), DP(k+1, end ))`(Since we don't know whether high or low, just pick worst case. **现在的前提是，target可能位于[start,k-1]及[k+1,end]中花费较大的区间，我们现在求得是比较general的花费，并没有指定target,我们认为它总是处于花费较大的区间，而在此基础上，我们要求k，满足选取的k在[start,end]中是使总体花费最小的一个数**) , and the goal is minimize the cost, so you need the minimum one among all those k between start and end. 
+
+`该题题意比较难懂，下次复习时需要仔细看上边的题目英文解析，在实现时是使用的top-down解法还比较易理解，但是bottom-up解法感觉在计算localMax = k + Math.max(table[i][k-1], table[k+1][j])时，table[k+1][j]并没有计算出来，不知道为什么，需与同学讨论`
