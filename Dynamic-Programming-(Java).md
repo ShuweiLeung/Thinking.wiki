@@ -208,3 +208,40 @@ rest = Math.max(rest, t);	//取当天不买入不卖出和cooldown的最大值
 * **参考链接**：[中文视频讲解](https://www.youtube.com/watch?v=8XEcEYsG6Ck)
 
 `不明白为什么属于DP问题，可能还有DP解法，下次复习时再研究、参看discuss`
+
+**21.（375:Medium）（非常经典题）Guess Number Higher or Lower II**
+* It is actually confusing that the example shown in the problem description is not the best stragety to guess the final target number, and the problem itself is asking for the lowest cost achieved by best guessing strategy.
+The example description should be updated.
+
+`---POSSIBLY, it can also add some example about the BEST Strategy---`
+
+The example description should be:
+
+first introducebest strategyto guess:
+
+1. `for one number`, like 1, best strategy is 0$
+2. `for two number`, like 3,4, best strategy is 3$, which can be understood in this way: you have two way to guess: a) start by guess 4 is the target, (the worst case is) if wrong, you get charged $4, then immediately you know 3 is the target number, get get charged $0 by guessing that, and finally you get charged $4. b) similarly, if you start by 3, (the worst case is) if wrong, you get charged $3, then you immediately know that 4 is the target number, and get charged $0 for guessing this, and finally you get charged $3. In summary:
+
+    range ---------> best strategy cost
+
+    3, 4 ---------> $3
+
+    5, 6 ---------> $5
+
+    ...
+
+3. for three number, the best strategy is guess the middle number first, and (worst case is) if wrong, you get charged that middle number money, and then you immediately know what target number is by using "lower" or "higher" response, so in summary:
+
+    range ---------> best strategy cost
+
+    3, 4, 5 ---------> $4
+
+    7, 8, 9 ---------> $8
+
+    ...
+
+4. `for more numbers`, it can simply be reduced them into smaller ranges, and here is why DP solution make more sense in solving this.
+
+    suppose the range is [start, end]
+
+    the strategy here is to iterate through all number possible and select it as the starting point, say for any k between start and end, the worst cost for this is: k+ max(DP( start, k-1 ), DP(k+1, end ))(Since we don't know whether high or low, just pick worst case. 现在的前提是，target可能位于[start,k-1]及[k+1,end]中花费较大的区间，我们现在求得是比较general的花费，并没有指定target) , and the goal is minimize the cost, so you need the minimum one among all those k between start and end. 
