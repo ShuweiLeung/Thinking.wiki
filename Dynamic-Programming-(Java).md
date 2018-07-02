@@ -248,5 +248,9 @@ first introducebest strategyto guess:
 
 `该题题意比较难懂，下次复习时需要仔细看上边的题目英文解析，在实现时是使用的top-down解法还比较易理解，但是bottom-up解法感觉在计算localMax = k + Math.max(table[i][k-1], table[k+1][j])时，table[k+1][j]并没有计算出来，不知道为什么，需与同学讨论`
 
-**22.（213:Medium）（非常经典题）House Robber II**
-* 
+**22.（213:Medium）（非常非常经典题）House Robber II**
+* 我们通过Leetcode 第198题House Robber已经了解如何抢**一排**房子，从而获取最大利益的算法策略。该题中，房子是连成一个**环**的，最后一个房子的抢或不抢会直接影响到第一个房子的决定。为了继续利用地198题的算法，我们应该**将环转换为链**。
+* 因为当**最后一个房子决定不抢**的时候，我们可以**对第一个房子作出任意决定**，原题转化为1..n-1个房子链；同理当**第一个房子决定不抢**的时候，我们可以**对最后一个房子做出任意决定**，原题转化为2..n个房子链。
+* 当然还有一种思考方式是，我们确定抢、不抢第一个房子：当确定抢第一个房子的时候，我们只能从第三个房子开始做出决策，房子链变为3..n-1个房子，且最后总的收益还要加上第一个房子的收益，思考过程更复杂，且在考虑数组越界方面的处理会相对复杂（考虑整个房子的数量n只有2或3的时候），所以不采用这样的分类策略思考方式。
+* 具体细节思路参看代码实现及参考链接。
+* **参考链接**：[Simple AC solution in House Robber II : Java in O(n) with explanation](https://leetcode.com/problems/house-robber-ii/discuss/59934/Simple-AC-solution-in-Java-in-O(n)-with-explanation)
