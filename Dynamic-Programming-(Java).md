@@ -254,3 +254,6 @@ first introducebest strategyto guess:
 * 当然还有一种思考方式是，我们确定抢、不抢第一个房子：当确定抢第一个房子的时候，我们只能从第三个房子开始做出决策，房子链变为3..n-1个房子，且最后总的收益还要加上第一个房子的收益，思考过程更复杂，且在考虑数组越界方面的处理会相对复杂（考虑整个房子的数量n只有2或3的时候），所以不采用这样的分类策略思考方式。
 * 具体细节思路参看代码实现及参考链接。
 * **参考链接**：[Simple AC solution in House Robber II : Java in O(n) with explanation](https://leetcode.com/problems/house-robber-ii/discuss/59934/Simple-AC-solution-in-Java-in-O(n)-with-explanation)
+
+**23.（467:Medium）（非常经典题）Unique Substrings in Wraparound String**
+* 
