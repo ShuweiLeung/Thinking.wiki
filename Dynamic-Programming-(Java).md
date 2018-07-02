@@ -256,4 +256,6 @@ first introducebest strategyto guess:
 * **参考链接**：[Simple AC solution in House Robber II : Java in O(n) with explanation](https://leetcode.com/problems/house-robber-ii/discuss/59934/Simple-AC-solution-in-Java-in-O(n)-with-explanation)
 
 **23.（467:Medium）（非常经典题）Unique Substrings in Wraparound String**
-* 
+* 这道题**遍历p的所有子字符串会TLE**，因为如果p很大的话，子字符串很多，会有大量的满足题意的重复子字符串，必须要用到trick，而所谓技巧就是一般来说你想不到的方法。
+* 这里**递推的方法**是：**假如现在有以d结尾的abcd子字符串，那么该字符串中以d结尾的bcd、cd、d一定均在s中**，所以只需要找以当前字符结尾的最长子字符串即可，它的长度就是该字符串及以当前字符结尾的子字符串在s中存在的个数。
+* **注意**：题目中说到find out how many "**unique**" non-empty substrings of p are present in s。所以重复的子字符串不能多次计算。我们应取以某一个字符X结尾的最长子字符串长度作为该字符结尾的最终结果。具体实现思路请参看代码实现。
