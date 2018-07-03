@@ -260,5 +260,6 @@ first introducebest strategyto guess:
 * 这里**递推的方法**是：**假如现在有以d结尾的abcd子字符串，那么该字符串中以d结尾的bcd、cd、d一定均在s中**，所以只需要找以当前字符结尾的最长子字符串即可，它的长度就是该字符串及以当前字符结尾的子字符串在s中存在的个数。
 * **注意**：题目中说到find out how many "**unique**" non-empty substrings of p are present in s。所以重复的子字符串不能多次计算。我们应取以某一个字符X结尾的最长子字符串长度作为该字符结尾的最终结果。具体实现思路请参看代码实现。
 
-**24.（808:Medium）（非常经典题）Soup Servings**
-* 
+**<24>??？.（790:Medium）（非常经典题）Domino and Tromino Tiling**
+* 该题**没看懂题意**，请参看参考链接。
+* **参考链接**：[题意及思路讲解](https://www.jianshu.com/p/33f739a4ba9c)
