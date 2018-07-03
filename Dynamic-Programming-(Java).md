@@ -269,6 +269,7 @@ first introducebest strategyto guess:
 ![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/09/139.png)
 
 * 该题采用top-down的自上而下DP递归求解方法。按上图所示，我们**尝试将当前待处理的字符串进行分割，我们首先会判断分割点右半部分是否在wordDict中，若存在，则递归判断左半部分是否可以被分割成功；若该分割不成功，则将分割点继续后移一位，继续尝试是否能分割；若分割点移动到末尾，则返回false**。
+* **注意**：将上图中dict的判断和递归函数交换一下顺序可以减少递归深度，提高效率
 * 具体细节**参考"代码实现"及"参考链接教程"**。
 * **参考链接**：[TOP-DOWN递归DP方法](http://zxi.mytechroad.com/blog/leetcode/leetcode-139-word-break/)
 
