@@ -263,3 +263,13 @@ first introducebest strategyto guess:
 **<24>??？.（790:Medium）（非常经典题）Domino and Tromino Tiling**
 * 该题**没看懂题意**，请参看参考链接。
 * **参考链接**：[题意及思路讲解](https://www.jianshu.com/p/33f739a4ba9c)
+
+**25.（139:Medium）（非常非常经典题）Word Break**
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2017/09/139.png)
+
+* 该题采用top-down的自上而下DP递归求解方法。按上图所示，我们**尝试将当前待处理的字符串进行分割，我们首先会判断分割点右半部分是否在wordDict中，若存在，则递归判断左半部分是否可以被分割成功；若该分割不成功，则将分割点继续后移一位，继续尝试是否能分割；若分割点移动到末尾，则返回false**。
+* **参考链接**：[TOP-DOWN递归DP方法](http://zxi.mytechroad.com/blog/leetcode/leetcode-139-word-break/)
+
+## 提醒
+### DP问题是有自上而下递归求解的，所以遇到动态规划问题，不要只局限于bottom-up，只能从底层开始求解。有时，top-down带备忘机制的递归DP求解方法更简单，更易被理解。
