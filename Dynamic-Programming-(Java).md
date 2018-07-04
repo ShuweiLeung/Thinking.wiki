@@ -277,4 +277,4 @@ first introducebest strategyto guess:
 ### DP问题是有自上而下递归求解的，所以遇到动态规划问题，不要只局限于bottom-up，只能从底层开始求解。有时，top-down带备忘机制的递归DP求解方法更简单，更易被理解。
 
 **26.（673:Medium）（非常非常经典题）Number of Longest Increasing Subsequence**
-* 
+* 该题与第18题（300）Longest Increasing Subsequence思路相近，只是需要统计最长上升子序列的数量
