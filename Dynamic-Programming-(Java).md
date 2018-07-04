@@ -277,4 +277,19 @@ first introducebest strategyto guess:
 ### DP问题是有自上而下递归求解的，所以遇到动态规划问题，不要只局限于bottom-up，只能从底层开始求解。有时，top-down带备忘机制的递归DP求解方法更简单，更易被理解。
 
 **26.（673:Medium）（非常非常经典题）Number of Longest Increasing Subsequence**
-* 该题与第18题（300）Longest Increasing Subsequence思路相近，只是需要统计最长上升子序列的数量
+* 该题**与第18题（300）Longest Increasing Subsequence思路相近**，只是需要统计最长上升子序列的数量。解决办法是：我们**将dp数组设为2维，dp[i][0]代表前0至i个元素中最长序列长度,dp[i][1]代表具有该长度的上升子序列个数**。**计数原则**如下：
+```
+for(int i = 1; i < nums.length; i++) {
+	for(int j = 0; j < i; j++) {
+		if(nums[j] < nums[i]) {
+			if(dp[j][0] + 1 == dp[i][0])	//有重叠，增加以相同元素结尾的相同长度序列重叠个数
+				dp[i][1] += dp[j][1];
+			else if(dp[j][0] + 1 > dp[i][0]) {	//没有重叠，更新长度及对应新序列个数
+				dp[i][0] = dp[j][0] + 1;
+				dp[i][1] = dp[j][1];
+			}
+		}
+	}
+	maxLen = Math.max(maxLen, dp[i][0]);
+}
+```
