@@ -293,3 +293,6 @@ for(int i = 1; i < nums.length; i++) {
 	maxLen = Math.max(maxLen, dp[i][0]);
 }
 ```
+
+**27.（221:Medium）（非常非常经典题）Maximal Square**
+* 
