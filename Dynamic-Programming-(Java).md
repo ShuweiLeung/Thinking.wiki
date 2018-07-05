@@ -315,4 +315,4 @@ for(int i = 1; i < nums.length; i++) {
 `第二种方法的效率要高于第一种方法的效率`
 
 **28.（576:Medium）（非常非常经典题）Out of Boundary Paths**
-* 
+* 感觉该题和第17题（688）Knight Probability in Chessboard思路类似。
