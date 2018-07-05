@@ -313,3 +313,6 @@ for(int i = 1; i < nums.length; i++) {
 * **参考链接**：[花花两种方法中文讲解视频](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-221-maximal-square/)
 
 `第二种方法的效率要高于第一种方法的效率`
+
+**28.（576:Medium）（非常非常经典题）Out of Boundary Paths**
+* 
