@@ -319,3 +319,6 @@ for(int i = 1; i < nums.length; i++) {
 * 我们**只能从(i-1,j)、(i+1,j)、(i,j-1)、(i,j+1)四个方向走一步到(i,j)**，所以可得到如下**递推式**：dp[s][i][j]=dp[s-1][i-1][j]+dp[s-1][i+1][j]+dp[s-1][i][j-1]+dp[s-1][i][j+1]，其中dp[n][x][y]代表从边界走n步到达(x,y)的路径数。需要注意，如果(i,j)与边界相邻，则从边界到(i,j)只需走一步。
 * **注意**：因为该题数组只用到s与s-1，所以可以利用滚动数组降维。
 * 参考链接：[花花中文讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-576-out-of-boundary-paths/)
+
+**29.（801:Medium）（非常非常经典题）Minimum Swaps To Make Sequences Increasing**
+* 
