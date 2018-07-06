@@ -321,4 +321,20 @@ for(int i = 1; i < nums.length; i++) {
 * 参考链接：[花花中文讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-576-out-of-boundary-paths/)
 
 **29.（801:Medium）（非常非常经典题）Minimum Swaps To Make Sequences Increasing**
-* 
+* 用DFS会超时，应该使用DP，用"小规模"的解去求"规模大1"的问题的解。
+* 不能只保存从0-i交换的最小次数这一个状态信息，否则会导致后边推理逻辑出现问题。因此，我们**除了保存对于已知的0-i交换的最小次数外，还需记录第i个元素是否被交换这一状态信息**。故设两个长度为n的数组keep、swap，表示i位置的元素是否交换或未交换。
+* DP考虑索引位置i及i-1的元素：
+1. 当A[i] > A[i - 1] && B[i] > B[i - 1]时
+   
+（1）如果我们不交换A[i]和B[i]，那么序列0-i也是严格单调递增的，所以有keep[i] = keep[i - 1]
+
+（2）当然，我们也可以同时交换A[i-1]和B[i-1]及A[i]和B[i]，保证原来的相对位置不变，仍满足递增的条件，swap[i] = swap[i - 1] + 1
+
+2. 当B[i] > A[i - 1] && A[i] > B[i - 1]时，是交叉大于的情况
+
+（1）我们可以交换i位置的A[i]和B[i],而i-1位置保持不变，同时为了和上面的第一个判断条件中处理结果进行比较，需要用到min函数，swap[i] = Math.min(swap[i], keep[i - 1] + 1)
+
+（2）我们也可以交换i-1位置的A[i-1]和B[i-1],i位置保持不变，道理同上，keep[i] = Math.min(keep[i], swap[i - 1])
+
+* **注意**：1.这里的A[i]、A[i-1]、B[i]、B[i-1]均是原来输入数组的元素，并没有发生真正的交换而改变，我们只是用keep和swap数组来假设i位置上的元素是否进行了交换 2.注意到每次计算时，只需要i和i-1的状态信息，所以可以**使用滚动数组来降维**，空间复杂度从O(n)降到O(1)。
+* **参考链接**：[花花中文讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-801-minimum-swaps-to-make-sequences-increasing/)
