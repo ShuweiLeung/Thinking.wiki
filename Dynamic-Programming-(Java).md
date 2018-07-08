@@ -348,3 +348,5 @@ for(int i = 1; i < nums.length; i++) {
 * 该题有两种思路，一种是使用**DP**，一种是使用**DFS+Greedy**。这里讲解DFS+Greedy的方法，效率更高，且更易理解。
 * **总的思路**：我们每次都尽量使用面值较大的coin，同时使用数量较多的面值较大的coin，从而保证总的数量最少。当当前的count数量已经大于之前的count数量，则没有必要进行更深层次的递归（剪枝），因为该路径已经不会出现更优的解。
 * **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-322-coin-change/)
+
+`DP动态规划的解法下次复习时可以参看，但个人感觉没有必要使用DP，DFS就挺好的`
