@@ -343,3 +343,8 @@ for(int i = 1; i < nums.length; i++) {
 * 设立一个sumMatrix矩阵，在预处理的时候，sumMatrix[i][j]代表输入的matrix矩阵中第i行，从0到j的元素之和。在调用sumRegion函数，求(m,n1)到(m,n2)的元素和时，直接由sumMatrixp[m][n2]-sumMatrix[m][n1-1]求出。
 
 `该题不让改变matrix矩阵，上面的思路也没有改变，只是新建了一个数组来储存元素和。但可能不满足题目中某个条件，虽然beat 100%，但下次复习时应参看discuss中其他人的思路`
+
+**31.（322:Medium）（非常经典题）Coin Change**
+* 该题有两种思路，一种是使用**DP**，一种是使用**DFS+Greedy**。这里讲解DFS+Greedy的方法，效率更高，且更易理解。
+* **总的思路**：我们每次都尽量使用面值较大的coin，同时使用数量较多的面值较大的coin，从而保证总的数量最少。当当前的count数量已经大于之前的count数量，则没有必要进行更深层次的递归（剪枝），因为该路径已经不会出现更优的解。
+* **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-322-coin-change/)
