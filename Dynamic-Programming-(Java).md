@@ -350,3 +350,9 @@ for(int i = 1; i < nums.length; i++) {
 * **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-322-coin-change/)
 
 `DP动态规划的解法下次复习时可以参看，但个人感觉没有必要使用DP，DFS就挺好的`
+
+**32.（464:Medium）（非常非常经典题）Can I Win**
+* 该题和第8题（486） Predict the Winner一样，都是Game类问题，需要用到**MinMax决策思想**。**这种Game类题目都有相似的解题方法，那就是使用Top-down的DP带备忘录的递归解法**，使用备忘录来存储已经计算过的重复子问题答案，从而大大降低时间复杂度。
+* 对于该题，我们用0或者1来代表当前选手在当前状态下的输赢情况，因为每人可以从[1,maxChoosableInteger]中选一个数，而每个数都有两种情况“选”或“不选”，所以用二进制表示的话总共有2^maxChoosableInteger种状态。又因为**在没有分出输赢的情况下，12X和21X对于第三次选择X产生的影响相同，所以我们不必计较数字选择的先后顺序**，所以对于maxChoosableInteger=2时，总共有00、01、10、11四种状态，对于第i位，代表着数字i+1的情况。因此，我们初始化状态为0，每次遍历所有的可选数字，如果当前的选择最终不会使自己获胜，则选下一个符合条件的数字；当做出任何选择都会使自己失败时，才做出memo[当前状态]=0的判别。
+* **具体的思路请参看代码实现注释及参考链接**。
+* **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/searching/leetcode-464-can-i-win/)
