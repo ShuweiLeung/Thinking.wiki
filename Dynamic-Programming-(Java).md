@@ -356,3 +356,20 @@ for(int i = 1; i < nums.length; i++) {
 * 对于该题，我们用0或者1来代表当前选手在当前状态下的输赢情况，因为每人可以从[1,maxChoosableInteger]中选一个数，而每个数都有两种情况“选”或“不选”，所以用二进制表示的话总共有2^maxChoosableInteger种状态。又因为**在没有分出输赢的情况下，12X和21X对于第三次选择X产生的影响相同，所以我们不必计较数字选择的先后顺序**，所以对于maxChoosableInteger=2时，总共有00、01、10、11四种状态，对于第i位，代表着数字i+1的情况。因此，我们初始化状态为0，每次遍历所有的可选数字，如果当前的选择最终不会使自己获胜，则选下一个符合条件的数字；当做出任何选择都会使自己失败时，才做出memo[当前状态]=0的判别。
 * **具体的思路请参看代码实现注释及参考链接**。
 * **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/searching/leetcode-464-can-i-win/)
+
+**<33>.（312:Medium）（非常经典题）Burst Balloons**
+* 该题使用DP求解，bottom-up，但也可以使用top-down，具体请参看参考链接，下面以bottom-up进行讲解。
+* 从示例中我们可以看到，并不是当前状态下某个气球被扎破所获得的coin最大，最后的结果就最大。对于该题，DP的递推式为dpdp[i][j] =  dp[i][k-1] + nums[i-1]*nums[k]*nums[j+1] + dp[k+1][j]，dp[i][j]表示只使用i~j气球能获取的最大分值。对于递推式的理解：对于i~j气球，我们寻找某一个气球k，我们先打破i~k-1的气球和k+1~j的气球，最后才打破气球k，在打破气球k时的计算公式为nums[i-1]*nums[k]*nums[j+1]。具体的细节和解释可以参看代码和参考链接视频。
+* **参考视频**：[花花中文讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-312-burst-balloons/)
+
+`该题对于递推关系的由来还是有一些不解，不知道递推式是怎么得来的。下次复习时请教同学`
+
+**34.（410:Medium）（非常非常经典题）Split Array Largest Sum**
+* 该题有**两种方法**：**DP**和**Binary Search**，而DP又分为Top-down和Bottom-up，下面以Dp的bottom-up进行讲解。
+
+![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/07/410-ep203-1.png)
+
+* DP思路的**递推关系**：**将前i个数分成m组，等价于将前k个数分成m-1组，而k+1到i个数单独分成一组**(0<=k<j)。我们**用dp[i][j]表示将前j个数分为i组**，又因为我们要将分组后最大值最小化，**递推关系式**为：dp[i][j]=min(max(dp[i-1][k],sum(nums[k+1~j])))。初始化变量是将前i个数分为1组，即是前i个数的和。
+* **参考链接**：[花花DP+Binary Search讲解视频](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-410-split-array-largest-sum/)
+
+`该题的Binary Search方法效率会比DP更高更巧妙，下次复习时再参看学习`
