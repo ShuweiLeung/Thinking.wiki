@@ -409,5 +409,8 @@ public int findRotateSteps(String ring, String key) {
 * 实现时，为了减少集合中判定某个路径及所在位置是否在之前出现过，我们**使用hashCode()方法来大大提高运行效率**。若不使用hashCode()函数，则会被判为超时。**具体实现细节及思路参看代码实现**。
 * **参考链接**：[花花中文讲解(没怎么看，最好参看实现代码)](http://zxi.mytechroad.com/blog/graph/leetcode-847-shortest-path-visiting-all-nodes/)
 
-**37.（546:Medium）（非常经典题）Remove Boxes**
-* 
+**<37>.（546:Medium）（非常经典题）Remove Boxes**
+* 该题可能使用**top-down的递归dp解法**较易理解，设置三维数组来作为备忘录，dp[i][j][k]表示在序列i~j盒子序列上，若从右往左相同颜色的盒子为k时所能获得的最大points数量。该题较难，**建议参看参考链接及代码注释进行理解**，**递推式部分并没有理解透彻**。
+* **参考链接**：[中文讲解，不是很懂](https://www.youtube.com/watch?v=U8Ru-ZpfHfA)
+
+`该题没懂，下次需请教同学`
