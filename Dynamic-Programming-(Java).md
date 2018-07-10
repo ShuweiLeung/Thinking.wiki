@@ -413,4 +413,4 @@ public int findRotateSteps(String ring, String key) {
 * 该题可能使用**top-down的递归dp解法**较易理解，设置三维数组来作为备忘录，dp[i][j][k]表示在序列i~j盒子序列上，若从右往左相同颜色的盒子为k时所能获得的最大points数量。该题较难，**建议参看参考链接及代码注释进行理解**，**递推式部分并没有理解透彻**。
 * **参考链接**：[中文讲解，不是很懂](https://www.youtube.com/watch?v=U8Ru-ZpfHfA)
 
-`该题没懂，下次需请教同学`
+`该题没懂，第二种情况下的递推式不知道由来，下次需请教同学`
