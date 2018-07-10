@@ -377,7 +377,7 @@ for(int i = 1; i < nums.length; i++) {
 **35.（514:Medium）（非常经典题）Freedom Trail**
 * dp[i][j] is conceptually the minimum steps needed to to complete key[i:]（表示key中第i个及以后的所有字符）, while starting at ring[j]. (ignore the steps for spelling, which is added at the end => 'm').
 * Thus, in the inner-most loop, we looking for all indexes 'k' in ring s.t. ring[k] == key[i]. We try to go to all such index 'k' from 'j', calculate the minimum distance to get there => 'step', and the total cost will be 'step' + dp[i + 1][k]', where the later is the minimum cost of constructing the remaining key[i+1:] starting from 'k'.
-* 代码及注释参考如下：
+* **代码及注释**参考如下：
 ```
 public int findRotateSteps(String ring, String key) {
     int n = ring.length();
