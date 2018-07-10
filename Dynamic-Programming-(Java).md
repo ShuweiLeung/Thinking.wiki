@@ -373,3 +373,31 @@ for(int i = 1; i < nums.length; i++) {
 * **参考链接**：[花花DP+Binary Search讲解视频](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-410-split-array-largest-sum/)
 
 `该题的Binary Search方法效率会比DP更高更巧妙，下次复习时再参看学习`
+
+**35.（514:Medium）（非常经典题）Freedom Trail**
+* dp[i][j] is conceptually the minimum steps needed to to complete key[i:]（表示key中第i个及以后的所有字符）, while starting at ring[j]. (ignore the steps for spelling, which is added at the end => 'm').
+* Thus, in the inner-most loop, we looking for all indexes 'k' in ring s.t. ring[k] == key[i]. We try to go to all such index 'k' from 'j', calculate the minimum distance to get there => 'step', and the total cost will be 'step' + dp[i + 1][k]', where the later is the minimum cost of constructing the remaining key[i+1:] starting from 'k'.
+* 代码及注释参考如下：
+```
+public int findRotateSteps(String ring, String key) {
+    int n = ring.length();
+    int m = key.length();
+    int[][] dp = new int[m + 1][n];	//这里第一维的长度是m+1，要比key的长度多1，是因为在下面的最内层循环时，当i=m-1指向key的最后一个字符时，需要用到i=m，这里只是为了方便处理
+        
+    //i指向key，j指向ring
+    for (int i = m - 1; i >= 0; i--) {	//i从m-1最后往前处理，是因为在最内层for循环中，dp[i][j]的更新需要用到dp[i+1][k]
+        for (int j = 0; j < n; j++) {
+            dp[i][j] = Integer.MAX_VALUE; //初始化从转盘的j位置是无法找到key的第i个字符的
+            for (int k = 0; k < n; k++) {
+                if (ring.charAt(k) == key.charAt(i)) {
+                    int diff = Math.abs(j - k);  //k与j的距离
+                    int step = Math.min(diff, n - diff);  //比较正时针转步数比较少，还是逆时针转步数比较少
+                    dp[i][j] = Math.min(dp[i][j], step + dp[i + 1][k]); //当前key中第i个字符的拼写还要综合考虑key中之后字符的拼写
+                }
+            }
+        }
+    }
+        
+    return dp[0][0] + m;  //m是press button的步数
+}
+```
