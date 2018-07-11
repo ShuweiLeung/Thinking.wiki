@@ -417,6 +417,9 @@ public int findRotateSteps(String ring, String key) {
 
 **38.（691:Hard）（非常非常经典题）Stickers to Spell Word**
 * 该题使用**自上而下带备忘录机制的递归DP解法**。我们首先需要统计每一个sticker和target字符串的各字母词频。
-* **递归推导的思路**：我们尝试用当前的sticker来构建当前的target字符串，对于剩余无法构建的字符，我们将其拼接成新的字符串序列s，然后进行更深层次的递归，让其他的sticker或其自身在下一层来构建s，然后按此递归下去，直到target被完全构建，某一层的s编程空串""。因为我们并不是定义前i个stickers构成target的前j个字符，而是只关注字母词频，不在意其顺序，所以并不知当前的字符串是什么，因此**不能按照dp[i][j]的方式来定义备忘录**。那么，这里只能**使用HashMap来当作备忘录**，key是已构建的字符串，value是构成该字符串所需的最少stickers数量。
+* **递归推导的思路**：我们尝试用当前的sticker来构建当前的target字符串，对于剩余无法构建的字符，我们将其拼接成新的字符串序列s，然后进行更深层次的递归，让其他的sticker或其自身在下一层来构建s，然后按此递归下去，直到target被完全构建，某一层的s变成空串""。因为我们并不是定义前i个stickers构成target的前j个字符，而是只关注字母词频，不在意其顺序，所以并不知当前的字符串是什么（如appleapple变成了lea或者eapp），因此**不能按照dp[i][j]的方式来定义备忘录**。那么，这里只能**使用HashMap来当作备忘录**，key是已构建的字符串，value是构成该字符串所需的最少stickers数量。
 * **注意**：这里用到的一个剪枝方法，If the target can be spelled out by a group of stickers, at least one of them has to contain character target[0]. So I explicitly require next sticker containing target[0], which significantly reduced the search space.
 * **具体思路请参考实现代码及注释，非常详细**。
+
+## 关于第38题（691）的感想
+### 由第38题可见，我们在求解dp问题时，对于dp递归变量不一定只能以数组的形式来存储，还可以使用HashMap。但HashMap针对的问题，可能是在程序运行过程中并不知道当前所处理的子问题是什么，它不像数组那样，明确知道我们求解的子问题是从某一位置到另一个位置的中间序列。
