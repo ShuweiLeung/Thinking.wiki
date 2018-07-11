@@ -357,14 +357,14 @@ for(int i = 1; i < nums.length; i++) {
 * **具体的思路请参看代码实现注释及参考链接**。
 * **参考链接**：[花花中文视频讲解](http://zxi.mytechroad.com/blog/searching/leetcode-464-can-i-win/)
 
-**<33>.（312:Medium）（非常经典题）Burst Balloons**
+**<33>.（312:Hard）（非常经典题）Burst Balloons**
 * 该题使用DP求解，bottom-up，但也可以使用top-down，具体请参看参考链接，下面以bottom-up进行讲解。
 * 从示例中我们可以看到，并不是当前状态下某个气球被扎破所获得的coin最大，最后的结果就最大。对于该题，DP的递推式为dpdp[i][j] =  dp[i][k-1] + nums[i-1]*nums[k]*nums[j+1] + dp[k+1][j]，dp[i][j]表示只使用i~j气球能获取的最大分值。对于递推式的理解：对于i~j气球，我们寻找某一个气球k，我们先打破i~k-1的气球和k+1~j的气球，最后才打破气球k，在打破气球k时的计算公式为nums[i-1]*nums[k]*nums[j+1]。具体的细节和解释可以参看代码和参考链接视频。
 * **参考视频**：[花花中文讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-312-burst-balloons/)
 
 `该题对于递推关系的由来还是有一些不解，不知道递推式是怎么得来的。下次复习时请教同学`
 
-**34.（410:Medium）（非常非常经典题）Split Array Largest Sum**
+**34.（410:Hard）（非常非常经典题）Split Array Largest Sum**
 * 该题有**两种方法**：**DP**和**Binary Search**，而DP又分为Top-down和Bottom-up，下面以Dp的bottom-up进行讲解。
 
 ![](http://zxi.mytechroad.com/blog/wp-content/uploads/2018/07/410-ep203-1.png)
@@ -374,7 +374,7 @@ for(int i = 1; i < nums.length; i++) {
 
 `该题的Binary Search方法效率会比DP更高更巧妙，下次复习时再参看学习`
 
-**35.（514:Medium）（非常经典题）Freedom Trail**
+**35.（514:Hard）（非常经典题）Freedom Trail**
 * dp[i][j] is conceptually the minimum steps needed to to complete key[i:]（表示key中第i个及以后的所有字符）, while starting at ring[j]. (ignore the steps for spelling, which is added at the end => 'm').
 * Thus, in the inner-most loop, we looking for all indexes 'k' in ring s.t. ring[k] == key[i]. We try to go to all such index 'k' from 'j', calculate the minimum distance to get there => 'step', and the total cost will be 'step' + dp[i + 1][k]', where the later is the minimum cost of constructing the remaining key[i+1:] starting from 'k'.
 * **代码及注释**参考如下：
@@ -402,15 +402,21 @@ public int findRotateSteps(String ring, String key) {
 }
 ```
 
-**36.（847:Medium）（非常经典题）Shortest Path Visiting All Nodes**
+**36.（847:Hard）（非常经典题）Shortest Path Visiting All Nodes**
 * 该题算是图论问题，因为要寻找最短路径，所以我们使用**BFS**来进行求解。此外该题还可以使用**DP思路**，但接下来以BFS进行讲解。与以往的BFS问题不同，**该题目中，对于之前已经访问的结点可以多次遍历**，而以前的图论问题只是将已访问结点作标记，不重复访问。
 * 我们用**set**储存之前已遍历过的状态（包括已遍历结点及当前结点所处位置），用**queue**存储遍历的路径、当前结点位置及已付出的代价（这里的cost代价是访问路径上经过的结点个数，包括第一次遍历的新节点及已访问的重复结点）。因为搜索起点不固定，因此我们要**尝试以每个结点为起点**，寻找最先遍历完所有结点的路径。
 * 对于n个结点的图，我们以长度为n的二进制01序列来表示每个结点的遍历情况，1表示已遍历，0表示未遍历，第i位的数值代表第i个结点的遍历状态。graph[i]表示结点i的相邻结点集。
 * 实现时，为了减少集合中判定某个路径及所在位置是否在之前出现过，我们**使用hashCode()方法来大大提高运行效率**。若不使用hashCode()函数，则会被判为超时。**具体实现细节及思路参看代码实现**。
 * **参考链接**：[花花中文讲解(没怎么看，最好参看实现代码)](http://zxi.mytechroad.com/blog/graph/leetcode-847-shortest-path-visiting-all-nodes/)
 
-**<37>.（546:Medium）（非常经典题）Remove Boxes**
+**<37>.（546:Hard）（非常经典题）Remove Boxes**
 * 该题可能使用**top-down的递归dp解法**较易理解，设置三维数组来作为备忘录，dp[i][j][k]表示在序列i~j盒子序列上，若从右往左相同颜色的盒子为k时所能获得的最大points数量。该题较难，**建议参看参考链接及代码注释进行理解**，**递推式部分并没有理解透彻**。
 * **参考链接**：[中文讲解，不是很懂](https://www.youtube.com/watch?v=U8Ru-ZpfHfA)
 
 `该题没懂，第二种情况下的递推式不知道由来，下次需请教同学`
+
+**38.（691:Hard）（非常非常经典题）Stickers to Spell Word**
+* 该题使用**自上而下带备忘录机制的递归DP解法**。我们首先需要统计每一个sticker和target字符串的各字母词频。
+* **递归推导的思路**：我们尝试用当前的sticker来构建当前的target字符串，对于剩余无法构建的字符，我们将其拼接成新的字符串序列s，然后进行更深层次的递归，让其他的sticker或其自身在下一层来构建s，然后按此递归下去，直到target被完全构建，某一层的s编程空串""。因为我们并不是定义前i个stickers构成target的前j个字符，而是只关注字母词频，不在意其顺序，所以并不知当前的字符串是什么，因此**不能按照dp[i][j]的方式来定义备忘录**。那么，这里只能**使用HashMap来当作备忘录**，key是已构建的字符串，value是构成该字符串所需的最少stickers数量。
+* **注意**：这里用到的一个剪枝方法，If the target can be spelled out by a group of stickers, at least one of them has to contain character target[0]. So I explicitly require next sticker containing target[0], which significantly reduced the search space.
+* **具体思路请参考实现代码及注释，非常详细**。
