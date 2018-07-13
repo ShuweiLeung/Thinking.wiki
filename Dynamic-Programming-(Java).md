@@ -441,5 +441,26 @@ public int findRotateSteps(String ring, String key) {
 * 该题因为涉及到边长的大小关系，所以首先**按高度进行排序**。设立一维dp数组，dp[i]表示第i个信封最多能嵌套的信封数量。然后从头开始遍历信封数组，将其嵌套信封先初始化为dp[i]=1，之后，设立变量j(0<=j<i-1)来遍历比当前信封高度小的之前的信封。**只有当前信封的高度和宽度都比之前的信封大时，才能嵌套，dp[i]更新为小的信封能嵌套的个数加上大信封其本身，即dp[i] = max(dp[i], 1 + dp[j])**。
 * 具体细节请参看代码实现及注释。
 
-**42.（600:Hard）（非常经典题）Non-negative Integers without Consecutive Ones**
-* 
+**42.（600:Hard）（非常非常经典题）Non-negative Integers without Consecutive Ones**
+* **该题分为两部分**：1.求n位无连续1的二进制数个数 2.将满足条件的数中大于num的数字去掉即得答案
+* 对于如何求n位无连续1的二进制个数，需要**使用DP动态规划求解**，原理请参看视频([求二进制无连续1个数视频讲解](https://www.youtube.com/watch?v=a9-NtLIs1Kk))。设**两个dp数组dp0和dp1**，dp0[i]表示第i位为0的无连续1的二进制数个数，dp1[i]表示第i位为1的无连续1的二进制数个数。递推公式为：
+```
+ dp0[i] = dp0[i - 1] + dp1[i - 1]; //当第i位为0时，i-1位既可以是0，也可以是1。 
+ dp1[i] = dp0[i - 1];  //当第i位是1时，i-1位只能是0
+ 对于n位的二进制数，总共符合条件的无连续1的二进制个数为: dp0[n-1]+dp1[n-1]
+```
+* 之后就是将满足条件的数中大于num的数字去掉。请参看下面的英文解释：
+```
+if bit[i] == 1
+        if bit[i + 1] == 0, there's no solutions in res that is larger than num, we go further into smaller bit and subtract.
+        if bit[i + 1] == 1, we know in those res solutions it won't have any consecutive ones. when bit[i + 1] == 1, in one[i + 1], the i-th bit in valid solutions must be 0, which are all smaller than 'num', we don't need to check smaller bits and subtract, so we break form the loop.
+
+if bit[i] == 0
+        if bit[i + 1] == 1, there's no solutions in res that is larger than num, we go further into smaller bit and subtract.
+        if bit[i + 1] == 0, we know zero[i + 1] includes solutions of i-th == 0 (00***) and i-th bit == 1 (01***), we know the i-th bit of num is 0, so we need to subtract all the 01*** solutions because it is larger than num. Therefore, one[i] is subtracted from res.
+
+for (int i = n - 2; i >= 0; i--) {
+     if (sb.charAt(i) == '1' && sb.charAt(i + 1) == '1') break;  //此时num中出现连续1，而result中不可能出现连续1的数，所以剩余的result中二进制数一定比num小
+     if (sb.charAt(i) == '0' && sb.charAt(i + 1) == '0') result -= dp1[i]; //高位和低位均为0，那么应将低位为1的二进制数去掉，它们大于num
+}
+```
