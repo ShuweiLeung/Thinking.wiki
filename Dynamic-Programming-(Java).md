@@ -464,3 +464,8 @@ for (int i = n - 2; i >= 0; i--) {
      if (sb.charAt(i) == '0' && sb.charAt(i + 1) == '0') result -= dp1[i]; //高位和低位均为0，那么应将低位为1的二进制数去掉，它们大于num
 }
 ```
+
+**<43???>.（552:Hard）（非常非常经典题）Student Attendance Record II**
+* 该题可以分为在无A的前提下以L结尾、以P结尾和含一个A，总共三种情况。思路在使用DP思想的基础上有很多种，可以参考链接：[小Fu讲解，但个人感觉思路并不清晰](https://www.youtube.com/watch?v=06YtJdBG0rk&t=597s)
+
+`该题思路并没有理解，网上详细清晰的思路也不多，下次复习时与同学请教`
