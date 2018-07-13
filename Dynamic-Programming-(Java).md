@@ -440,3 +440,6 @@ public int findRotateSteps(String ring, String key) {
 **41.（354:Hard）（非常非常经典题）Russian Doll Envelopes**
 * 该题因为涉及到边长的大小关系，所以首先**按高度进行排序**。设立一维dp数组，dp[i]表示第i个信封最多能嵌套的信封数量。然后从头开始遍历信封数组，将其嵌套信封先初始化为dp[i]=1，之后，设立变量j(0<=j<i-1)来遍历比当前信封高度小的之前的信封。**只有当前信封的高度和宽度都比之前的信封大时，才能嵌套，dp[i]更新为小的信封能嵌套的个数加上大信封其本身，即dp[i] = max(dp[i], 1 + dp[j])**。
 * 具体细节请参看代码实现及注释。
+
+**42.（600:Hard）（非常经典题）Non-negative Integers without Consecutive Ones**
+* 
