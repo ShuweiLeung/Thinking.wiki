@@ -522,3 +522,11 @@ so by deducting the first line from the second line, we have
 
 `dp[n][k+1] = dp[n][k]+dp[n-1][k+1]-dp[n-1][k+1-n]`
 * 对于长度为n的数组，全逆序有(n-1)+(n-2)+.....+0总共n*(n-1)/2个inversed pairs。**具体思路细节请参看代码实现及注释**。
+
+**47.（466:Hard）（经典题）Count The Repetitions**
+* 直接Brute force即可得到答案，耗时1138ms。思路就是统计[s1,n1]能构成多少个s2，这个数字是count2，返回count2/n2即可。
+
+1. How do we know "string s2 can be obtained from string s1"? Easy, use two pointers iterate through s2 and s1. If chars are equal, move both. Otherwise only move pointer1.
+2. We repeat step 1 and go through s1 for n1 times and count how many times can we go through s2.
+3. Answer to this problem is times go through s2 divide by n2.
+
