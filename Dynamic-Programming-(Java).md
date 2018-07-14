@@ -476,5 +476,23 @@ for (int i = n - 2; i >= 0; i--) {
 
 `上面讲解的是DP解法，该题好像还可以用DFS进行求解，下次复习时可以参考discuss学习一下`
 
-**45.（446:Hard）（非常经典题）Arithmetic Slices II - Subsequence**
-* 
+**<45>.（446:Hard）（非常非常经典题）（建议参看英文逻辑）Arithmetic Slices II - Subsequence**
+* 决定要用DP了，那么首先就要确定dp数组的定义了，刚开始我们可能会考虑使用个一维的dp数组，然后dp[i]定义为范围为[0, i]的子数组中等差数列的个数。定义的很简单，OK，但是基于这种定义的递归式却十分的难想。我们想对于(0, i)之间的任意位置j，如何让 dp[i] 和 dp[j] 产生关联呢？是不是只有 A[i] 和 A[j] 的差值diff，跟A[j]之前等差数列的差值相同，才会有关联，所以差值diff是一个很重要的隐藏信息Hidden Information，我们必须要在dp的定义中考虑进去。所以一维dp数组是罩不住的，必须升维，但是用二维dp数组的话，差值diff那一维的范围又是个问题，数字的范围是整型数，所以差值的范围也很大，为了节省空间，我们建立一个一维数组dp，数组里的元素不是数字，而是放一个HashMap，建立等差数列的差值和当前位置之前差值相同的数字个数之间的映射。我们遍历数组中的所有数字，对于当前遍历到的数字，又从开头遍历到当前数字，计算两个数字之差diff，如果越界了不做任何处理，如果没越界，我们让dp[i]中diff的差值映射自增1，因为此时A[i]前面有相差为diff的A[j]，所以映射值要加1。然后我们看dp[j]中是否有diff的映射，如果有的话，说明此时相差为diff的数字至少有三个了，已经能构成题目要求的等差数列了，将dp[j][diff]加入结果res中，然后再更新dp[i][diff]，这样等遍历完数组，res即为所求。
+* 我们用题目中给的例子数组 [2，4，6，8，10] 来看，因为2之前没有数字了，所以我们从4开始，遍历前面的数字，是2，二者差值为2，那么在dp[1]的HashMap就可以建立 2->1 的映射，表示4之前有1个差值为2的数字，即数字2。那么现在i=2指向6了，遍历前面的数字，第一个数是2，二者相差4，那么在dp[2]的HashMap就可以建立 4->1 的映射，第二个数是4，二者相差2，那么先在dp[2]的HashMap建立 2->1 的映射，由于dp[1]的HashMap中也有差值为2的映射，2->1，那么说明此时至少有三个数字差值相同，即这里的 [2 4 6]，我们将dp[1]中的映射值加入结果res中，然后当前dp[2]中的映射值加上dp[1]中的映射值。这应该不难理解，比如当i=3指向数字8时，j=2指向数字6，那么二者差值为2，此时先在dp[3]建立 2->1 的映射，由于dp[2]中有 2->2 的映射，那么加上数字8其实新增了两个等差数列 [2,4,6,8] 和 [4,6,8]，所以结果res加上的值就是 dp[j][diff]，即2，并且 dp[i][diff] 也需要加上这个值，才能使得 dp[3] 中的映射变为 2->3 ，后面数字10的处理情况也相同，这里就不多赘述了，最终的各个位置的映射关系如下所示：
+```
+2     4     6     8     10    
+     2->1  4->1  6->1  8->1
+           2->2  4->1  6->1 
+                 2->3  4->2
+                       2->4
+```
+
+**Quick explanation**:
+
+1. `res` is the final count of all valid arithmetic subsequence slices; `map` will store the intermediate results `T(i, d)`, with `i` indexed into the array and `d` as the key of the corresponding HashMap.
+2. For each index `i`, we find the total number of "generalized" arithmetic subsequence slices ending at it with all possible differences. This is done by attaching `A[i]` to all slices of `T(j, d)` with `j` less than `i`.
+3. Within the inner loop, we first use a long variable `diff` to filter out invalid cases, then get the counts of all valid slices (with element >= 3) as `c2` and add it to the final count. At last we update the count of all "generalized" slices for `T(i, d)` by adding the three parts together: the original value of `T(i, d)`, which is `c1` here, the counts from `T(j, d)`, which is `c2` and lastly the `1` count of the "two-element" slice (`A[j], A[i]`).
+* **参考链接**：[该题很详细的英文逻辑思考过程，一定要看，能学到很多推理的关键思想](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/discuss/92822/Detailed-explanation-for-Java-O(n2)-solution)
+
+## 由第44题（472）所得的感想
+### As a rule of thumb, when there is difficulty relating original problem to its subproblems, it usually indicates something goes wrong with your formulation for the original problem.即当我们预先设立的dp数组定义无法设计出递推关系时，说明定义并不合适，此时可以增加维数，或者改变dp数组的定义(此时可能维数增加的情况下)，必要时也需要使用高级的数据结构如HashMap来节省空间。
