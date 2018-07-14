@@ -497,4 +497,28 @@ for (int i = n - 2; i >= 0; i--) {
 ## 由第45题（472）所得的感想
 ### As a rule of thumb, when there is difficulty relating original problem to its subproblems, it usually indicates something goes wrong with your formulation for the original problem.即当我们预先设立的dp数组定义无法设计出递推关系时，说明定义并不合适，此时可以增加维数（以包含更多的hidden information以帮助推理），或者改变dp数组的定义(此时可能在维数增加的情况下)，必要时也需要使用高级的数据结构如HashMap来节省空间。
 
-**46.（446:Hard）（非常非常经典题）（建议参看英文逻辑）Arithmetic Slices II - Subsequence**
+**46.（629:Hard）（非常经典题）K Inverse Pairs Array**
+dp[n][k] denotes the number of arrays that have k inverse pairs for array composed of 1 to n
+
+we can establish the recursive relationship between dp[n][k] and dp[n-1][i]:
+
+if we put n as the last number then all the k inverse pair should come from the first n-1 numbers
+
+if we put n as the second last number then there's 1 inverse pair involves n so the rest k-1 comes from the first n-1 numbers
+
+...
+
+if we put n as the first number then there's n-1 inverse pairs involve n so the rest k-(n-1) comes from the first n-1 numbers
+
+`dp[n][k] = dp[n-1][k]+dp[n-1][k-1]+dp[n-1][k-2]+...+dp[n-1][k+1-n+1]+dp[n-1][k-n+1]`
+
+It's possible that some where in the right hand side the second array index become negative, since we cannot generate negative inverse pairs we just treat them as 0, but still leave the item there as a place holder.
+
+`dp[n][k] = dp[n-1][k]+dp[n-1][k-1]+dp[n-1][k-2]+...+dp[n-1][k+1-n+1]+dp[n-1][k-n+1]`
+
+`dp[n][k+1] = dp[n-1][k+1]+dp[n-1][k]+dp[n-1][k-1]+dp[n-1][k-2]+...+dp[n-1][k+1-n+1]`
+
+so by deducting the first line from the second line, we have
+
+`dp[n][k+1] = dp[n][k]+dp[n-1][k+1]-dp[n-1][k+1-n]`
+* 对于长度为n的数组，全逆序有(n-1)+(n-2)+.....+0总共n*(n-1)/2个inversed pairs。**具体思路细节请参看代码实现及注释**。
