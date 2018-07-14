@@ -546,11 +546,11 @@ so by deducting the first line from the second line, we have
             {
                 if(s.charAt(i)==s.charAt(j) && (j-i<2 || pal[i+1][j-1]))//对于i,i+1,..,j-1,j，如果i到j长度为1或2，则一定为回文序列，否则还要保证i+1到j-1也是回文序列才行
                 {
-                   pal[i][j] = true; //i-j是回文序列
+                   pal[i][j] = true; //i到j是回文序列
                    if(j==n-1)
                        cut[i] = 0;  //长度为1
                    else if(cut[j+1]+1<cut[i])
-                	   	  //注意此处是i不变，分割点j变，寻找最小的cut[i]
+                       //注意此处是i不变，分割点j变，寻找最小的cut[i]
                        cut[i] = cut[j+1] + 1; //在j和j+1中间切一刀，分为"i到j"和"j到n-1"两部分
                 }
             }
