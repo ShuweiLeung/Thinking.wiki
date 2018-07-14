@@ -495,4 +495,6 @@ for (int i = n - 2; i >= 0; i--) {
 * **参考链接**：[该题很详细的英文逻辑思考过程，一定要看，能学到很多推理的关键思想](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/discuss/92822/Detailed-explanation-for-Java-O(n2)-solution)
 
 ## 由第44题（472）所得的感想
-### As a rule of thumb, when there is difficulty relating original problem to its subproblems, it usually indicates something goes wrong with your formulation for the original problem.即当我们预先设立的dp数组定义无法设计出递推关系时，说明定义并不合适，此时可以增加维数，或者改变dp数组的定义(此时可能维数增加的情况下)，必要时也需要使用高级的数据结构如HashMap来节省空间。
+### As a rule of thumb, when there is difficulty relating original problem to its subproblems, it usually indicates something goes wrong with your formulation for the original problem.即当我们预先设立的dp数组定义无法设计出递推关系时，说明定义并不合适，此时可以增加维数（以包含更多的hidden information以帮助推理），或者改变dp数组的定义(此时可能在维数增加的情况下)，必要时也需要使用高级的数据结构如HashMap来节省空间。
+
+**46.（446:Hard）（非常非常经典题）（建议参看英文逻辑）Arithmetic Slices II - Subsequence**
