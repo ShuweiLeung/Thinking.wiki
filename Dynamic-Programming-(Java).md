@@ -551,6 +551,7 @@ so by deducting the first line from the second line, we have
                        cut[i] = 0;  //长度为1
                    else if(cut[j+1]+1<cut[i])
                        //注意此处是i不变，分割点j变，寻找最小的cut[i]
+                       //对于更新cut[i]的过程：对于序列abcddc，显然cut[0]=2，在计算cut[1]时，j=1可得到最小答案使cut[1]=1;在计算cut[0]时，j=0可得到最小答案cut[0]=cut[1]+1=2
                        cut[i] = cut[j+1] + 1; //在j和j+1中间切一刀，分为"i到j"和"j到n-1"两部分
                 }
             }
