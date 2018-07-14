@@ -524,9 +524,37 @@ so by deducting the first line from the second line, we have
 * 对于长度为n的数组，全逆序有(n-1)+(n-2)+.....+0总共n*(n-1)/2个inversed pairs。**具体思路细节请参看代码实现及注释**。
 
 **47.（466:Hard）（经典题）Count The Repetitions**
-* 直接Brute force即可得到答案，耗时1138ms。思路就是统计[s1,n1]能构成多少个s2，这个数字是count2，返回count2/n2即可。
+* 直接**Brute force**即可得到答案，耗时1138ms。思路就是统计[s1,n1]能构成多少个s2，这个数字是count2，返回count2/n2即可。
 
 1. How do we know "string s2 can be obtained from string s1"? Easy, use two pointers iterate through s2 and s1. If chars are equal, move both. Otherwise only move pointer1.
 2. We repeat step 1 and go through s1 for n1 times and count how many times can we go through s2.
 3. Answer to this problem is times go through s2 divide by n2.
 
+**48.（132:Hard）（非常非常经典题）Palindrome Partitioning II**
+* 这是一道**非常非常经典**的动态规划问题，**该题难在需要两重的动态规划，一个动态规划用于判断子字符串i到j是否为回文，一个动态规划用于判断i到n-1要变成回文序列集至少要切多少刀**。
+* 为了说明思路，下面直接放上实现代码，请参看实现逻辑和代码备注：
+```
+    public int minCut(String s) {
+	if(s == null || s.length() == 0) return 0;
+        int n = s.length();
+        boolean[][]  pal = new boolean[n][n]; //pal[i][j]表示字符i到j是否为回文序列
+        int[] cut = new int[n];  //cut[i]表示，使s字符串i到n-1序列成为回文序列至少要切多少刀
+        for(int i=n-1;i>=0;i--)  //从后往前遍历，因为递推过程中要用到i+1的状态
+        {
+            cut[i]=n-i-1; //假设i到n-1没有一个回文序列，则对于长度为n-i的序列，需要切n-i-1刀，使每个字符都成为单独的回文序列
+            for(int j=i;j<n;j++) //j是从索引i往后遍历
+            {
+                if(s.charAt(i)==s.charAt(j) && (j-i<2 || pal[i+1][j-1]))//对于i,i+1,..,j-1,j，如果i到j长度为1或2，则一定为回文序列，否则还要保证i+1到j-1也是回文序列才行
+                {
+                   pal[i][j] = true; //i-j是回文序列
+                   if(j==n-1)
+                       cut[i] = 0;  //长度为1
+                   else if(cut[j+1]+1<cut[i])
+                	   	  //注意此处是i不变，分割点j变，寻找最小的cut[i]
+                       cut[i] = cut[j+1] + 1; //在j和j+1中间切一刀，分为"i到j"和"j到n-1"两部分
+                }
+            }
+        }
+        return cut[0];
+    }
+```
