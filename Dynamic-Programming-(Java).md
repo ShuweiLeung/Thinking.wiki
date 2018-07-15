@@ -566,3 +566,8 @@ so by deducting the first line from the second line, we have
 * **优化思路**：那么从上面的递推关系我们可以发现，对于T[i][j]的更新，我们只用到了相邻两维的数组信息，即第i维和第i-1维，所以我们可以使用**滚动数组**来优化空间复杂度。其次，上面的基本思路时间复杂度为O(n^3)，最内层循环主要耗费在m从0到j的遍历上，我们可以观察到：prices[j] - prices[m] + T[i-1][m]的j不变，i不变，只有m在变，所以**将"- prices[m] + T[i-1][m]"看成一个整体maxDiff**，每次更新它的值即可，保证它最大，便可以省去最内层的循环，而且他的实现思路不变。
 * **具体的实现细节请参看代码实现备注及参考链接视频**。
 * **参考链接**：[印度小哥详细思路讲解](https://www.youtube.com/watch?v=oDhu5uGq_ic)
+
+**50.（140:Hard）（非常非常经典题）Word Break II**
+* 是Word Break I的升级版本，主要**区别**是：word break I是判断有没解，而word break II是给出所有解，但思路还是一样。
+* 该题仍然使用**top-down的带备忘录的DP解法**，我们从左到右遍历字符串，一旦0到i子序列出现在字典wordDict中，则将i+1到n子序列进行更深层次的递归，向上返回当前处理字符串所能形成的sentence以进行句子的拼接。**具体思路请参看代码注释和参考视频**。
+* **参考链接**：[花花Top-down讲解](http://zxi.mytechroad.com/blog/leetcode/leetcode-140-word-break-ii/)
