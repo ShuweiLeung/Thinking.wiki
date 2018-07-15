@@ -559,3 +559,10 @@ so by deducting the first line from the second line, we have
         return cut[0];
     }
 ```
+
+**49.（188:Hard）（非常非常经典题）Best Time to Buy and Sell Stock IV**
+* 是Best Time to Buy and Sell Stock的第四类问题，**限制交易次数，但总的思路也是分为该天"持有股票"或"不持有股票"两种情况**。下面进行详细讲解：
+* **最基本的思路**：我们设立二维数组T，**T[i][j]表示到第j天为止做了i次交易的最大收益**，递推公式为T[i][j] = Math.max(T[i][j], Math.max(T[i][j-1], prices[j] - prices[m] + T[i-1][m]))。其中，T[i][j-1]表示第j天不作交易维持第j-1天的收益；prices[j] - prices[m] + T[i-1][m]表示到第m天只做了i-1次交易，第i次交易是在第m天买入，第j天卖出的，寻找使结果最大的m(0<=m<j)。该思路是最基本的思路，但却内存溢出，因为该思路的空间复杂度为O(kn)
+* **优化思路**：那么从上面的递推关系我们可以发现，对于T[i][j]的更新，我们只用到了相邻两维的数组信息，即第i维和第i-1维，所以我们可以使用**滚动数组**来优化空间复杂度。其次，上面的基本思路时间复杂度为O(n^3)，最内层循环主要耗费在m从0到j的遍历上，我们可以观察到：prices[j] - prices[m] + T[i-1][m]的j不变，i不变，只有m在变，所以**将"- prices[m] + T[i-1][m]"看成一个整体maxDiff**，每次更新它的值即可，保证它最大，便可以省去最内层的循环，而且他的实现思路不变。
+* **具体的实现细节请参看代码实现备注及参考链接视频**。
+* **参考链接**：[印度小哥详细思路讲解](https://www.youtube.com/watch?v=oDhu5uGq_ic)
