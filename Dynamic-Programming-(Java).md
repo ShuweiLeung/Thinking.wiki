@@ -571,3 +571,8 @@ so by deducting the first line from the second line, we have
 * 是Word Break I的升级版本，主要**区别**是：word break I是判断有没解，而word break II是给出所有解，但思路还是一样。
 * 该题仍然使用**top-down的带备忘录的DP解法**，我们从左到右遍历字符串，一旦0到i子序列出现在字典wordDict中，则将i+1到n子序列进行更深层次的递归，向上返回当前处理字符串所能形成的sentence以进行句子的拼接。**具体思路请参看代码注释和参考视频**。
 * **参考链接**：[花花Top-down讲解](http://zxi.mytechroad.com/blog/leetcode/leetcode-140-word-break-ii/)
+
+**51.（174:Hard）（非常经典题）Dungeon Game**
+* 该题的**思路**主要就是：**从右下角逆向求解左上角的所需最小血量**。设立二维数组hp，**hp[y][x]表示在当前(x,y)坐标处出发，到达bottom right位置所需的最小血量**，每一个单位初始化为Integer.max_value，因为我们要求最小血量，所以max_value不会影响我们的求解。之后在求解hp[i][j]时，我们需要从hp[i+1][j]和hp[i][j+1]中即下方和右方选取一个较小的值，使得hp[i][j]最小。考虑到当dungeon[i][j]无论大于小于0，时，从(i,j)到达(i+1,j)或(i,j+1)都只需要Math.min(hp[i+1][j], hp[i][j+1]) - dungeon[i][j]的血量值，当dungeon[i][j]>0，我们只需要少准备些血量；当dungeon[i][j]<0时，我们需要多准备些血量。
+* **具体的思路细节参看代码实现及参考链接**。
+* **参考链接**：[花花中文讲解](https://www.youtube.com/watch?v=pt-xIS6huIg&pbjreload=10)
