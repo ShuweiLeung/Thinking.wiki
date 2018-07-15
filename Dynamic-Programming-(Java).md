@@ -577,7 +577,7 @@ so by deducting the first line from the second line, we have
 * **具体的思路细节参看代码实现及参考链接**。
 * **参考链接**：[花花中文讲解](https://www.youtube.com/watch?v=pt-xIS6huIg&pbjreload=10)
 
-**52.（639:Hard）（非常经典题）Decode Ways II**
+**52.（639:Hard）（非常非常经典题）Decode Ways II**
 * **是91题Decode Ways的升级版，该题和91题的解法一模一样，代码都能和91题的一样**。
 * 该题**最好先以Top-down的思路先去理解，然后再以bottom-up的方式进行实现**。top-down递归方式容易理解，bottom-up容易递推实现。
 * **具体的思路请参看代码的详细注释及参考链接视频**，一看就懂，叙述的话较为累赘。
