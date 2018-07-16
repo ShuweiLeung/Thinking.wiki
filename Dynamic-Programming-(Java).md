@@ -582,3 +582,6 @@ so by deducting the first line from the second line, we have
 * 该题**最好先以Top-down的思路先去理解，然后再以bottom-up的方式进行实现**。top-down递归方式容易理解，bottom-up容易递推实现。
 * **具体的思路请参看代码的详细注释及参考链接视频**，一看就懂，叙述的话较为累赘。
 * **参考链接**：[花花中文视频教程](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-639-decode-ways-ii/)
+
+**53.（741:Hard）（非常经典题）Cherry Pickup**
+* 用两遍DP是不行的，相当于贪心。
