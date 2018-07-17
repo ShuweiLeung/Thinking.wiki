@@ -17,7 +17,10 @@
 
 `下次复习时再和同学请教该烂题`
 
-**5.（547:Medium）Friend Circles**
+**5.（547:Medium）（经典题）Friend Circles**
 * 该题如果使用**DFS**（Union-Find也可以），遍历每个关系x->y(y是x的direct friend)，接着进行更深层次的搜索，遍历y->z(z是y的direct friend)，他们都属于同一个friend circle。对于已经搜索过的关系，我们将M[i][j]标记为-1，当在搜索过程中若遇到某个位置的关系值为-1，直接跳过即可。
 
 `该题也可以使用Union-Find进行求解，但我是使用的DFS，下次复习时再研究union-find解法`
+
+**6.（491:Medium）Increasing Subsequences**
+* 
