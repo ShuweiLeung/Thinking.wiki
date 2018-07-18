@@ -56,4 +56,7 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 * **参考链接**：[Java DFS solution with various optimizations (sorting, sequential-partition, DP)](https://leetcode.com/problems/matchsticks-to-square/discuss/95752/Java-DFS-solution-with-various-optimizations-(sorting-sequential-partition-DP))
 
 **9.（417:Medium）（非常非常经典题）Pacific Atlantic Water Flow**
-* 
+* 刚开始没有理解题意，以为加括号的点是一条路径，连通两大洋的，但是看来看去感觉也不太对，后来终于明白了，是**每一个点都有一条单独的路径来通向两大洋**。
+* 在理解题意的基础上，我们就遇到一个问题：如果从某个坐标开始尝试搜索，看其是否能到达边界，那么怎样判断该坐标既能到达太平洋又能到达大西洋呢？**当然我们可以统计所有从该坐标能到达的边界点，判断这个边界点集合是否同时与太平洋和大西洋的边界重合，但这个思路应该是超时的**。
+* 那么何不将该问题分解成两个子问题呢？我们**分别求能到达太平洋的点集和能到达大西洋的点集**，但此时又遇到一个问题，怎样求呢？如果按**正向方式**求，即遍历每一个坐标，并对其搜索，看看是否能到达两大洋，那么又变成了上面的思路。那么，如果倒过来**按反向方式**，从两大洋的边界出发，分别求能到达两大洋边界的点集合，最后两集合的并集就是答案，这个思路就是该题的解题思想。
+* **具体来讲**，可以采用BFS或DFS来进行实现，核心思路是建立两个与输入矩阵同样大小的二维数组，对于能到达某个大洋的坐标(x,y)，我们在对应的二维数组的x、y索引处将其标记为true，表示分别能到达两大洋的坐标位置。然后从两大洋边界出发，标记比当前高度高的、未访问过的四个方向的坐标，并递归的搜索。最后取相同位置下两个二维数组同时为true的坐标返回即可。**具体的BFS和DFS实现细节请参看代码实现及注释**。
