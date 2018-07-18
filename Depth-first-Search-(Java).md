@@ -54,3 +54,6 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 
 * 单纯使用上面的思路而不进行任何优化，虽然会通过所有的测试例，但却非常的耗时。为了**提高代码效率，可以将nums数组进行排序**，然后**"从后往前"进行数组的遍历处理**（因为较小的边选择性很多，但较大边选择性很少）。**具体的解题思路可以参考代码实现注释及参考链接**。
 * **参考链接**：[Java DFS solution with various optimizations (sorting, sequential-partition, DP)](https://leetcode.com/problems/matchsticks-to-square/discuss/95752/Java-DFS-solution-with-various-optimizations-(sorting-sequential-partition-DP))
+
+**9.（417:Medium）（非常经典题）Pacific Atlantic Water Flow**
+* 
