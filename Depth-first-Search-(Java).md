@@ -31,6 +31,7 @@
 `该题还可以使用union-find、bfs，下次复习时再研究其他两种解法`
 
 **8.（473:Medium）（非常非常经典题）Matchsticks to Square**
+* 该题一开始想用没有任何技巧的DFS来求解，即遍历所有的组合，使当前的火柴棍长度为square的边长，然后再拼凑下一条正方形边长，但会遇到两个问题：1.DFS过程中，遍历的索引可能是跳跃的，因为当前的火柴棍长度和与正方形目标边长相差的长度可能在后面的索引位置，它们可能中间相差好几个火柴棍 2.如何标记当前火柴棍已经被使用过，且在遍历到后面的火柴棍时，前面可能还有未使用的火柴棍。总之这种逻辑处理很混乱，不可取。**正确思路如下（参考Discuss高票答案）**：
 
 For better description of the problem, let's reformulate it in the following symbolic way:
 
