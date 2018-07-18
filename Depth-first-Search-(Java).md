@@ -29,3 +29,24 @@
 * 该题与第5题（547）思路有些相似，我们在这里使用**DFS（union-find、BFS也可以）**，对于已经标记过的'1'结点标记为'*'，然后试探其上下左右四个方向是否还有'1'结点，有的话即进行更深层次的搜索，相当于扩大当前land的面积。当与某一个'1'结点相邻的所有land都被探索完后，递归搜索函数会返回到最上层，那么当下一次再遇到一个'1'结点，就是另外一个land，要将总land数变量num加1。（beat 98.75%）
 
 `该题还可以使用union-find、bfs，下次复习时再研究其他两种解法`
+
+**8.（473:Medium）（非常经典题）Matchsticks to Square**
+
+For better description of the problem, let's reformulate it in the following symbolic way:
+
+**Given an array `nums` with n elements, let `T(i, s1, s2, s3, s4)` denote whether we can partition the subarray `nums[0, i]`(both inclusive) into four disjoint groups such that the sum of elements in the `j-th` group is `sj`, with `j = 1, 2, 3, 4`.**
+
+With this definition, our original problem will be `T(n - 1, side, side, side, side)` where `side` is the side length of the square.
+
+To solve for `T(i, s1, s2, s3, s4)`, note that the last element of the subarray `nums[0, i]` (which is `nums[i]`) must belong to one of the disjoint groups, therefore we have the following recurrence relation:
+
+```
+T(i, s1, s2, s3, s4) = T(i - 1, s1 - nums[i], s2, s3, s4) ||
+                       T(i - 1, s1, s2 - nums[i], s3, s4) ||
+                       T(i - 1, s1, s2, s3 - nums[i], s4) ||
+                       T(i - 1, s1, s2, s3, s4 - nums[i])
+```
+
+The interpretation is as follows: if `nums[i]` belongs to the `j-th` group, we subtract it from `sj`, then recursively solve for the subproblem with reduced array size and modified group sum. However, we do not know which group it belongs to beforehand, therefore each of the groups will be examined until we either hit the right group or determine that no partition is possible. Also note that if all elements in the input array are positive, an element cannot fall into a group with a group sum smaller than the element itself, i.e., `nums[i]` cannot belong to the `j-th` group if `nums[i] > sj`.
+
+The termination condition for the recursion is when the subarray is empty, i.e., `i = -1`, at which time we will check whether the sum of each group is zero. If so, a partition is found and return true; otherwise no partition is possible and return false.
