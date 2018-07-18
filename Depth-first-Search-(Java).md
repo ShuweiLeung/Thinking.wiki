@@ -30,7 +30,7 @@
 
 `该题还可以使用union-find、bfs，下次复习时再研究其他两种解法`
 
-**8.（473:Medium）（非常经典题）Matchsticks to Square**
+**8.（473:Medium）（非常非常经典题）Matchsticks to Square**
 
 For better description of the problem, let's reformulate it in the following symbolic way:
 
@@ -50,3 +50,6 @@ T(i, s1, s2, s3, s4) = T(i - 1, s1 - nums[i], s2, s3, s4) ||
 The interpretation is as follows: if `nums[i]` belongs to the `j-th` group, we subtract it from `sj`, then recursively solve for the subproblem with reduced array size and modified group sum. However, we do not know which group it belongs to beforehand, therefore each of the groups will be examined until we either hit the right group or determine that no partition is possible. Also note that if all elements in the input array are positive, an element cannot fall into a group with a group sum smaller than the element itself, i.e., `nums[i]` cannot belong to the `j-th` group if `nums[i] > sj`.
 
 The termination condition for the recursion is when the subarray is empty, i.e., `i = -1`, at which time we will check whether the sum of each group is zero. If so, a partition is found and return true; otherwise no partition is possible and return false.
+
+* 单纯使用上面的思路而不进行任何优化，虽然会通过所有的测试例，但却非常的耗时。为了**提高代码效率，可以将nums数组进行排序**，然后**"从后往前"进行数组的遍历处理**（因为较小的边选择性很多，但较大边选择性很少）。**具体的解题思路可以参考代码实现注释及参考链接**。
+* **参考链接**：[Java DFS solution with various optimizations (sorting, sequential-partition, DP)](https://leetcode.com/problems/matchsticks-to-square/discuss/95752/Java-DFS-solution-with-various-optimizations-(sorting-sequential-partition-DP))
