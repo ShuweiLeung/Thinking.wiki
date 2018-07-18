@@ -52,7 +52,7 @@ The interpretation is as follows: if `nums[i]` belongs to the `j-th` group, we s
 
 The termination condition for the recursion is when the subarray is empty, i.e., `i = -1`, at which time we will check whether the sum of each group is zero. If so, a partition is found and return true; otherwise no partition is possible and return false.
 
-* 单纯使用上面的思路而不进行任何优化，虽然会通过所有的测试例，但却非常的耗时。为了**提高代码效率，可以将nums数组进行排序**，然后**“从后往前”进行数组的遍历处理**（因为较小的边选择性很多，但较大边选择性很少）。**具体的解题思路可以参考代码实现注释及参考链接**。
+* 单纯使用上面的思路而不进行任何优化，虽然会通过所有的测试例，但却非常的耗时。为了**提高代码效率，可以将nums数组进行排序**，然后**从后往前进行数组的遍历处理**（因为较小的边选择性很多，但较大边选择性很少）。**具体的解题思路可以参考代码实现注释及参考链接**。
 * **参考链接**：[Java DFS solution with various optimizations (sorting, sequential-partition, DP)](https://leetcode.com/problems/matchsticks-to-square/discuss/95752/Java-DFS-solution-with-various-optimizations-(sorting-sequential-partition-DP))
 
 **9.（417:Medium）（非常非常经典题）Pacific Atlantic Water Flow**
@@ -60,3 +60,14 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 * 在理解题意的基础上，我们就遇到一个问题：如果从某个坐标开始尝试搜索，看其是否能到达边界，那么怎样判断该坐标既能到达太平洋又能到达大西洋呢？**当然我们可以统计所有从该坐标能到达的边界点，判断这个边界点集合是否同时与太平洋和大西洋的边界重合，但这个思路应该是超时的**。
 * 那么何不将该问题分解成两个子问题呢？我们**分别求能到达太平洋的点集和能到达大西洋的点集**，但此时又遇到一个问题，怎样求呢？如果按**正向方式**求，即遍历每一个坐标，并对其搜索，看看是否能到达两大洋，那么又变成了上面的思路。那么，如果倒过来**按反向方式**，从两大洋的边界出发，分别求能到达两大洋边界的点集合，最后两集合的并集就是答案，这个思路就是该题的解题思想。
 * **具体来讲**，可以采用BFS或DFS来进行实现，核心思路是建立两个与输入矩阵同样大小的二维数组，对于能到达某个大洋的坐标(x,y)，我们在对应的二维数组的x、y索引处将其标记为true，表示分别能到达两大洋的坐标位置。然后从两大洋边界出发，标记比当前高度高的、未访问过的四个方向的坐标，并递归的搜索。最后取相同位置下两个二维数组同时为true的坐标返回即可。**具体的BFS和DFS实现细节请参看代码实现及注释**。
+
+**10.（207:Medium）（非常非常经典题）Course Schedule**
+* 本意是想使用BFS，将以某个课程为根的树上的所有结点都遍历后，若没有环则说明所有课程都可以上，但不能判断[(0,1),(0,2),(1,2)]的情况，否则若用map集合来记录某个课程的搜索路径来判断是否有环，思路很复杂且超时。
+* 正确的思路是使用"**拓扑排序topological sort**"，**拓扑排序不仅可以解决有向图中各个课程的先后顺序问题（在能上完全部课程的前提下），而且可以判断有向图中是否有环**。拓扑排序需要借助DFS，且将每个课程的状态分为visiting(正在处理)、visited(已处理)两种，若正在处理的课程有一个指向另一个正在处理的课程，说明有环。**具体拓扑排序的思路及解题方法请参看代码及参考视频**。
+* **参考链接**：[花花中文拓扑排序思路讲解](http://zxi.mytechroad.com/blog/graph/leetcode-207-course-schedule/)
+
+`该题好像用BFS也能做，下次复习时再研究`
+
+**11.（210:Medium）（非常非常经典题）Course Schedule II**
+* **该题其实与第10题（210）没什么大的区别，只不过是在更改课程为visited状态时，将其加入到一个修课顺序的list集合中而已**，仍然是使用**拓扑排序**来求解。
+* 具体细节可以参考代码实现及第10题（207）的参考链接教程。
