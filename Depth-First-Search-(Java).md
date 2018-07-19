@@ -81,4 +81,29 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 `可能DFS除了自己写的思路，还有更便捷的处理方式，下次复习时再研究`
 
 **13.（332:Medium）（经典题）Reconstruct Itinerary**
-* 
+* 该题有**两个点需要注意**：1.当从一个departure出发能到达两个目的地时，要先到字典序较小的目的地 2.该题不能使用BFS，因为BFS使用一个队列（考虑到按字典序大小排列，这里使用优先队列），当departure A能到达两个目的地B和C时，先到达B，假如B还有可到达的目的地D，此时将D加入队列中，优先队列中存在C和D，那么下次再取的时候会取到C，这时候错误就发生了，因为现在所在的是B地，他只有B->D的路径，而没有B->C的路径。所以**应该使用DFS**。
+* 我们使用DFS，建立一个map，key是departure，value是一个PriorityQueue，按字典序排列departure可以到达的其他目的地。然后从"JFK"开始，每次取当前起点能到达的目的地中字典序最小的，然后进行递归搜索。具体请参看代码及参考链接。
+* **参考链接**：[花花中文讲解](https://www.youtube.com/watch?v=4udFSOWQpdg)
+* **代码**如下：
+```
+    Map<String, PriorityQueue<String>> flights;
+    LinkedList<String> path;
+
+    public List<String> findItinerary(String[][] tickets) {
+        flights = new HashMap<>();
+        path = new LinkedList<>();
+        for (String[] ticket : tickets) { 	//简历map
+            flights.putIfAbsent(ticket[0], new PriorityQueue<>());
+            flights.get(ticket[0]).add(ticket[1]);
+        }
+        dfs("JFK");
+        return path;
+    }
+
+    public void dfs(String departure) {
+        PriorityQueue<String> arrivals = flights.get(departure);
+        while (arrivals != null && !arrivals.isEmpty())  //按字典序从小到大遍历所有从当前departure出发能到达的目的地
+            dfs(arrivals.poll());
+        path.addFirst(departure);   //将其所有目的地都遍历完以后，再把出发地加入路径集合中
+    }
+```
