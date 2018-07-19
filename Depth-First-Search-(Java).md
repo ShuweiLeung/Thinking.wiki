@@ -79,3 +79,6 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 * **具体可以参看代码实现及注释**。
 
 `可能DFS除了自己写的思路，还有更便捷的处理方式，下次复习时再研究`
+
+**13.（332:Medium）（经典题）Reconstruct Itinerary**
+* 
