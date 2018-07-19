@@ -110,3 +110,4 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 
 **14.（133:Medium）（经典题）Clone Graph**
 * 该题就是一个递归克隆问题，我记得之前在做tree类型的题目时，有递归克隆树的问题，**该题相当于递归克隆一个图**。与递归克隆树不同，在克隆图的过程中，可能会出现环，即指针的回指，因此我们在这里要**用到一个map来存储已经遍历的结点的引用**，当我们发现某个结点的neighbor出现在visited map集合中，则直接从map中取出对应的结点，将该visited结点加入当前结点的neighbors集合中，避免重复的无限循环递归；如果该邻居结点之前没访问过，则新建立一个结点，进行深层次的递归建图。
+* **具体思路可以参看代码实现及注释**。
