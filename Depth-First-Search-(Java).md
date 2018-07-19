@@ -116,3 +116,8 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 * 该题的题意表述不是很清楚，核心思想是：对于四周被'X'包围的'O'，我们要把这块区域全部换成'X'；对于没有被'X'包围的'O'，则仍保持不变。对于后者，其实就是指与边界相邻的'O'区域。因此，**为了找到不被包围的'O'区域，我们从边界的'O'入手，BFS求出所有与边界'O'相邻的其他'O'位置，利用一个二维数组alive来记录存活的'O'**，最后统一遍历alive数组，将board中未存活的'O'换成'X'即可。
 * **具体思路可以参看代码实现及参考链接**。
 * **参考链接**：[中文视频讲解](https://www.youtube.com/watch?v=XYXRaMITcVk)
+
+**16.（430:Medium）（经典题）Flatten a Multilevel Doubly Linked List**
+* **类似于多个链表的合并**，具体的细节没有细看，自己实现了一下发现存在无限递归错误，递归终止条件没有处理好，但该题又没有办法在IDE环境下进行调试，于是直接参看discuss中答案提交。
+
+`下次复习时再理一理该题的链接逻辑思路`
