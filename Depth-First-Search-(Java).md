@@ -121,3 +121,6 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 * **类似于多个链表的合并**，具体的细节没有细看，自己实现了一下发现存在无限递归错误，递归终止条件没有处理好，但该题又没有办法在IDE环境下进行调试，于是直接参看discuss中答案提交。
 
 `下次复习时再理一理该题的链接逻辑思路`
+
+**17.（679:Medium）（经典题）24 Game**
+* 
