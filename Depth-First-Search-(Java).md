@@ -122,5 +122,46 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 
 `下次复习时再理一理该题的链接逻辑思路`
 
-**17.（679:Medium）（经典题）24 Game**
-* 
+**17.（679:Hard）（非常经典题）24 Game**
+* 该题直接看的Discuss，主要思路是从数组中任取两个数，将其做加减乘除运算，并将结果与剩余的其他数字进行组合，看看是否能构成24。直接参看下面的代码及注释：
+```
+    boolean res = false; //返回结果，true为能组成24
+    final double eps = 0.001;  //精度，当double的数值小于0.001时，认为该数等于0
+
+    public boolean judgePoint24(int[] nums) {
+        List<Double> arr = new ArrayList<>();
+        for(int n: nums) arr.add((double) n);  //将nums整型数组改为double的arraylist
+        helper(arr);
+        return res;
+    }
+
+    private void helper(List<Double> arr){
+        if(res) return;
+        if(arr.size() == 1){  //当数组元素只有1时，我们判断是否为24
+            if(Math.abs(arr.get(0) - 24.0) < eps)
+                res = true;
+            return;
+        }
+        for (int i = 0; i < arr.size(); i++) {  //遍历数组，求所有两个数字的组合
+            for (int j = 0; j < i; j++) {
+                List<Double> next = new ArrayList<>(); //next数组存储第i和j个数的所有可能组合
+                Double p1 = arr.get(i), p2 = arr.get(j);
+                next.addAll(Arrays.asList(p1+p2, p1-p2, p2-p1, p1*p2)); //两数的加、减、乘，所有情况都包括了
+                if(Math.abs(p2) > eps)  next.add(p1/p2);  //判断p2是否小于0.001（看作0），因为除数不能为0
+                if(Math.abs(p1) > eps)  next.add(p2/p1);  //同理
+                
+                //将第i和j个数从arr数组中移去，尝试剩下的数字能否组成24
+                arr.remove(i);
+                arr.remove(j);
+                for (Double n: next){ //一个一个尝试
+                    arr.add(n);
+                    helper(arr);
+                    arr.remove(arr.size()-1);//将之前加上的数字从arr中再去除
+                }
+                //恢复数组中第i和j个数的值
+                arr.add(j, p2);
+                arr.add(i, p1);
+            }
+        }
+    }
+```
