@@ -180,3 +180,10 @@ To get max length of increasing sequences:
 5. The key is to **cache** the distance because it's highly possible to revisit a cell（cache是存储当前位置出发的最长递增路径长度的二维矩阵，类似于DP问题中用于递推的缓存变量）
 
 * **具体的思路实现请参看代码**
+
+**19.（488:Hard）（经典题）Zuma Game**
+* 该题关键在于将手中的球插入以及board的消去更新。
+* **具体思路请参看**[花花中文讲解](http://zxi.mytechroad.com/blog/searching/leetcode-488-zuma-game/)
+
+**20.（301:Hard）（经典题）Remove Invalid Parentheses**
+* 
