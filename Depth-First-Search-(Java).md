@@ -165,3 +165,18 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
         }
     }
 ```
+
+**18.（329:Hard）（非常经典题）Longest Increasing Path in a Matrix**
+To get max length of increasing sequences:
+
+1. Do **DFS** from every cell
+
+2. Compare every 4 direction and skip cells that are out of boundary or smaller
+
+3. Get matrix **max** from every cell's **max**（返回值是取全局最大的路径长度）
+
+4. Use **matrix[x][y] <= matrix[i][j]** so we don't need a **visited[m][n]** array（路径上的cell值是递增的，所以不会重复访问值较小或相等的cell）（(i,j)是原位置，(x,y)是走一步后更新后的位置）
+
+5. The key is to **cache** the distance because it's highly possible to revisit a cell（cache是存储当前位置出发的最长递增路径长度的二维矩阵，类似于DP问题中用于递推的缓存变量）
+
+* 具体的思路实现请参看代码
