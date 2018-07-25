@@ -185,5 +185,30 @@ To get max length of increasing sequences:
 * 该题关键在于将手中的球插入以及board的消去更新。
 * **具体思路请参看**[花花中文讲解](http://zxi.mytechroad.com/blog/searching/leetcode-488-zuma-game/)
 
-**20.（301:Hard）（经典题）Remove Invalid Parentheses**
-* 
+**<20?>.（301:Hard）（非常非常经典题）Remove Invalid Parentheses**
+Key Points:
+
+1. Generate unique answer once and only once, do not rely on Set.
+2. Do not need preprocess.
+3. Runtime 3 ms.
+
+**Explanation**:
+
+We all know how to check a string of parentheses is valid using a stack. Or even simpler use a counter.
+The counter will increase when it is ‘(‘ and decrease when it is ‘)’. Whenever the counter is negative, we have more ‘)’ than ‘(‘ in the prefix.
+
+To make the prefix valid, we need to remove a ‘)’. The problem is: which one? The answer is any one in the prefix. However, if we remove any one, we will generate duplicate results, for example: s = ()), we can remove s[1] or s[2] but the result is the same (). Thus, we restrict ourself to remove the first ) in a series of concecutive )s.
+
+After the removal, the prefix is then valid. We then call the function recursively to solve the rest of the string. However, we need to keep another information: the last removal position. If we do not have this position, we will generate duplicate by removing two ‘)’ in two steps only with a different order.
+
+For this, we keep tracking the last removal position and only remove ‘)’ after that.
+
+Now one may ask. What about ‘(‘? What if s = ‘(()(()’ in which we need remove ‘(‘?
+
+The answer is: do the same from right to left.
+
+However a **cleverer idea** is: **reverse** the string and reuse the code!
+* **具体思路请参看代码实现、注释及参考链接**。
+* **参考链接**：[花花中文讲解视频](http://zxi.mytechroad.com/blog/string/leetcode-301-remove-invalid-parentheses/)
+
+`该题并没有搞懂，下次复习时再研究学习`
