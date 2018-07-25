@@ -1,4 +1,4 @@
-### 该页笔记始于"2018.7.16"，结于“2018.XX.XX”，使用Java语言
+### 该页笔记始于"2018.7.16"，结于“2018.7.25”，使用Java语言
 
 ### 能用DFS的题目往往也能用BFS，所以拿到搜索类的题目，思考DFS简单还是BFS简单，挑简单的搜索方法做
 
@@ -186,6 +186,7 @@ To get max length of increasing sequences:
 * **具体思路请参看**[花花中文讲解](http://zxi.mytechroad.com/blog/searching/leetcode-488-zuma-game/)
 
 **<20?>.（301:Hard）（非常非常经典题）Remove Invalid Parentheses**
+
 Key Points:
 
 1. Generate unique answer once and only once, do not rely on Set.
