@@ -6,7 +6,7 @@
 * 从头到尾扫描一遍数组，找到第一个开始下降的索引返回即可。或者按照二分查找思路，寻找最大值。
 
 **2.（744:Easy）Find Smallest Letter Greater Than Target**
-* 该题利用二分查找，注意当指针指到letters数组最后一个位置时，要返回letters[0]。该题可以利用取余%操作，来解决target比letters数组最大的元素还要大于是返回letters[0]的情况。参考代码如下：
+* 该题利用二分查找，注意当指针指到letters数组最后一个位置时，要返回letters[0]。该题可以利用**取余%操作**，来解决target比letters数组最大的元素还要大于是返回letters[0]的情况。参考代码如下，**注意学习下面代码中，low、high指针更新的分析思想，是mid+/-1还是直接取mid**。
 ```
     public char nextGreatestLetter(char[] letters, char target) {
         int lo=0,hi=letters.length;
