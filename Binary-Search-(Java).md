@@ -22,6 +22,7 @@
 ```
 
 **3.（374:Easy）Guess Number Higher or Lower**
+
 -1 : My number is lower
 
 1 : My number is higher
