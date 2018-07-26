@@ -37,3 +37,7 @@ for (int i = 0; i < curWord.length(); i++) {
 }
 ```
 * 为了在上述代码中加速newWord的查找效率，我们**将题目中的wordList改为Set集合，这样直接通过Hash值即可"快速"判断某个元素是否存在于集合中**，大大加速查找效率。如果**使用List集合进行查找**，本质是对List进行逐个元素的遍历，则会**超时**。
+* **参考链接**：[花花中文讲解(我没看)](http://zxi.mytechroad.com/blog/searching/127-word-ladder/)
+
+**4.（675:Hard）（经典题）Cut Off Trees for Golf Event**
+* 因为该题要求从低到高来砍树，所以我们首先将有树的结点按树高从小到大排序，并且记录树的位置。之后我们按照树高
