@@ -20,3 +20,12 @@
         return letters[lo%(letters.length)];  //利用取余操作保证当lo=letters.length时，返回letters[0]
     }
 ```
+
+**3.（374:Easy）Guess Number Higher or Lower**
+-1 : My number is lower
+
+1 : My number is higher
+
+0 : Congrats! You got it!
+
+* Here "My" means the number which is given for you to guess not the number you put into **guess(int num)**.
