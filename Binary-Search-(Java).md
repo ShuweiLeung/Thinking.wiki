@@ -31,5 +31,5 @@
 
 * Here "My" means the number which is given for you to guess not the number you put into **guess(int num)**.
 
-**4.（475:Easy）Heaters**
-* 
+**4.（475:Easy）（经典题）Heaters**
+* 一个house可以选择两个炉子。左边的和右边的，哪个距离自己近，就选择被哪个炉子温暖，注意第一个heater左边的houses只能被第一个heater温暖，最后一个heater右边的houses只能被最后一个heater温暖，其余中间的房子，均可以被左边和右边的同时温暖，在所有的最近的半径里面选择最大的半径，就是题目要求求出的半径。
