@@ -41,7 +41,33 @@
 **6.（704:Easy）Binary Search**
 * 最基本的二分查找的应用，具体实现请参看代码。
 
-**7.（436:Easy）（非常经典题）Find Right Interval**
+**7.（436:Easy）（非常非常经典题）Find Right Interval**
 * 该题的返回结果集要与输入数组的interval对应，所以我们不能将输入数组按从大到小的顺序进行排列。因为我们只考虑"right"位置关系，所以只需要关注interval的起点及该interval在输入数组中的索引位置即可。
 * 我们**用List存储每个interval的起点及输入数组中索引位置i，并按照起点大小排序**。当我们遍历输入数组来求答案时，借助之前建立的List集合用**二分搜索**查找比当前区间结尾处稍大于或等于的区间索引下标。
 * **具体细节请参看代码实现**。
+
+**8.（240:Easy）（非常非常经典题）Search a 2D Matrix II**
+* 该题最一般的方法是不管列升序的性质，对每一行都采取二分搜索，当所有行都搜索完后仍没有target后，返回false。
+* 最经典的方法是，同时利用行升序和列升序的性质，将**指针斜向移动**。对于matrix[i][j]，当当前的值比target小时，我们只进行i++操作；当值比target大时，只进行j--操作。如果单单这两个条件显然这是不正确的，因为当matrix[i][j]<target时，可能target在(i,j)的下侧，也可能在(i,j)的右侧，但我们只在这里进行了下移的操作。实际上，如果在开始时我们将matrix[i][j]初始化为matrix[0][n-1]（matrix的top-right corner），那么上面的操作就是正确的，此时target若存在，相对于top-right corner而言，一定是在它的左下方的。参考代码如下：
+```
+    public boolean searchMatrix(int[][] matrix, int target) {
+        // input validation
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return false;
+
+        // start from top right corner
+        int i = 0, j = matrix[0].length - 1;
+        while (i < matrix.length && j >= 0) {
+            if (matrix[i][j] == target) {
+                return true;
+            } else if (matrix[i][j] < target) {
+                // go down
+                i ++;
+            } else {
+                // go left
+                j --;
+            }
+        }
+
+        return false;
+    }
+```
