@@ -46,3 +46,33 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 * **参考链接**：[general approach to backtracking questions in Java (Subsets, Permutations, Combination Sum, Palindrome Partioning)](https://leetcode.com/problems/permutations/discuss/18239/A-general-approach-to-backtracking-questions-in-Java-(Subsets-Permutations-Combination-Sum-Palindrome-Partioning))
 
 `下次复习一定要看上面的参考链接！！！`
+
+**5.（47:Medium）（非常非常经典题）Permutations II**
+* 该题是第4题（46）的变种，对于输入的序列，可能存在重复的元素。在上题的基础上，我们首先要将输入的数组**排序**，保证相同元素的位置相邻，这样便于之后的处理。此外，还需要设立一个**used数组**，used[i]代表输入数组nums[i]是否有使用过。之后，相同的思路，我们遍历每一个数字，都尝试将其放在当前位置。但区别是，因为重复元素的存在，为了避免相同结果的出现，需要作出如下定义：**对于多个出现的相同数字，如"22"，必须第一个2被使用过后，才能使用第二个2，从而避免重复。类似于排列组合中，将相同值的元素看成一组，然后一组内再内部排序**。而排序后使相同元素集中在一起，就是方便此处的处理。**具体的代码参考如下**：
+```
+        public List<List<Integer>> permuteUnique(int[] nums) {
+	   List<List<Integer>> list = new ArrayList<>();
+	   Arrays.sort(nums); //因为存在重复数字，所以要将相同的数字全部排列在一起
+	   boolean[] used = new boolean[nums.length];
+	   backtrack(list, new ArrayList<>(), nums, used);
+	   return list;
+	}
+
+	private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] nums, boolean[] used){
+	   if(tempList.size() == nums.length){
+	      list.add(new ArrayList<>(tempList));
+	   } else{
+	      for(int i = 0; i <  nums.length; i++){  //遍历每一个数字，都尝试将其放在当前位置
+	    	  	//对于多个出现的相同数字，如"22"，必须第一个2被使用过后，才能使用第二个2，从而避免重复。类似于排列组合中，将相同值的元素看成一组，然后一组内再内部排序
+	    	  	 if(used[i] == true || i>0 && used[i] == false && used[i-1] == false && nums[i] == nums[i-1])		
+	    	  		 continue;
+	         used[i] = true;
+	         tempList.add(nums[i]); //将该数字放在当前位置
+	         backtrack(list, tempList, nums, used);
+	         //恢复该数字
+	         used[i] = false; 
+	         tempList.remove(tempList.size() - 1);
+	      }
+	   }
+	} 
+```
