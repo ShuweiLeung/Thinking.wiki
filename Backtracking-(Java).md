@@ -20,7 +20,7 @@ if (used[i] == 0 && (i % pos == 0 || pos % i == 0)) { //未使用且要满足bea
 }
 ```
 
-**4.（46:Medium）（非常非常经典题）Permutations**
+**4+.（46:Medium）（非常非常经典题）Permutations**
 * 该题是一道非常非常非常经典的题目，之前在做Array类的与Permutations相关的题目时，参考答案是从后往前找第一个值减小的数字的方法，但这次做该题时，采用的是**更一般化的思路**。类似于第3题（526），我们对输入的Permutations的每一个数字都尝试放在当前位置上，参考代码如下：
 ```
 public List<List<Integer>> permute(int[] nums) {
@@ -47,7 +47,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 
 `下次复习一定要看上面的参考链接！！！`
 
-**5.（47:Medium）（非常非常经典题）Permutations II**
+**5+.（47:Medium）（非常非常经典题）Permutations II**
 * 该题是第4题（46）的变种，对于输入的序列，可能存在重复的元素。在上题的基础上，我们首先要将输入的数组**排序**，保证相同元素的位置相邻，这样便于之后的处理。此外，还需要设立一个**used数组**，used[i]代表输入数组nums[i]是否有使用过。之后，相同的思路，我们遍历每一个数字，都尝试将其放在当前位置。但区别是，因为重复元素的存在，为了避免相同结果的出现，需要作出如下定义：**对于多个出现的相同数字，如"22"，必须第一个2被使用过后，才能使用第二个2，从而避免重复。类似于排列组合中，将相同值的元素看成一组，然后一组内再内部排序**。而排序后使相同元素集中在一起，就是方便此处的处理。**具体的代码参考如下**：
 ```
 public List<List<Integer>> permuteUnique(int[] nums) {
