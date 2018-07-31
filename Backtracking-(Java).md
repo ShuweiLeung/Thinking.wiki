@@ -98,3 +98,19 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 * 该题的**递归点在于切分多大长度的数字**，在明确这个问题之后，便能以当前起始索引开始，分别以长度为1开始进行数字切割。
 * **注意**：1.切割的数字可能是大于Integer的最大值的，所以将字符串转化成数字要使用long型 2.当这一层递归的起始索引start指向的是字符'0'时，只能将其切割为数字0，若切割为数字0后不成功，则返回false 3.对于该题的test cases，最大切割长度限制为10即可
 * **具体实现细节请参看代码实现**。
+
+**10.（211:Medium）（非常经典题）Add and Search Word - Data structure design**
+* 该题考虑使用Map来存储words，key是单词的长度，value是具有该长度的单词集合。在存word时，根据单词长度存储到对应的集合中。在查找word时，如果word中没有'.'，则直接取出对应长度的word集合判断是否存在该单词，否则需要进行进一步的比较，具体比较思路见下：
+```
+boolean isSame(String a, String search){
+     if(a.length() != search.length()){
+         return false;
+     }
+     for(int i = 0; i < a.length(); i++){
+         if(search.charAt(i) != '.' && search.charAt(i) != a.charAt(i)){
+             return false;
+         }
+     }
+     return true;
+}
+```
