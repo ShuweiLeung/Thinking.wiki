@@ -1,5 +1,7 @@
 ### 该页笔记始于"2018.7.30"，结于“2018.X.XX”，使用Java语言
 
+### [Backtracking回溯法(又称DFS,递归)解析/辨析](https://segmentfault.com/a/1190000006121957)
+
 ***
 
 **1.（784:Easy）Letter Case Permutation**
@@ -91,3 +93,6 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 **8.（131:Medium）（经典题）Palindrome Partitioning**
 * 该题的**递归点在于做切分的长度**，所以尝试不同长度的切分，只要当前的切分是一个回文字符串，那么以该回文字符串的结束位置为**新的索引起点**进行下一层的递归搜索。
 * **具体思路请参看代码实现**。
+
+**9.（306:Medium）（经典题）Additive Number**
+* 
