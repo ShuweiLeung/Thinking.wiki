@@ -95,4 +95,6 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 * **具体思路请参看代码实现**。
 
 **9.（306:Medium）（经典题）Additive Number**
-* 
+* 该题的**递归点在于切分多大长度的数字**，在明确这个问题之后，便能以当前起始索引开始，分别以长度为1开始进行数字切割。
+* **注意**：1.切割的数字可能是大于Integer的最大值的，所以将字符串转化成数字要使用long型 2.当这一层递归的起始索引start指向的是字符'0'时，只能将其切割为数字0，若切割为数字0后不成功，则返回false 3.对于该题的test cases，最大切割长度限制为10即可
+* **具体实现细节请参看代码实现**。
