@@ -100,7 +100,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 * **具体实现细节请参看代码实现**。
 
 **10.（211:Medium）（非常经典题）Add and Search Word - Data structure design**
-* 该题考虑使用Map来存储words，key是单词的长度，value是具有该长度的单词集合。在存word时，根据单词长度存储到对应的集合中。在查找word时，如果word中没有'.'，则直接取出对应长度的word集合判断是否存在该单词，否则需要进行进一步的比较，具体比较思路见下：
+* 该题考虑**使用Map来存储words，key是单词的长度，value是具有该长度的单词集合**。在存word时，根据单词长度存储到对应的集合中。在查找word时，如果word中没有'.'，则直接取出对应长度的word集合判断是否存在该单词，否则需要进行进一步的比较，具体比较思路见下：
 ```
 boolean isSame(String a, String search){
      if(a.length() != search.length()){
@@ -114,3 +114,5 @@ boolean isSame(String a, String search){
      return true;
 }
 ```
+
+`该题是Design设计类型题目，discuss中更高效的参考答案是使用Trie，不懂该数据结构，下次复习时再研究`
