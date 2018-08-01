@@ -53,8 +53,12 @@ public int findComplement(int num) {
 **7.（191:Easy）Number of 1 Bits**
 * 该题的思路其实是和第4题（762）类似的，但区别在于该题输入的数字是无符号整型，所以右移操作要使用**无符号右移**">>>"。
 
-**8.（342:Easy）Power of Four**
+**8.（342:Easy）（经典题）Power of Four**
 * 一个数 num 如果是 4 的 N 次方必然也是 2 的 N 次方。所以可以先判断 num 是否是 2 的 N 次方。然后再将 2 的 N 次方中那些不是 4 的 N 次方的数去掉。
-* The basic idea is from power of 2, We can use "n&(n-1) == 0" to determine if n is power of 2. For power of 4, the additional restriction is that in binary form, the only "1" should always located at the odd position. For example, 4^0 = 1, 4^1 = 100, 4^2 = 10000. So we can use "num & 0x55555555==num" to check if "1" is located at the odd position.（0x55555555代表32位数，包含了所有的4的幂情况）
+* The basic idea is from power of 2, We can use "n&(n-1) == 0" to determine if n is power of 2. For power of 4, the additional restriction is that in binary form, the only "1" should always located at the odd position. For example, 4^0 = 1, 4^1 = 100, 4^2 = 10000. So we can use "num & 0x55555555==num" to check if "1" is located at the odd position.
+* 将2的幂次方写成二进制形式后，很容易就会发现有一个特点：二进制中只有一个1，并且1后面跟了n个0。如果将这个数减去1后会发现，仅有的那个1会变为0，而原来的那n个0会变为1；因此将原来的数与减去1后的数字进行与运算后会发现为零。所以"n&(n-1) == 0"可以判断n是否为2的幂次。
+* 0x55555555代表32位数，包含了所有可能的4的幂情况
 
-`没有太懂该题的意思，下次复习时与同学请教`
+**9.（190:Easy）（经典题）Reverse Bits**
+* 该题也和第4题（762）类似，**用按位与操作获得当前数字n的最低位，并将其加到reversedNum变量上，并将reversedNum左移一位，同时n无符号右移一位**。
+* **注意**：对于最后一次右移（第32次，因为unsigned int是32位），无需左移reversedNum，因为已经没必要再往上加数字了。
