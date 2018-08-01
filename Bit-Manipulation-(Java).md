@@ -18,3 +18,6 @@ public int hammingDistance(int x, int y) {
 	return count;
 }
 ```
+
+**2.（476:Easy）Number Complement**
+* 
