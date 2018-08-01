@@ -39,10 +39,13 @@ public int findComplement(int num) {
 **4.（762:Easy）Prime Number of Set Bits in Binary Representation**
 * 该题使用与第3题（693）类似的思路，**通过移位操作和让n与1进行按位与运算，得到当前数字二进制表示中1的个数**，然后通过isPrime函数判断是否为素数即可。
 
-**5.（371:Easy）（最好看一下）Sum of Two Integers**
+**5.（371:Easy）（虽然题不怎么样，但最好看一下）Sum of Two Integers**
 * 举个简单的例子：997+24
 
 ![](https://images2015.cnblogs.com/blog/920491/201607/920491-20160712110859998-340357180.png)
 
 * 我们平时计算时是将对应位相加和进位同时计算，其实可以保留下进位，只计算对应位相加，保留进位的位置（值）。接下来，将进位向左移动一位，将上一步的结果与移位后的进位值进行对应位相加，直到没有进位结束。
 * **对于二进制数的而言，对应位相加就可以使用异或（xor）操作，计算进位就可以使用与（and）操作，在下一步进行对应位相加前，对进位数使用移位操作（<<）**。
+
+**6.（405:Easy）（经典题）Convert a Number to Hexadecimal**
+* each time we take a look at the **last four digits** of binary verion of the input, and maps that to a hex char **shift the input to the right by 4 bits**, do it again until input becomes 0. 也就是说我们**每次让n与15进行按位与，获得当前数字的二进制表示的最后4位，求得其16进制表示，之后将当前数字右移4位直到0**。
