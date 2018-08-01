@@ -32,3 +32,6 @@ public int findComplement(int num) {
 	return num^(mask - 1);
 }
 ```
+
+**3.（693:Easy）Binary Number with Alternating Bits**
+* 
