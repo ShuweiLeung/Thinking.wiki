@@ -34,4 +34,4 @@ public int findComplement(int num) {
 ```
 
 **3.（693:Easy）Binary Number with Alternating Bits**
-* 
+* **用1与输入的数字n进行逻辑与运算，所得的结果可以判断当前数字n的最低位是1还是0**，同时用pre记录上一位的情况，每次逻辑与后进行比较，并将n右移一位。
