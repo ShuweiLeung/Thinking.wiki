@@ -19,7 +19,7 @@ public int hammingDistance(int x, int y) {
 }
 ```
 
-**2.（476:Easy）Number Complement**
+**2.（476:Easy）（经典题）Number Complement**
 * 5的二进制是101，我们的构造的掩码为mask=111，两者异或则为010，即是所要的结果。所以首先求出输入数字的二进制位数长度，进而用掩码与其进行异或操作，具体代码如下：
 ```
 public int findComplement(int num) {
@@ -33,5 +33,16 @@ public int findComplement(int num) {
 }
 ```
 
-**3.（693:Easy）Binary Number with Alternating Bits**
-* **用1与输入的数字n进行逻辑与运算，所得的结果可以判断当前数字n的最低位是1还是0**，同时用pre记录上一位的情况，每次逻辑与后进行比较，并将n右移一位。
+**3.（693:Easy）（经典题）Binary Number with Alternating Bits**
+* **用1与输入的数字n进行按位与运算，所得的结果可以判断当前数字n的最低位是1还是0**，同时用pre记录上一位的情况，每次逻辑与后进行比较，并将n右移一位。
+
+**4.（762:Easy）Prime Number of Set Bits in Binary Representation**
+* 该题使用与第3题（693）类似的思路，**通过移位操作和让n与1进行按位与运算，得到当前数字二进制表示中1的个数**，然后通过isPrime函数判断是否为素数即可。
+
+**5.（371:Easy）（最好看一下）Sum of Two Integers**
+* 举个简单的例子：997+24
+
+![](https://images2015.cnblogs.com/blog/920491/201607/920491-20160712110859998-340357180.png)
+
+* 我们平时计算时是将对应位相加和进位同时计算，其实可以保留下进位，只计算对应位相加，保留进位的位置（值）。接下来，将进位向左移动一位，将上一步的结果与移位后的进位值进行对应位相加，直到没有进位结束。
+* **对于二进制数的而言，对应位相加就可以使用异或（xor）操作，计算进位就可以使用与（and）操作，在下一步进行对应位相加前，对进位数使用移位操作（<<）**。
