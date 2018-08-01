@@ -20,4 +20,15 @@ public int hammingDistance(int x, int y) {
 ```
 
 **2.（476:Easy）Number Complement**
-* 
+* 5的二进制是101，我们的构造的掩码为mask=111，两者异或则为010，即是所要的结果。所以首先求出输入数字的二进制位数长度，进而用掩码与其进行异或操作，具体代码如下：
+```
+public int findComplement(int num) {
+	int mask = 1, temp = num;
+	while(temp > 0) {
+		mask = mask << 1;
+		temp = temp >> 1;
+	}
+	//假如此时mask为10000，减1后变为1111
+	return num^(mask - 1);
+}
+```
