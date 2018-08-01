@@ -49,3 +49,12 @@ public int findComplement(int num) {
 
 **6.（405:Easy）（经典题）Convert a Number to Hexadecimal**
 * each time we take a look at the **last four digits** of binary verion of the input, and maps that to a hex char **shift the input to the right by 4 bits**, do it again until input becomes 0. 也就是说我们**每次让n与15进行按位与，获得当前数字的二进制表示的最后4位，求得其16进制表示，之后将当前数字右移4位直到0**。
+
+**7.（191:Easy）Number of 1 Bits**
+* 该题的思路其实是和第4题（762）类似的，但区别在于该题输入的数字是无符号整型，所以右移操作要使用**无符号右移**">>>"。
+
+**8.（342:Easy）Power of Four**
+* 一个数 num 如果是 4 的 N 次方必然也是 2 的 N 次方。所以可以先判断 num 是否是 2 的 N 次方。然后再将 2 的 N 次方中那些不是 4 的 N 次方的数去掉。
+* The basic idea is from power of 2, We can use "n&(n-1) == 0" to determine if n is power of 2. For power of 4, the additional restriction is that in binary form, the only "1" should always located at the odd position. For example, 4^0 = 1, 4^1 = 100, 4^2 = 10000. So we can use "num & 0x55555555==num" to check if "1" is located at the odd position.（0x55555555代表32位数，包含了所有的4的幂情况）
+
+`没有太懂该题的意思，下次复习时与同学请教`
