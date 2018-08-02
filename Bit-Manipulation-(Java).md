@@ -62,3 +62,5 @@ public int findComplement(int num) {
 **9.（190:Easy）（经典题）Reverse Bits**
 * 该题也和第4题（762）类似，**用按位与操作获得当前数字n的最低位，并将其加到reversedNum变量上，并将reversedNum左移一位，同时n无符号右移一位**。
 * **注意**：对于最后一次右移（第32次，因为unsigned int是32位），无需左移reversedNum，因为已经没必要再往上加数字了。
+
+**10.（190:Easy）（经典题）Reverse Bits**
