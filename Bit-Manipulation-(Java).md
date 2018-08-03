@@ -121,3 +121,27 @@ public int singleNumber(int[] nums) {
 * Discuss中参考思路是：**考虑所有数字的同一个bit位，统计在这个bit位上出现的1的次数count，那么这个bit位在总的汉明距离中就贡献了count*(n-count)，n是数组中元素的个数**。因为当前位是1的元素和当前位为0的元素共有count*(n - count)个组合。**具体可以参见代码及注释**。
 
 **14.（318:Medium）（非常经典题）Maximum Product of Word Lengths**
+* int值有32位，一共有26个字母，因此我们**用一个int数的后26位表示一个word的字母种类**，用mask数组保存，mask[i]代表第i个数中字母种类的情况。那么**当两个word对应的mask相与为0时，代表两个单词无重复内容**，求其长度的乘积即可。具体代码如下：
+```
+public int maxProduct(String[] words) {
+     int len=words.length;
+     if (len<=1) return 0;
+     int[] mask=new int[len];  //mask[i]记录每一个word中字符的种类
+     //abcd可以length=4
+     //words[i].charAt(0) 0左移0位
+     for (int i = 0; i < len; i++) {
+         for (int j = 0; j <words[i].length() ; j++) {
+             mask[i] |= 1<<(words[i].charAt(j)-'a');   
+         }
+     }
+     int max= 0;
+     for (int i = 0; i < len; i++) {
+         for (int j = i+1; j <len ; j++) {
+             if((mask[i] & mask[j]) == 0){ //如果两个word不想同，才求长度的乘积
+                 max=Math.max(max,words[i].length()*words[j].length());
+             }
+         }
+     }
+     return max;
+}
+```
