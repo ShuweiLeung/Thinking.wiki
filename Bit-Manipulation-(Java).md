@@ -63,7 +63,7 @@ public int findComplement(int num) {
 * 该题也和第4题（762）类似，**用按位与操作获得当前数字n的最低位，并将其加到reversedNum变量上，并将reversedNum左移一位，同时n无符号右移一位**。
 * **注意**：对于最后一次右移（第32次，因为unsigned int是32位），无需左移reversedNum，因为已经没必要再往上加数字了。
 
-**10.（137:Easy）（非常经典题）Single Number II**
+**10.（137:Medium）（非常经典题）Single Number II**
 * 该题最简单的方法是用一个**HashMap**来统计每一个数出现的次数，最后找出只出现一次的数返回即可。
 * 对于**线性时间**解决该问题，必须使用**bit manipulation**来求解。思路是：因为int可以表示成32位数，所以按位进行数组中数字的处理。我们统计每个数字相同位的值，如果是1的话加到sum变量上。一旦某个数出现了3次，那么sum%3一定会消去该数字对sum值的贡献，从而遍历完整个数组，sum保存的只是出现了一次的数字对当前位的贡献值，从而通过sum的位移操作恢复答案数字的当前位。假如题目中除了一个数字出现了1次，其他数字都出现了5次，只需要改为sum%5即可。具体的代码参考如下：
 ```
@@ -86,7 +86,7 @@ public int singleNumber(int[] nums) {
 ```
 * **参考链接**：[Single Numer I 的解法](https://www.youtube.com/watch?v=C4GWPpNivfI)
 
-**11.（260:Easy）（非常经典题）Single Number III**
+**11.（260:Medium）（非常经典题）Single Number III**
 * 该题首先要有Single Number I的基础，Single Number I的思路请参看上题的参考链接。该题首先用异或操作获得只出现一次的两个数的异或值，之后用该异或值得到区分两数的信息，然后再来一便轮流异或操作获得两数，具体思路请参看代码及参考链接。
 * **参考链接**：[Single Number III解法清晰讲解博客](https://segmentfault.com/a/1190000004886431)
 
@@ -111,3 +111,11 @@ public int singleNumber(int[] nums) {
         return res;
     }
 ```
+
+**<12>???（421:Medium）（不会做，学Trie的数据结构）Maximum XOR of Two Numbers in an Array**
+
+`要在线性时间解决该问题，不会做，需要用Trie的数据结构`
+
+**13.（477:Medium）（非常经典题）Total Hamming Distance**
+* **按照两个数的汉明距离的求法**，利用位操作符对每两个数先求异或，然后统计结果中1的个数，时间复杂度为O(n^2)，**超时**。
+* Discuss中参考思路是：**考虑所有数字的同一个bit位，统计在这个bit位上出现的1的次数count，那么这个bit位在总的汉明距离中就贡献了count*(n-count)，n是数组中元素的个数**。因为当前位是1的元素和当前位为0的元素共有count*(n - count)个组合。**具体可以参见代码及注释**。
