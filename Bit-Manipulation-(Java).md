@@ -119,3 +119,5 @@ public int singleNumber(int[] nums) {
 **13.（477:Medium）（非常经典题）Total Hamming Distance**
 * **按照两个数的汉明距离的求法**，利用位操作符对每两个数先求异或，然后统计结果中1的个数，时间复杂度为O(n^2)，**超时**。
 * Discuss中参考思路是：**考虑所有数字的同一个bit位，统计在这个bit位上出现的1的次数count，那么这个bit位在总的汉明距离中就贡献了count*(n-count)，n是数组中元素的个数**。因为当前位是1的元素和当前位为0的元素共有count*(n - count)个组合。**具体可以参见代码及注释**。
+
+**14.（318:Medium）（非常经典题）Maximum Product of Word Lengths**
