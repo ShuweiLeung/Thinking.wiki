@@ -542,7 +542,7 @@
 **78.（33:Medium）Search in Rotated Sorted Array**
 * 该题与第56题（153题）极其类似，只不过我们需要进行两次“**二分查找**”的操作。因为数组中元素是不重复的，所以我们可以先用“二分查找”找到旋转中心的位置如p，然后我们可以比较nums[p]、nums[-1]与target的大小，若target在nums[p]到nums[-1]之间，则在数组的后半部分进行“二分查找”，否则在前半部分进行“二分查找”，总的时间复杂度为O(nlogn)，beat 100%。
 
-**79.（81:Medium）Search in Rotated Sorted Array II**
+**79.（81:Medium）（非常经典题）Search in Rotated Sorted Array II**
 * 该题的**元素在数组中会出现重复**，也就是说，我们**不能再用二分查找的思路来寻找旋转中心**，因为若当nums[mid]=nums[high]时，指针不知道该如何移动，如nums=[2,2,2,0,2,2]。所以，一种方法就是从头至尾遍历，若nums[i]>nums[i+1]，则i+1的位置就是旋转中心，这样会把时间复杂度增加到O(n)，只能beat 58%的人。
 * 一种O(nlogn)的方法如下，参考链接：[O(nlogn)二分法解决重复元素问题](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/discuss/28218/My-8ms-C++-solution-(o(logn)-on-average-o(n)-worst-case))
 >        1) everytime check if targe == nums[mid], if so, we find it.
