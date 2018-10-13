@@ -35,5 +35,18 @@
 **5.（157:Easy）（奇怪题）Read N Characters Given Read4**
 * 该题和第158题一样，但需要明确的是：**buf和file是两个不一样的东西，是从file里读取内容到buf中去**！
 
-**6.（314:Easy）（非常经典题）Binary Tree Vertical Order Traversal**
+**6.（314:Medium）（非常经典题）Binary Tree Vertical Order Traversal**
 * 该题其实有一些dfs的味道，**因为我们在使用dfs的时候，可能会用到递归的层次，每一层都是上一层的层次数加1。而对于该题而言，假设当前结点的列数为n，则其左子树根节点的列数为n-1，右子树根节点的列数为n+1**。又因为题目要求答案是从上到下，从左至右给出每列结点的，所以要使用**BFS**而不是DFS（无法保证从上到下）。但**在使用BFS的过程中，我们没法用一个队列来记录相应结点的列数信息，所以这里使用的方法是，新建一个colQueue来存储对应位置上的结点列数，colQueue与nodeQueue同时poll同时add以保证一致性**。具体可以参看代码实现。
+
+**7.（277:Medium）（非常经典题）Find the Celebrity**
+* 该题其实有点像有向图的感觉，我们用下面的有向图来说明该问题
+```
+A -> B -> C -> D <- E <- F
+               ^
+               |
+               G
+               ^
+               |
+               H
+```
+* 从上图中可以看出，**know关系可以看作一个有向图，而celebrity就是出度为0的结点**。我们在**第一次遍历的过程**中，If candidate knows i, then switch candidate，因为candidate只能被别人知道，而不能知道别人。而在**第二次遍历的过程**中，我们要确定，每个人都知道该candidate，而candidate不知道其他每一个人，就好比G可能不知道D，即G->D边若断开，则D便不是candidate了。
