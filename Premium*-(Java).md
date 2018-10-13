@@ -50,3 +50,6 @@ A -> B -> C -> D <- E <- F
                H
 ```
 * 从上图中可以看出，**know关系可以看作一个有向图，而celebrity就是出度为0的结点**。我们在**第一次遍历的过程**中，If candidate knows i, then switch candidate，因为candidate只能被别人知道，而不能知道别人。而在**第二次遍历的过程**中，我们要确定，每个人都知道该candidate，而candidate不知道其他每一个人，就好比G可能不知道D，即G->D边若断开，则D便不是candidate了。
+
+**8.（269:Medium）（非常经典题）Alien Dictionary**
+* 
