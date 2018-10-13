@@ -18,8 +18,8 @@
 
 `具体思路请参看代码实现`
 
-**4.（158:Medium）（奇怪题）Read N Characters Given Read4 II - Call multiple times**
-* 该题本意是：read4(temp)函数是从文件中读取4个字符存入temp中，调用自己编写的read(buffer,n)函数是从buffer中读取n个字符，但从实现上来讲是从read4导出的temp缓冲区中连续读n个字符出来，所以类似于Queue的数据结构，生产者消费者模型。
+**4.（158:Hard）（奇怪题）Read N Characters Given Read4 II - Call multiple times**
+* 该题本意是：read4(buffer)函数是**从文件中读取4个字符**存入buffer中****，read(buffer,n)函数是从文件中读取n个字符**存入buffer**，但从实现上来讲是从read4导出的临时缓冲区中连续读n个字符出来，所以类似于Queue的数据结构，生产者消费者模型。
 
 第一次调用时，如果read4读出的多余字符我们要先将其暂存起来，这样第二次调用时先读取这些暂存的字符
 
@@ -29,4 +29,8 @@
 
 需要用Queue保存之前多读的character。每次读时，先看Queue里的够不够，如果不够，先读到够为止。
 
-* 具体可以参考代码实现
+* **注意**：**read(buf,n)也是要将文件中的内容存入buf中的**，和read4(buf)一样
+* 具体可以参考代码实现，该题题意感觉表述不清楚
+
+**5.（157:Easy）（奇怪题）Read N Characters Given Read4**
+* 该题和第158题一样，但需要明确的是：**buf和file是两个不一样的东西，是从file里读取内容到buf中去**！
