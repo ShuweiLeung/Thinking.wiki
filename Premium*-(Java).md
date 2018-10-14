@@ -99,8 +99,8 @@ public int closestValue(TreeNode root, double target) {
 }
 ```
 
-**15.（490:Medium）The Maze**
-* 直接贴代码
+**15.（490:Medium）（非常经典题）The Maze**
+* 直接贴代码。需要注意，**球只有在碰到墙时才会停止，在滚动过程中不能中途停下**。
 ```
     class Point {
         int x,y;
@@ -135,3 +135,6 @@ public int closestValue(TreeNode root, double target) {
         return false;
     }
 ```
+
+**16.（346:Easy）Moving Average from Data Stream**
+* 该题其实就是模拟一个滑动窗口，初始化时限定了窗口的大小，**当窗口中元素未满时**，可以持续添加元素；**当窗口满了以后**，必须移去最先移进窗口的元素，然后才能添加进新元素。基于以上观察，我们用**Queue**这个数据结构即可实现上述的要求。
