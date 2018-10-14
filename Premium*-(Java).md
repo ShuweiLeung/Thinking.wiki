@@ -155,3 +155,10 @@ public int closestValue(TreeNode root, double target) {
 **20.（694:Medium）（非常经典题）Number of Distinct Islands**
 * 该题**判断是否是一个岛屿的方法非常简单，用DFS即可，将已遍历的位置标记为0**。该题难点在于，**如何判断两个岛屿相同**。该题解法中采用的是"**相对位置**"的方法。对于双重for循环中遇到的某个岛屿的第一个值为1的点，将其相对位置定为(0,0)，并在dfs过程中，将路径记录在字符串中，并将该字符串放入一个set中用于判断是否为不同种类的岛屿。
 * 具体实现和思路请参看代码实现和注释。
+
+**21.（708:Medium）（经典题）Insert into a Cyclic Sorted List**
+* 该题就是一个典型的链表Linked List题目，题目不难，但关键要**注意几种特殊情况**：
+1. insertVal比head值小（应将pointer指向当前环中最大元素的位置）
+2. insertVal是全局最大的元素（将pointer指向当前环中最大元素的位置，在当前环中最大元素的位置后面添加新元素）
+3. insertVal是全局最小的元素（将pointer指向当前环中最大元素的位置，在当前环中最大元素的位置后面添加新元素）
+4. 环中可能有重复元素，当当前环中的元素全部相同时，如3->3->3（用一个全局变量originalHead来记录输入的head位置，在进行while循环时，若pointer.next = originalHead，则跳出循环）
