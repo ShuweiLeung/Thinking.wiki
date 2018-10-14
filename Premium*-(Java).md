@@ -165,3 +165,9 @@ public int closestValue(TreeNode root, double target) {
 
 **22.（281:Medium）（经典题）Zigzag Iterator**
 * 就是**设立两个指针间隔的往后读取各个list中的一个元素**即可。我这里**用order变量来表示下一个应该读取哪个list中的元素**，如果order=-1，读第一个list；如果order=1，读第二个list。但是**在初始化order时需要注意，如果list1是空的，则order应为1；如果list2是空的，则order=-1**。在next()函数向后读取的过程中，判断条件应包括当前list是否为空。
+
+**23.（251:Medium）Flatten 2D Vector**
+* 用一个list将2D vector中的所有元素按顺序存入即可。
+
+**24.（716:Easy）Max Stack**
+* 该题用一个**堆栈stack**和**大顶堆PriorityQueue**进行求解即可。pq的顶端永远是最大的元素。当从stack中删除最大元素时，将最大元素上方的数字存入一个临时堆栈中，待pop出最大元素后，将临时堆栈中的元素再次添加进stack即可。
