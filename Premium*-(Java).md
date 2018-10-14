@@ -162,3 +162,6 @@ public int closestValue(TreeNode root, double target) {
 2. insertVal是全局最大的元素（将pointer指向当前环中最大元素的位置，在当前环中最大元素的位置后面添加新元素）
 3. insertVal是全局最小的元素（将pointer指向当前环中最大元素的位置，在当前环中最大元素的位置后面添加新元素）
 4. 环中可能有重复元素，当当前环中的元素全部相同时，如3->3->3（用一个全局变量originalHead来记录输入的head位置，在进行while循环时，若pointer.next = originalHead，则跳出循环）
+
+**22.（281:Medium）（经典题）Zigzag Iterator**
+* 就是**设立两个指针间隔的往后读取各个list中的一个元素**即可。我这里**用order变量来表示下一个应该读取哪个list中的元素**，如果order=-1，读第一个list；如果order=1，读第二个list。但是**在初始化order时需要注意，如果list1是空的，则order应为1；如果list2是空的，则order=-1**。在next()函数向后读取的过程中，判断条件应包括当前list是否为空。
