@@ -2,7 +2,7 @@
 
 ## 心得
 1. 将BST转换为有序序列使用**中序遍历**
-
+2. 对于无向图，要判断是否存在环，需要用到Union-find，当两个属于相同集合的结点间存在一条边时，代表存在环
 ***
 
 **1.（252:Easy）Meeting Rooms**
@@ -171,3 +171,13 @@ public int closestValue(TreeNode root, double target) {
 
 **24.（716:Easy）Max Stack**
 * 该题用一个**堆栈stack**和**大顶堆PriorityQueue**进行求解即可。pq的顶端永远是最大的元素。当从stack中删除最大元素时，将最大元素上方的数字存入一个临时堆栈中，待pop出最大元素后，将临时堆栈中的元素再次添加进stack即可。
+
+**25.（170:Easy）（经典题）Two Sum III - Data structure design**
+* 可以**使用Map**，key是元素值，value是该值出现的次数，**当判断是否有指定的两个元素值之和是value时，直接遍历map的keyset，判断value-key是否存在**。
+* 当然该题也可以用一个list存储元素，每次新加入元素后都得重新排序，用双指针的思路来查找是否有两元素之和为value，但该思路效率远远低于使用map的思路。
+
+**26.（339:Easy）Nested List Weight Sum**
+* 该题用DFS求解即可，如果判断它是一个list，就递归并将深度加一；如果判断它是一个integer，就直接乘以此时的深度并加到结果变量上。
+
+**27.（261:Medium）（非常经典题）Graph Valid Tree**
+* **对于无向图，要判断是否存在环，需要用到Union-find，当两个属于相同集合的结点间存在一条边时，代表存在环**。此外为了使所有结点构成一棵树，最后所有结点必须同属一个集合，即root只能有一个，这可以由set集合来存储所有root判断，初始时，set中存储0..n-1个结点，每union一对结点，将附属的结点代表的root从set中删去，最后全部处理完后，判断set的大小是否为1即可。
