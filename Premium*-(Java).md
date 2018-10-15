@@ -181,3 +181,55 @@ public int closestValue(TreeNode root, double target) {
 
 **27.（261:Medium）（非常经典题）Graph Valid Tree**
 * **对于无向图，要判断是否存在环，需要用到Union-find，当两个属于相同集合的结点间存在一条边时，代表存在环**。此外为了使所有结点构成一棵树，最后所有结点必须同属一个集合，即root只能有一个，这可以由set集合来存储所有root判断，初始时，set中存储0..n-1个结点，每union一对结点，将附属的结点代表的root从set中删去，最后全部处理完后，判断set的大小是否为1即可。
+
+**28.（280:Medium）（非常经典题）Wiggle Sort**
+* 该题有两种方法，一种方法是，将nums数组按升序排列，然后将后边元素移到前面进行wiggle sort的构造，代码及示例如下：
+```
+奇数个
+nums = [1,2,3,4,5,6,7]
+	1,7,3,4,5,6,2
+	1,7,3,5,4,6,2
+
+偶数个
+nums = [1,2,3,4,5,6]
+        1,5,3,4,2,6
+public void wiggleSort(int[] nums) {
+	Arrays.sort(nums);
+	
+	int i = 1, j;
+	
+	if(nums.length % 2 == 0)
+		j = nums.length - 2;
+	else
+		j = nums.length - 1;
+	
+	while(i < j) {
+		int t = nums[i];
+		nums[i] = nums[j];
+		nums[j] = t;
+		
+		i += 2;
+		j -= 2;
+	}
+}
+```
+* 另一种方法就是严格按定义进行重排列，不用进行数组排序，所以效率比第一种方法更高，代码如下：
+```
+    public void wiggleSort(int[] nums) {
+        for (int i = 0; i < nums.length; i++) {
+            if (i % 2 == 1) {
+                if (nums[i] < nums[i - 1]) {
+                    int temp = nums[i];
+                    nums[i] = nums[i - 1];
+                    nums[i - 1] = temp;
+                }
+            } else if (i != 0 && i % 2 == 0) {
+                if (nums[i] > nums[i - 1]) {
+                    int temp = nums[i];
+                    nums[i] = nums[i - 1];
+                    nums[i - 1] = temp;
+                }
+            }
+        }
+    }
+```
