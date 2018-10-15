@@ -182,7 +182,7 @@ public int closestValue(TreeNode root, double target) {
 **27.（261:Medium）（非常经典题）Graph Valid Tree**
 * **对于无向图，要判断是否存在环，需要用到Union-find，当两个属于相同集合的结点间存在一条边时，代表存在环**。此外为了使所有结点构成一棵树，最后所有结点必须同属一个集合，即root只能有一个，这可以由set集合来存储所有root判断，初始时，set中存储0..n-1个结点，每union一对结点，将附属的结点代表的root从set中删去，最后全部处理完后，判断set的大小是否为1即可。
 
-**28.（280:Medium）（非常经典题）Wiggle Sort**
+**28.（280:Medium）（经典题）Wiggle Sort**
 * 该题有两种方法，一种方法是，将nums数组按升序排列，然后将后边元素移到前面进行wiggle sort的构造，代码及示例如下：
 ```
 奇数个
@@ -230,6 +230,51 @@ public void wiggleSort(int[] nums) {
                     nums[i - 1] = temp;
                 }
             }
+        }
+    }
+```
+
+**29.（681:Medium）（经典题）Next Closest Time**
+* Since there are at max 4 * 4 * 4 * 4 = 256 possible times, just try them all..
+```
+    int diff = Integer.MAX_VALUE;
+    String result = "";
+    
+    public String nextClosestTime(String time) {
+        Set<Integer> set = new HashSet<>();  //存储输入time中的所有digit
+        set.add(Integer.parseInt(time.substring(0, 1)));
+        set.add(Integer.parseInt(time.substring(1, 2)));
+        set.add(Integer.parseInt(time.substring(3, 4)));
+        set.add(Integer.parseInt(time.substring(4, 5)));
+        
+        if (set.size() == 1) return time;
+        
+        List<Integer> digits = new ArrayList<>(set);
+        int minute = Integer.parseInt(time.substring(0, 2)) * 60 + Integer.parseInt(time.substring(3, 5)); //将time转换为分钟
+
+        dfs(digits, "", 0, minute);
+
+        return result;
+    }
+
+    private void dfs(List<Integer> digits, String cur, int pos, int target) { //cur是搜索路径，pos是当前位置，target是主函数输入的时间
+        if (pos == 4) { //计算当前的搜索路径所代表的时间，转换为分钟制
+            int m = Integer.parseInt(cur.substring(0, 2)) * 60 + Integer.parseInt(cur.substring(2, 4));
+            if (m == target) return;
+            int d = m - target > 0 ? m - target : 1440 + m - target; //如果m-target小于0，说明此时cur搜索路径代表的是第二天的时间
+            if (d < diff) {
+                diff = d;
+                result = cur.substring(0, 2) + ":" + cur.substring(2, 4);
+            }
+            return;
+        }
+
+        for (int i = 0; i < digits.size(); i++) {
+            if (pos == 0 && digits.get(i) > 2) continue;  //一天最多只有23个小时，十位数不可能大于2
+            if (pos == 1 && Integer.parseInt(cur) * 10 + digits.get(i) > 23) continue; //一天最多只有23个小时，满24进1
+            if (pos == 2 && digits.get(i) > 5) continue; //一小时最多只有59分钟，十位不能大于5
+            if (pos == 3 && Integer.parseInt(cur.substring(2)) * 10 + digits.get(i) > 59) continue; //一小时只有59分钟，满60进1 
+            dfs(digits, cur + digits.get(i), pos + 1, target);
         }
     }
 ```
