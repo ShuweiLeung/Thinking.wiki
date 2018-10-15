@@ -235,7 +235,7 @@ public void wiggleSort(int[] nums) {
 ```
 
 **29.（681:Medium）（经典题）Next Closest Time**
-* Since there are at max 4 * 4 * 4 * 4 = 256 possible times, just try them all..
+* Since there are at max 4 * 4 * 4 * 4 = 256 possible times, just **try them all** using **DFS**..
 ```
     int diff = Integer.MAX_VALUE;
     String result = "";
