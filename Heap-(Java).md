@@ -9,8 +9,47 @@
 
 `上面的思路并有使用到题目中给出的每行及每列元素均升序的性质，下次复习时应参看discuss中更高效答案`
 
-**2.（215:Medium）（非常经典题）Kth Largest Element in an Array**
+**2.（215:Medium）（非常非常经典题）Kth Largest Element in an Array**
 * 该题思路和上面第1题（378）相同，只不过建立一个最小堆即可，当堆的大小等于k后，只有比堆顶大的元素才加入堆，同时删去原来堆顶的元素。（beat 72%）
+* 该题可以利用**快排的partition思想**，最后返回哨兵排序后的位置来解决该问题，该题代码及快速排序的partition算法如下：
+```
+    public int findKthLargest(int[] nums, int k) {
+        int left = 0, right = nums.length - 1;
+        int targetPosition = nums.length - k;  //若将nums升序排列，则返回的元素位置应该是targetPosition
+        while(true){
+            int pos = quickSort(nums, left, right);
+            //类似于二分搜索
+            if(pos == targetPosition)
+                return nums[pos];
+            else if(pos > targetPosition)
+                right = pos - 1;
+            else
+                left = pos + 1;
+        }
+    }
+    
+    //快速排序的partition算法
+    public int quickSort(int[] a,int low,int high){
+        int p = a[low];  //哨兵
+        int i = low + 1;  // i指向的是比哨兵p大的元素，i左侧的元素都比哨兵小，i右侧的元素都比哨兵大于或等于
+        
+        for(int j = low + 1; j <= high; j++) {  //j是一个不断向前扫描的指针
+        		if(a[j] < p) {  //比哨兵小的元素都放在i的左边
+        			swap(a, j, i);
+        			i++;
+        		}
+        }
+        
+        swap(a, low, i - 1); //i比哨兵大于或等于，i-1是恰好小于哨兵的元素
+        return i-1;
+     }
+    
+    public void swap(int[] nums, int left, int right){
+        int t = nums[left];
+        nums[left] = nums[right];
+        nums[right] = t;
+    }
+```
 
 `该题当然还有其他方法，如divide and conquer，下次复习时可以再参考`
 
