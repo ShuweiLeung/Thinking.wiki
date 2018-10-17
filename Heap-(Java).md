@@ -6,6 +6,23 @@
 
 **1.（378:Medium）（非常经典题）Kth Smallest Element in a Sorted Matrix**
 * **Heap其实就是借助PriorityQueue来实现的**，此外，为了保证我们便于判断当前元素是否应该插入堆中，我们需要**自定义一个比较器，将heap变为一个最大堆**，于是堆顶元素就是最大的元素，当当前的堆中元素个数达到k时，只有比堆顶元素小的值才被插入，同时删除堆顶元素。（beat 46%）
+* 二分搜索的方法：
+```
+    public int kthSmallest(int[][] matrix, int k) {
+        int lo = matrix[0][0], hi = matrix[matrix.length - 1][matrix[0].length - 1] + 1;//[lo, hi)
+        while(lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            int count = 0,  j = matrix[0].length - 1;  //count是当前比mid小的总元素个数
+            for(int i = 0; i < matrix.length; i++) {
+                while(j >= 0 && matrix[i][j] > mid) j--;  //统计每行比mid小的个数
+                count += (j + 1);
+            }
+            if(count < k) lo = mid + 1;
+            else hi = mid;  //关键：即使count=k，hi依然更新为node，而不是直接返回mid，因为matrix中可能没有元素值等于mid
+        }
+        return lo;
+    }
+```
 
 `上面的思路并有使用到题目中给出的每行及每列元素均升序的性质，下次复习时应参看discuss中更高效答案`
 
