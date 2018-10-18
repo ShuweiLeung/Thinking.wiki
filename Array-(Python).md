@@ -746,6 +746,20 @@
 
 上面陈述思路的链接：[借助全局与局部变量的DP求解方法](https://blog.csdn.net/linhuanmars/article/details/23236995)
 
+* 另一种理解起来较为容易的dp思路：
+
+1. First assume that we have no money, so `buy1` means that we have to borrow money from others, we want to borrow less so that we have to make our balance as max as we can(because this is negative).
+
+2. `sell1` means we decide to sell the stock, after selling it we have `price[i]` money and we have to give back the money we owed, so we have `price[i] - |buy1| = prices[i ] + buy1`, we want to make this max.
+
+3. `buy2` means we want to buy another stock, we already have `sell1` money, so after buying stock2 we have `buy2 = sell1 - price[i]` money left, we want more money left, so we make it max
+
+4. `sell2` means we want to sell stock2, we can have `price[i]` money after selling it, and we have `buy2` money left before, so `sell2 = buy2 + prices[i]`, we make this max.
+
+5. So `sell2` is the most money we can have.
+
+
+
 `该题理解起来较复杂，且discuss中还有其他的DP解法，并没有研究，在下次复习时需要再和其他同学探讨。且需要统一复习一下股票买卖问题，非常经典`
 
 **<103>.（85:Hard）（非常经典题）Maximal Rectangle**
