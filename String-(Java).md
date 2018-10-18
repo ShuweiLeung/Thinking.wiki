@@ -667,6 +667,42 @@ DP的话，肯定要用空间换时间了，这里用 monkeyGoCrazy 的思路：
 	    
 4. If the stack is empty, the whole input string is valid. Otherwise, we can scan the stack to get longest valid substring as described in step 3.
 
+* stack的代码参考如下，注意**stack中存储的是数组下表索引**，因为**只有'('或')'，没有其他类型的括号，没必要再stack中存储他们的字符**，只用存储其位置即可：
+```
+public int longestValidParentheses(String s) {
+	int n = s.length(), longest = 0;
+	Stack<Integer> st = new Stack<>();
+	for (int i = 0; i < n; i++) {
+        if (s.charAt(i) == '(') 
+            	st.push(i);   //注意stack中存的是数组下标索引
+        else {
+                if (!st.empty()) {
+                    if (s.charAt(st.lastElement()) == '(') 
+                    	st.pop();
+                    else 
+                    	st.push(i);
+                }
+                else 
+                	st.push(i);
+            }
+        }
+		
+	if (st.empty()) 
+		longest = n;
+	else {
+            int a = n, b = 0;
+            //取两个无效括号中间所夹的有效括号的长度
+            while (!st.empty()) {
+                b = st.pop();
+                longest = Math.max(longest, a-b-1);
+                a = b;
+            }
+            longest = Math.max(longest, a);
+        }
+        return longest;
+}
+```
+
 `该题还可以用DP动态规划来求解，下次复习时参考discuss学习研究`
 
 **71.（273:Hard）（经典题）Integer to English Words**
