@@ -758,7 +758,18 @@
 
 5. So `sell2` is the most money we can have.
 
-
+```
+public int maxProfit(int[] prices) {
+    int sell1 = 0, sell2 = 0, buy1 = Integer.MIN_VALUE, buy2 = Integer.MIN_VALUE;
+    for (int i = 0; i < prices.length; i++) {
+	buy1 = Math.max(buy1, -prices[i]);
+	sell1 = Math.max(sell1, buy1 + prices[i]);
+	buy2 = Math.max(buy2, sell1 - prices[i]);
+	sell2 = Math.max(sell2, buy2 + prices[i]);
+    }
+    return sell2;
+}
+```
 
 `该题理解起来较复杂，且discuss中还有其他的DP解法，并没有研究，在下次复习时需要再和其他同学探讨。且需要统一复习一下股票买卖问题，非常经典`
 
