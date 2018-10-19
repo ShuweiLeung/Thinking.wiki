@@ -73,6 +73,42 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 **11.（210:Medium）（非常非常经典题）Course Schedule II**
 * **该题其实与第10题（210）没什么大的区别，只不过是在更改课程为visited状态时，将其加入到一个修课顺序的list集合中而已**，仍然是使用**拓扑排序**来求解。
 * 具体细节可以参考代码实现及第10题（207）的参考链接教程。
+* 直接参看下边的拓扑排序思路代码：
+```
+    //拓扑排序的典型解法，该题是一个经典应用题目
+    public int[] findOrder(int numCourses, int[][] prerequisites) { 
+        if (numCourses == 0) return null;
+        // Convert graph presentation from edges to indegree of adjacent list.
+        int indegree[] = new int[numCourses], order[] = new int[numCourses], index = 0;
+        for (int i = 0; i < prerequisites.length; i++) // Indegree - how many prerequisites are needed.
+            indegree[prerequisites[i][0]]++;    
+
+        Queue<Integer> queue = new LinkedList<Integer>();
+        for (int i = 0; i < numCourses; i++) 
+            if (indegree[i] == 0) {
+                // Add the course to the order because it has no prerequisites.
+                order[index++] = i;
+                queue.offer(i);
+            }
+
+        // How many courses don't need prerequisites. 
+        while (!queue.isEmpty()) {
+            int prerequisite = queue.poll(); // Already finished this prerequisite course.
+            for (int i = 0; i < prerequisites.length; i++)  {
+                if (prerequisites[i][1] == prerequisite) {
+                    indegree[prerequisites[i][0]]--; 
+                    if (indegree[prerequisites[i][0]] == 0) {
+                        // If indegree is zero, then add the course to the order.
+                        order[index++] = prerequisites[i][0];
+                        queue.offer(prerequisites[i][0]);
+                    }
+                } 
+            }
+        }
+
+        return (index == numCourses) ? order : new int[0];
+    }
+```
 
 **12.（542:Medium）（非常非常经典题）01 Matrix**
 * 该题选用**BFS**做可能较容易一些，如果**正向DFS求1到0的距离，会很复杂**（不信参看自己写的代码），而且涉及到如何处理已经遍历过的位置的问题。那么我们可以**反过来，求0到1的距离**，因为0自身的距离已经求出，我们可以使用BFS逐步扩散的求周围1到0的距离，会更容易一些。
