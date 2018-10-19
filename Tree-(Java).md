@@ -86,6 +86,18 @@
 
 **16.（101:Easy）（经典题）Symmetric Tree**
 * 该题只用**中序遍历**树即可，但要在遍历的同时也要对空节点作标记。而且，我们还要记录每一个结点的深度，为了保证是同一深度的结点对称，否则无法通过所有测试例。具体的实现思路可以参看代码实现。
+* 上面的方法很愚蠢，直接看下面的代码思路：
+```
+    public boolean isSymmetric(TreeNode root) {
+        if(root==null) return true;
+        return isMirror(root.left,root.right);
+    }
+    public boolean isMirror(TreeNode p, TreeNode q) {
+        if(p==null && q==null) return true;
+        if(p==null || q==null) return false;
+        return (p.val==q.val) && isMirror(p.left,q.right) && isMirror(p.right,q.left);
+    }
+```
 
 **17.（572:Easy）（经典题）Subtree of Another Tree**
 * 该题s树是参照物，我们**递归搜索s树，查找s树中与t树的根节点匹配的结点，然后比较他们的子树是否匹配**。**若s树中当前结点与t树根节点不匹配，则查看s树当前节点的左右子树中是否有与t树根节点匹配的结点**。
