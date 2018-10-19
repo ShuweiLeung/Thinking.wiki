@@ -161,7 +161,7 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 * This problem is essentially let us to find whether there are several numbers in a set which are able to sum to a specific value (in this problem, the value is sum/2).
 * Actually, this is a 0/1 knapsack problem, **for each number, we can pick it or not**. Let us assume dp[i][j] means whether the specific sum j can be gotten from the first i numbers. **If we can pick such a series of numbers from 0-i whose sum is j, dp[i][j] is true, otherwise it is false**.
 * **Base case**: dp[0][0] is true; (zero number consists of sum 0 is true)
-* **Transition function**: For each number, if we **don't pick it**, dp[i][j] = dp[i-1][j], which means if the first i-1 elements has made it to j, dp[i][j] would also make it to j (we can just ignore nums[i]). If we **pick nums[i]**. dp[i][j] = dp[i-1][j-nums[i]], which represents that j is composed of the current value nums[i] and the remaining composed of other previous numbers. Thus, the transition function is dp[i][j] = dp[i-1][j] || dp[i-1][j-nums[i]]
+* **Transition function**: For each number, if we **don't pick it**, dp[i][j] = dp[i-1][j], which means if the first i-1 elements has made it to j, dp[i][j] would also make it to j (we can just ignore nums[i]). If we **pick nums[i]**. dp[i][j] = dp[i-1][j-nums[i]], which represents that j is composed of the current value nums[i] and the remaining composed of other previous numbers. Thus, the transition function is `dp[i][j] = dp[i-1][j] || dp[i-1][j-nums[i]]`。形象一点说，dp[i-1][j-nums[i-1]]的意思是，判断在选了第i个数nums[i-1]之后，前i个数的和为j。而在不选第i个数之前，应该前i-1个数经过运算应该能取到j-nums[i-1]这个值
 * 该题我们其实可以**将二维数组优化为一维数组**，因为在递推过程中，其实我们只用到了dp[i]和dp[i-1]两行。
 
 **13.（516:Medium）（非常非常经典题）Longest Palindromic Subsequence**
