@@ -113,7 +113,36 @@ A problem for which a **divide-and-conquer approach** is suitable usually **gene
 
 **<11>.（494:Medium）（非常非常经典题）Target Sum**
 * 该题是一道**非常经典**的题目，在面试中很可能会考到。该题有多种解法。
-* 第一种解法：**DFS，brute force**。我们对**nums数组中的每个数字，都尝试在其前面添加正号和负号**，最后暴力求解，统计数组中各数字组合值为target的情况。
+* 第一种解法：**DFS，brute force**。我们对**nums数组中的每个数字，都尝试在其前面添加正号和负号**，最后暴力求解，统计数组中各数字组合值为target的情况。(该理解是错误的，我们可以使用带备忘录机制的自顶向下的DP方法，代码见下)
+
+```
+    //带备忘录机制的自顶向下DP解法
+    public int findTargetSumWays(int[] nums, int S) {
+        if (nums == null || nums.length == 0){
+            return 0;
+        }
+        return helper(nums, 0, 0, S, new HashMap<>());
+    }
+    private int helper(int[] nums, int index, int sum, int S, Map<String, Integer> map){ //map存储重复的值，there are obvious a lot of overlap subproblems
+        String encodeString = index + "->" + sum; //经过之前不同的运算过程到达index的sum值碰巧与之前某一个运算过程的结果相同
+        if (map.containsKey(encodeString)){
+            return map.get(encodeString);
+        }
+        if (index == nums.length){
+            if (sum == S){
+                return 1;
+            }else {
+                return 0;
+            }
+        }
+        int curNum = nums[index];
+        int add = helper(nums, index + 1, sum - curNum, S, map);
+        int minus = helper(nums, index + 1, sum + curNum, S, map);
+        map.put(encodeString, add + minus);
+        return add + minus;
+    }
+```
+
 * 第二种解法：**DP**。我们使用Vi来表示数组中的前i个数所能求得的和的集合。初始化时
 >     V0 = {0}     //表示前0个数的和为0
 >     Vi = {V(i-1) + ai} U {V(i-1) - ai}
