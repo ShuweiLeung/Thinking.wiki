@@ -372,13 +372,13 @@ for(int i = 1; i < nums.length; i++) {
 * 设立一个sumMatrix矩阵，在预处理的时候，sumMatrix[i][j]代表输入的matrix矩阵中第i行，从0到j的元素之和。在调用sumRegion函数，求(m,n1)到(m,n2)的元素和时，直接由sumMatrixp[m][n2]-sumMatrix[m][n1-1]求出。
 * 该题的标准解法示意图如下，具体思路视频教程请参看：[花花中文讲解视频](https://zxi.mytechroad.com/blog/dynamic-programming/leetcode-304-range-sum-query-2d-immutable/)
 
-下面是建立DP数组的思路
-
-![](https://zxi.mytechroad.com/blog/wp-content/uploads/2017/09/304-ep63-1.png)
-
-下面是求解的思路
+下面是建立DP数组的思路，时间复杂度O(mn)
 
 ![](https://zxi.mytechroad.com/blog/wp-content/uploads/2017/09/304-ep63-2.png)
+
+下面是求解的思路，时间复杂度O(1)
+
+![](https://zxi.mytechroad.com/blog/wp-content/uploads/2017/09/304-ep63-1.png)
 
 `该题不让改变matrix矩阵，上面的思路也没有改变，只是新建了一个数组来储存元素和。但可能不满足题目中某个条件，虽然beat 100%，但下次复习时应参看discuss中其他人的思路`
 
