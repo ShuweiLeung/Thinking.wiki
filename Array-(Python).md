@@ -969,3 +969,17 @@ public int maxProfit(int[] prices) {
 [分析2](https://blog.csdn.net/zhangxiao93/article/details/51504015)
 
 `该题非常难，涉及图算法BFS、DFS，因未复习至此，所以并未做详细考虑，下次复习时需要仔细研究该题`
+
+**<111>.（896:Easy）Monotonic Array**
+* 直接看代码
+```
+    public boolean isMonotonic(int[] A) {
+        if (A.length==1) return true;
+        int n=A.length;
+        boolean up= (A[n-1]-A[0])>0;
+        for (int i=0; i<n-1; i++)
+            if (A[i+1]!=A[i] && (A[i+1]-A[i]>0)!=up)    //检查相邻元素和首尾元素是否是相同的增减性
+                return false;
+        return true;
+    }
+```
