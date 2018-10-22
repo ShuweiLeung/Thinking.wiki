@@ -83,3 +83,21 @@
 
 **11.（668:Hard）（非常非常经典题）Kth Smallest Number in Multiplication Table**
 * 我们可以清楚的看到第i行第j列的数等于i*j，根据这一点，可以很快的判断一个数x在n×m表中是第几大的：**第i行小于等于x的数有min（n，x/i）个，将m行的值加起来即可**(一行最多有n个数，所以要从n和x/i中取较小的值才有效)。根据这一特点我们**可以判断一个数x是在第k大的数之前还是之后**，从而就可以使用二分法来获取第k大的数。
+
+**12.（528:Hard）（非常非常经典题）Random Pick with Weight**
+* Use accumulated freq array to get idx.
+
+w[] = {2,5,3,4} => wsum[] = {2,7,10,14}
+
+then get random val `random.nextInt(14)+1`, idx is in range `[1,14]`
+
+```
+idx in [1,2] return 0
+idx in [3,7] return 1
+idx in [8,10] return 2
+idx in [11,14] return 3
+```
+
+then become LeetCode 35. Search Insert Position
+Time: `O(n)` to init, `O(logn)` for one pick
+Space: `O(n)`
