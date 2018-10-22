@@ -278,3 +278,10 @@ public void wiggleSort(int[] nums) {
         }
     }
 ```
+
+**30.（315:Medium）（非常经典题）Count of Smaller Numbers After Self**
+* 该题可以使用Merge sort或BST，但个人感觉比较复杂，下面的**二分查找**的思路易于理解并实现。
+
+Traverse **from the back to the beginning** of the array, maintain an **sorted array** of numbers have been visited. Use `findIndex()` to **find the first element in the sorted array which is larger or equal to target number**. For example, [5,2,3,6,1], when we reach 2, we have a sorted array[1,3,6], findIndex() returns 1, which is the index where 2 should be inserted and is also the number smaller than 2. Then we insert 2 into the sorted array to form [1,2,3,6].
+
+* 具体思路请参看代码实现
