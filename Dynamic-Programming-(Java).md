@@ -530,6 +530,9 @@ for (int i = n - 2; i >= 0; i--) {
 1. `res` is the final count of all valid arithmetic subsequence slices; `map` will store the intermediate results `T(i, d)`, with `i` indexed into the array and `d` as the key of the corresponding HashMap.
 2. For each index `i`, we find the total number of "generalized" arithmetic subsequence slices ending at it with all possible differences. This is done by attaching `A[i]` to all slices of `T(j, d)` with `j` less than `i`.
 3. Within the inner loop, we first use a long variable `diff` to filter out invalid cases, then get the counts of all valid slices (with element >= 3) as `c2` and add it to the final count. At last we update the count of all "generalized" slices for `T(i, d)` by adding the three parts together: the original value of `T(i, d)`, which is `c1` here, the counts from `T(j, d)`, which is `c2` and lastly the `1` count of the "two-element" slice (`A[j], A[i]`).
+
+**简单来说，map[i]存储的是以A[i]结尾的等差数列的个数，map[i].get(d)是以A[i]结尾，数字差值为d的等差数列的个数。对于j<i，使用map[j].getOrDefault(d, 0)，取出以A[j]结尾，差值为d的等差数列个数，在这些数列后添加A[i]就是符合条件差值为d的新数列。注意在更新map[i]时，要将[A[j],A[i]]这个长度为2的新数列考虑进去。**
+
 * **参考链接**：[该题很详细的英文逻辑思考过程，一定要看，能学到很多推理的关键思想](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/discuss/92822/Detailed-explanation-for-Java-O(n2)-solution)
 
 ## 由第45题（472）所得的感想
