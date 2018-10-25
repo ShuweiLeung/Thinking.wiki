@@ -980,6 +980,10 @@ public int maxProfit(int[] prices) {
 2. 如果k为1，我们只需要返回A[0]和B[0]中的较小值；
 3. 如果A[k/2-1]=B[k/2-1]，返回其中一个；
 
+* **参考链接**：[想搞懂该题必看的教程1](https://blog.csdn.net/yutianzuijin/article/details/11499917/)
+[想搞懂该题必看的教程2](https://www.cnblogs.com/duanqiong/p/4415049.html)
+
+
 **<111>.（126:Hard）（非常非常难）Word Ladder II**
 * 参考链接：[分析1](https://www.cnblogs.com/ShaneZhang/p/3748494.html)
 [分析2](https://blog.csdn.net/zhangxiao93/article/details/51504015)
