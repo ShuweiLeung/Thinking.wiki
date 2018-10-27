@@ -726,6 +726,27 @@ public int longestValidParentheses(String s) {
 >          match more previous characters（因为j指针位置没变，但i指针一直往前推进）
 >       2. dp[i][j-1] means that the * matches no character in S（因为尽管j指针向右移动了一位，但是i指针并没有因匹配成功而右移）
 
+* 比较好的，理解该题的DP思路讲解：
+```
+dp[i][j]: true if the first i char in String s matches the first j chars in String p
+
+Base case:
+    origin: dp[0][0]: they do match, so dp[0][0] = true
+    first row: dp[0][j]: except for String p starts with *, otherwise all false
+    first col: dp[i][0]: can't match when p is empty. All false.
+Recursion:
+    Iterate through every dp[i][j]
+    dp[i][j] = true:
+        if (s[ith] == p[jth] || p[jth] == '?') && dp[i-1][j-1] == true
+        elif p[jth] == '*' && (dp[i-1][j] == true || dp[i][j-1] == true)，注意是第j个字符等于'*'
+        -for dp[i-1][j], means that * acts like an empty sequence.
+        eg: ab, ab*
+        -for dp[i][j-1], means that * acts like any sequences
+        eg: abcd, ab* 
+Start from 0 to len
+Output put should be dp[s.len][p.len], referring to the whole s matches the whole p 
+```
+
 **参考链接：**
 
 1. [递归调用原理及DP原理解释](http://shmilyaw-hotmail-com.iteye.com/blog/2154716)
