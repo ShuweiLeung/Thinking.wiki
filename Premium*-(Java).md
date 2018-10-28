@@ -294,3 +294,34 @@ public void wiggleSort(int[] nums) {
         return succ;
     }
 ```
+
+**30.（548:Medium）（非常经典题）Split Array with Equal Sum**
+* 该题和之前某道求三个子数组最大和的问题相似，我们首先确定中间指针的位置，然后再分别遍历左右两边的指针，需要用到累加和数组来O(1)时间求得子数组的和。参见下边的代码：
+
+Here j is used for middle cut, i for left cut and k for right cut.
+
+Iterate middle cuts and then find left cuts which divides the first half into two equal quarters, store that quarter sums in the hashset. Then find right cuts which divides the second half into two equal quarters and check if quarter sum is present in the hashset. If yes return true.
+
+```
+    public boolean splitArray(int[] nums) {
+        if (nums.length < 7)
+            return false;
+        int[] sum = new int[nums.length]; //累加和数组
+        sum[0] = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            sum[i] = sum[i - 1] + nums[i];
+        }
+        for (int j = 3; j < nums.length - 3; j++) { //确定中间指针的活动范围
+            HashSet<Integer> set = new HashSet<>(); 
+            for (int i = 1; i < j - 1; i++) {
+                if (sum[i - 1] == sum[j - 1] - sum[i])  //先确定前半部分的符合值，按定义来求值即可
+                    set.add(sum[i - 1]);
+            }
+            for (int k = j + 2; k < nums.length - 1; k++) { //再遍历后半部分的符合值，且该值要与前半部分相同，按定义来求值即可
+                if (sum[nums.length - 1] - sum[k] == sum[k - 1] - sum[j] && set.contains(sum[k - 1] - sum[j]))
+                    return true;
+            }
+        }
+        return false;
+    }
+```
