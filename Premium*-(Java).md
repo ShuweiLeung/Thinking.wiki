@@ -296,7 +296,7 @@ public void wiggleSort(int[] nums) {
 ```
 
 **30.（548:Medium）（非常经典题）Split Array with Equal Sum**
-* 该题和之前某道求三个子数组最大和的问题相似，我们首先确定中间指针的位置，然后再分别遍历左右两边的指针，需要用到累加和数组来O(1)时间求得子数组的和。参见下边的代码：
+* **该题和之前某道求三个子数组最大和的问题相似，我们首先确定中间指针的位置，然后再分别遍历左右两边的指针，需要用到累加和数组来O(1)时间求得子数组的和**。参见下边的代码：
 
 Here j is used for middle cut, i for left cut and k for right cut.
 
