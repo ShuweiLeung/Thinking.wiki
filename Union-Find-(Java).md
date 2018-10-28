@@ -1,5 +1,5 @@
 **1.（721:Medium）（非常非常经典题）Accounts Merge**
-* 该题使用Union Find去求解
+* 该题使用**Union Find**去求解
 
 1. The key task here is to connect those emails, and this is a perfect use case for union find.
 2. to group these emails, each group need to have a representative, or parent.
