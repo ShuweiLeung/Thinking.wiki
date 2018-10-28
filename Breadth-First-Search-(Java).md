@@ -46,3 +46,19 @@ for (int i = 0; i < curWord.length(); i++) {
 **5.（126:Hard）（非常非常经典题）Word Ladder II**
 
 `该题是Word Ladder I的升级版，没有做，下次复习时再研究学习。需要用到BFS来求最短路径，然后用DFS来回溯尝试该路径长度的所有组合`
+
+**6.（317:Hard）（非常非常经典题）Shortest Distance from All Buildings**
+* 该题需要用到这么几个变量：distance[i][j]代表各个building到点grid[i][j]的最短距离之和，该距离是由building出发BFS得到的，其中**BFS来求最短路径**，**从Building出发计算到各个点的距离是一个反向思维**；reach[i][j]来代表grid[i][j]能到达的building个数；buildingNum来记录总的building数量。在以上变量都求出的基础上，遍历一次distance数组取到最小值，且对应的reach数量与buildingNum相等则为答案，否则返回-1。
+* 具体思路可以参看代码实现及备注。
+
+The main idea is the following:
+
+Traverse the matrix. For each building, use BFS to compute the shortest distance from each '0' to this building. After we do this for all the buildings, we can get the sum of shortest distance from every '0' to all reachable buildings. This value is stored in 'distance[][]'. For example, if grid[2][2] == 0, distance[2][2] is the sum of shortest distance from this block to all reachable buildings.
+
+Time complexity: O(number of 1)O(number of 0) ~ O(m^2n^2)
+
+We also count how many building each '0' can be reached. It is stored in reach[][]. This can be done during the BFS. We also need to count how many total buildings are there in the matrix, which is stored in 'buildingNum'.
+
+Finally, we can traverse the distance[][] matrix to get the point having shortest distance to all buildings. O(m*n)
+
+The total time complexity will be O(m^2*n^2), which is quite high!. Please let me know if I did the analysis wrong or you have better solution.
