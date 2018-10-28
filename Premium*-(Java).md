@@ -325,3 +325,8 @@ Iterate middle cuts and then find left cuts which divides the first half into tw
         return false;
     }
 ```
+
+**31.（348:Medium）（非常经典题）Design Tic-Tac-Toe**
+* Initially, I had not read the Hint in the question and came up with an O(n) solution. After reading the extremely helpful hint; a much easier approach became apparent. The key observation is that in order to win Tic-Tac-Toe you must have the entire row or column. Thus, we don't need to keep track of an entire n^2 board. We only need to keep a count for each row and column. If at any time a row or column matches the size of the board then that player has won.
+* To keep track of which player, I add one for Player1 and -1 for Player2. There are two additional variables to keep track of the count of the diagonals. Each time a player places a piece we just need to check the count of that row, column, diagonal and anti-diagonal.
+* 简单来说，**我们假设player1的mark会在对应方向加1，player2的mark会在对应方向减1，那么只要某行、某列、对角线、反对角线上的绝对值之和与n相等，那么最后下棋的player就会获胜**。我们注意到题目条件中，**place是有效的，它只会放在空的block里，所以不用考虑两个player放置mark重叠的情况**。
