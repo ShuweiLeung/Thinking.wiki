@@ -553,3 +553,28 @@ private int leftDepth(TreeNode root) {
 `如果该题中结点值均小于0，已提交的accept代码是不是会有问题？下次复习时再仔细研究`
 
 `回答上面的疑问，答案是否定的，已提交代码没问题，因为每层向上一层返回时，返回的值是return Math.max(left, right) + node.val，即返回的至少是根节点大小的值，当左右路径和均小于0时，前面的代码已将left和right置为0，所以当整棵树的结点值均小于0时，程序结果应为root.val即树根的值`
+
+**61.（865:Medium）（经典题）Smallest Subtree with all the Deepest Nodes**
+* Write a sub function `deep(TreeNode root)`. It returns a `pair(int depth, TreeNode subtreeWithAllDeepest)`
+
+In sub function `deep(TreeNode root)`:
+```
+if root == null, return pair(0, null)
+left = deep(root.left)
+right = deep(root.left)
+```
+```
+if left depth == right depth,
+there are deepest nodes both in the left and right subtree,
+return pair (left.depth + 1, root)
+```
+```
+if left depth > right depth,
+there are deepest nodes only in the left subtree,
+return pair (right.depth + 1, left subtree)
+```
+```
+if left depth < right depth,
+there are deepest nodes only in the right subtree,
+return pair (right.depth + 1, right subtree)
+```
