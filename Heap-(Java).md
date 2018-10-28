@@ -67,6 +67,19 @@
         nums[right] = t;
     }
 ```
+* 该题的**时间复杂度为O(n)**，不是O(nlogn)，解释如下链接，简单来说，quick sort会进行logn次二分，对于每次二分，都会遍历整个数组序列n，所以时间复杂度为O(nlogn)，而quick select也会进行logn次二分没错，但每次二分都只会遍历那次二分长度的一个片段，即`O(n)+O(n/2)+O(n/4)+O(n/8)+... <= O(2n)`（具体可以参看ipad上画的一个比较形象的图示）：
+
+The average case for quick select is O(n) while the worst case is O(n2). Below are links to some explanations I found out:
+
+Stackoverlow on why it is O(n)
+
+http://stackoverflow.com/questions/8783408/why-is-the-runtime-of-the-selection-algorithm-on
+
+http://stackoverflow.com/questions/5945193/average-runtime-of-quickselect
+
+Wikipedia:
+
+https://en.wikipedia.org/wiki/Selection_algorithm
 
 `该题当然还有其他方法，如divide and conquer，下次复习时可以再参考`
 
