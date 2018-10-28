@@ -1,5 +1,5 @@
 **1.（399:Medium）（非常非常经典题）Evaluate Division**
-* Image a/b = k as a link between node a and b, the weight from a to b is k, the reverse link is 1/k. Query is to find a path between two nodes. 将除法关系看成图，实现代码如下：
+* Image a/b = k as a link between node a and b, the weight from a to b is k, the reverse link is 1/k. Query is to find a path between two nodes. **将除法关系看成图**，实现代码如下：
 ```
     public double[] calcEquation(String[][] equations, double[] values, String[][] queries) {
         HashMap<String, ArrayList<String>> pairs = new HashMap<String, ArrayList<String>>(); //pairs和valuesPair的value list相同位置上的元素一一对应
