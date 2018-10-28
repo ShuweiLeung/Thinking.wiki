@@ -61,4 +61,4 @@ We also count how many building each '0' can be reached. It is stored in reach[]
 
 Finally, we can traverse the distance[][] matrix to get the point having shortest distance to all buildings. O(m*n)
 
-The total time complexity will be O(m^2*n^2), which is quite high!. Please let me know if I did the analysis wrong or you have better solution.
+The total time complexity will be O(m^2*n^2), which is quite high!
