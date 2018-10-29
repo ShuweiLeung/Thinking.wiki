@@ -82,7 +82,7 @@ We count and sum, and it will be out answer.
 **8.（395:Hard）（非常非常经典题）Longest Substring with At Least K Repeating Characters**
 * In each step, just find the infrequent elements (show less than k times) as splits since **any of these infrequent elements couldn't be any part of the substring we want**.
 ```
-public int longestSubstring(String s, int k) {
+    public int longestSubstring(String s, int k) {
         if (s == null || s.length() == 0) return 0;
         int[] chars = new int[26];
         // record the frequency of each character
