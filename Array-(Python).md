@@ -990,7 +990,7 @@ public int maxProfit(int[] prices) {
 
 `该题非常难，涉及图算法BFS、DFS，因未复习至此，所以并未做详细考虑，下次复习时需要仔细研究该题`
 
-**<111>.（896:Easy）Monotonic Array**
+**112.（896:Easy）Monotonic Array**
 * 直接看代码
 ```
     public boolean isMonotonic(int[] A) {
@@ -1001,5 +1001,45 @@ public int maxProfit(int[] prices) {
             if (A[i+1]!=A[i] && (A[i+1]-A[i]>0)!=up)    //检查相邻元素和首尾元素是否是相同的增减性
                 return false;
         return true;
+    }
+```
+
+**113.（498:Easy）Diagonal Traverse**
+* Walk patterns:
+
+1. If out of `bottom border` (row >= m) then row = m - 1; col += 2; change walk direction.
+2. if out of `right border` (col >= n) then col = n - 1; row += 2; change walk direction.
+3. if out of `top border` (row < 0) then row = 0; change walk direction.
+4. if out of `left border` (col < 0) then col = 0; change walk direction.
+5. Otherwise, just go along with the current direction.
+
+Time complexity: O(m * n), m = number of rows, n = number of columns.
+
+Space complexity: O(1).
+
+* **注意**：**row>=m和col>=n的优先级要比row<0和col<0的优先级高，且row和col超出上界时，行和列坐标都要更新**。代码如下：
+```
+    public int[] findDiagonalOrder(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) return new int[0];
+        int m = matrix.length, n = matrix[0].length;
+        
+        int[] result = new int[m * n];
+        int row = 0, col = 0, d = 0;
+        int[][] dirs = {{-1, 1}, {1, -1}}; //方向移动数组，斜向移动
+        
+        for (int i = 0; i < m * n; i++) {
+            result[i] = matrix[row][col];
+            row += dirs[d][0];
+            col += dirs[d][1];
+            
+            //注意row>=m和col>=n的优先级要比row<0和col<0的优先级高
+            //row和col超出上界时，行和列坐标都要更新
+            if (row >= m) { row = m - 1; col += 2; d = 1 - d;}  
+            if (col >= n) { col = n - 1; row += 2; d = 1 - d;}
+            if (row < 0)  { row = 0; d = 1 - d;}
+            if (col < 0)  { col = 0; d = 1 - d;}
+        }
+        
+        return result;
     }
 ```
