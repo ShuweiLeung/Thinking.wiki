@@ -66,7 +66,7 @@ In other words, there are only 6 substring, in which this `A` contribute 1 point
 **Instead of** counting all unique characters and struggling with all possible substrings,
 we can count for every char in S, how many ways to be found as a unique char.
 We count and sum, and it will be out answer.
-
+* 
 **Explanation:**
 
 1. `index[26][2]` record **last two occurrence index** for every upper characters.记录当前字符之前出现的最后两次位置
@@ -78,3 +78,6 @@ We count and sum, and it will be out answer.
         For the second "A": (9-6) * (6-3)"
         For the third "A": (N-9) * (9-6)"
 ```
+
+**8.（395:Hard）（非常非常经典题）Longest Substring with At Least K Repeating Characters**
+* In each step, just find the infrequent elements (show less than k times) as splits since **any of these infrequent elements couldn't be any part of the substring we want**.
