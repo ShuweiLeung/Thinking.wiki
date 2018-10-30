@@ -1043,3 +1043,19 @@ Space complexity: O(1).
         return result;
     }
 ```
+
+**114.（413:Easy）Arithmetic Slices**
+* 请参看如下代码，O(n)时间复杂度
+```
+public int numberOfArithmeticSlices(int[] A) {
+    int curr = 0, sum = 0;  //sum是结果集，curr是以当前数字为尾的符合条件的slice数量
+    for (int i=2; i<A.length; i++)
+        if (A[i]-A[i-1] == A[i-1]-A[i-2]) {
+            curr += 1; //之所以在增加sum前先使curr加1，是因为对于[1,2,3]，当第四个数字是4时，有[2,3,4]，同时将4拼接到之前的三个序列上得到[1,2,3,4]，这加的1代表将4拼接到之前最长序列的slice
+            sum += curr;
+        } else {
+            curr = 0;
+        }
+    return sum;
+}
+```
