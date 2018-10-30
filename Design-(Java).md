@@ -30,3 +30,53 @@ row2: val = 1, keys = {"D"}
 
 * 当我们搞懂了inc和dec的实现方法，那么getMaxKey()和getMinKey()简直就是福利啊，不要太简单啊，直接返回首层和尾层的key值即可。**在自己的Java实现版本中，maxKey和minKey都是随着increase key和decrease key函数进行更新的。在每次increase或decrease key之后，都要检查maxKey,minKey,max,min值是否需要更新，并且删除一些空行**。
 
+**3.（622:Medium）（非常非常经典题）Design Circular Queue**
+```
+class MyCircularQueue {
+    final int[] a;
+    int front, rear = -1, len = 0;
+    /** Initialize your data structure here. Set the size of the queue to be k. */
+    public MyCircularQueue(int k) {
+        a = new int[k];
+    }
+    
+    /** Insert an element into the circular queue. Return true if the operation is successful. */
+    public boolean enQueue(int value) {
+        if (!isFull()) {
+            rear = (rear + 1) % a.length;
+            a[rear] = value;
+            len++;
+            return true;
+        } else return false;
+    }
+    
+    /** Delete an element from the circular queue. Return true if the operation is successful. */
+    public boolean deQueue() {
+        if (!isEmpty()) {
+            front = (front + 1) % a.length;
+            len--;
+            return true;
+        } else return false;
+    }
+    
+    /** Get the front item from the queue. */
+    public int Front() {
+        return isEmpty() ? -1 : a[front];
+    }
+    
+    /** Get the last item from the queue. */
+    public int Rear() {
+        return isEmpty() ? -1 : a[rear];
+    }
+    
+    /** Checks whether the circular queue is empty or not. */
+    public boolean isEmpty() {
+        return len == 0;
+    }
+    
+    /** Checks whether the circular queue is full or not. */
+    public boolean isFull() {
+        return len == a.length;
+    }
+}
+```
