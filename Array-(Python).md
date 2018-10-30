@@ -1051,11 +1051,39 @@ public int numberOfArithmeticSlices(int[] A) {
     int curr = 0, sum = 0;  //sum是结果集，curr是以当前数字为尾的符合条件的slice数量
     for (int i=2; i<A.length; i++)
         if (A[i]-A[i-1] == A[i-1]-A[i-2]) {
-            curr += 1; //之所以在增加sum前先使curr加1，是因为对于[1,2,3]，当第四个数字是4时，有[2,3,4]，同时将4拼接到之前的三个序列上得到[1,2,3,4]，这加的1代表将4拼接到之前最长序列的slice
+            //if A[i-2], A[i-1], A[i] are arithmetic, then the number of arithmetic slices ending with A[i] (dp[i])
+            // equals to:
+            //      the number of arithmetic slices ending with A[i-1] (dp[i-1], all these arithmetic slices appending A[i] are also arithmetic)
+            //      +
+            //      A[i-2], A[i-1], A[i] (a brand new arithmetic slice)
+            // it is how dp[i] = dp[i-1] + 1 comes
+            curr += 1; 
             sum += curr;
         } else {
             curr = 0;
         }
     return sum;
 }
+```
+* DP思路：
+```
+    int numberOfArithmeticSlices(vector<int>& A) {
+        int n = A.size();
+        if (n < 3) return 0;
+        vector<int> dp(n, 0); // dp[i] means the number of arithmetic slices ending with A[i]
+        if (A[2]-A[1] == A[1]-A[0]) dp[2] = 1; // if the first three numbers are arithmetic or not
+        int result = dp[2];
+        for (int i = 3; i < n; ++i) {
+            // if A[i-2], A[i-1], A[i] are arithmetic, then the number of arithmetic slices ending with A[i] (dp[i])
+            // equals to:
+            //      the number of arithmetic slices ending with A[i-1] (dp[i-1], all these arithmetic slices appending A[i] are also arithmetic)
+            //      +
+            //      A[i-2], A[i-1], A[i] (a brand new arithmetic slice)
+            // it is how dp[i] = dp[i-1] + 1 comes
+            if (A[i]-A[i-1] == A[i-1]-A[i-2]) 
+                dp[i] = dp[i-1] + 1;
+            result += dp[i]; // accumulate all valid slices
+        }
+        return result;
+    }
 ```
