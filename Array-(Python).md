@@ -1044,7 +1044,7 @@ Space complexity: O(1).
     }
 ```
 
-**114.（413:Easy）Arithmetic Slices**
+**114.（413:Medium）（非常非常经典题）Arithmetic Slices**
 * 请参看如下代码，O(n)时间复杂度
 ```
 public int numberOfArithmeticSlices(int[] A) {
