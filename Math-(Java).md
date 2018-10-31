@@ -478,6 +478,23 @@ k = 2; B[0] = A[len-2];
 
 **50.（523:Medium）（非常经典题）Continuous Subarray Sum**
 * 一种非常简单的方法就是**暴力求解**，尝试所有长度大于等于2的序列和。注意：k=0的情况，和nums数组中所有元素均为0的情况。(暴力解法见代码)
+* 该题O(n)的解法是计算累加和，代码如下：
+```
+    public boolean checkSubarraySum(int[] nums, int k) {
+        Map<Integer, Integer> map = new HashMap<Integer, Integer>(){{put(0,-1);}};; //初始化时将余数为1的情况考虑进去，索引初始化为-1。key是余数，value是取到该余数的索引下标
+        int runningSum = 0; //累加和，但每次和大于k后都要对k取余
+        for (int i=0;i<nums.length;i++) {
+            runningSum += nums[i];
+            if (k != 0) runningSum %= k; //注意是将runningSum对k取余，因为题目要求的是k的倍数
+            Integer prev = map.get(runningSum); //查看之前是否有相同的余数，有的话取出之前的index索引
+            if (prev != null) {
+                if (i - prev > 1) return true;
+            }
+            else map.put(runningSum, i); //存入余数和取到该余数的索引
+        }
+        return false;
+    }
+```
 
 `该题还有更高效的解法，貌似是hashtable，下次复习时参看discuss`
 
