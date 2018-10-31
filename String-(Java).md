@@ -316,6 +316,31 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 * 数字字符可以通过`'c'-'0'`转化为对应整数值。**相乘的结果可以保存在char[]数组中**，存取以及修改非常简单，StringBuilder容器不能修改单个字符的值，除非用字符串修改对应位置的字符串，很复杂。
 * **注意**：当一个非零因子与零因子相乘时，结果只能返回“0”，而不是“000....”。
 * **更快捷高效的方法请参考该链接**：[中文博客解法](http://www.cnblogs.com/TenosDoIt/p/3735309.html)
+* 请参见下面高效的解法，注意到，两数相乘最大的位数为m+n，其中m、n是两数的长度。那么当i位和j位相乘时，只会影响到最终结果i+j位和i+j+1位的值，如下图所示，因此我们可以非常高效的进行字符串的计算：
+
+![](https://drscdn.500px.org/photo/130178585/m%3D2048/300d71f784f679d5e70fadda8ad7d68f)
+
+```
+public String multiply(String num1, String num2) {
+    int m = num1.length(), n = num2.length();
+    int[] pos = new int[m + n];
+   
+    for(int i = m - 1; i >= 0; i--) { //当前进行第i位于第j位的运算
+        for(int j = n - 1; j >= 0; j--) {
+            int mul = (num1.charAt(i) - '0') * (num2.charAt(j) - '0'); 
+            int p1 = i + j, p2 = i + j + 1;  //该次计算只会影响最终结果的p1位和p2位
+            int sum = mul + pos[p2];
+
+            pos[p1] += sum / 10;
+            pos[p2] = (sum) % 10;
+        }
+    }  
+    
+    StringBuilder sb = new StringBuilder();
+    for(int p : pos) if(!(sb.length() == 0 && p == 0)) sb.append(p); //if条件语句用于去除前导0
+    return sb.length() == 0 ? "0" : sb.toString();
+}
+```
 
 `上面自己的思路是正确的，但可能是数据结构使用并不恰当只beat 13%，下次复习时应参考discuss看看更高效的实现方法，且乘法除了上面的思路应还有更快的计算方式`
 
