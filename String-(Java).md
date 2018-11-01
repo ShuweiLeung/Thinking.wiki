@@ -383,6 +383,22 @@ public String multiply(String num1, String num2) {
 
 **50.（3:Medium）Longest Substring Without Repeating Characters**
 * 该题一种解决思路如下：为了保证字符元素不重复，一定要设置一个set集合存储当前扫描的目标串字符，然后设置一个StringBuilder容器存储当前扫描的目标串，那么**扫描的策略**是：**若当前扫描的字符出现重复时**，如："zxcabca"，我们在StringBuilder容器和set集合中删去从当前扫描串起始位置到扫描指针i所指的字符第一次出现的位置中间所有的字符，删除后的串为"bca"，然后重新开始添加后续的扫描字符；**若当前扫描的字符没有出现重复时**，如已扫描"abcd"，下一个待扫描字符是'e'，那我们将新字符添加进StringBuilder容器和set集合中，并更新最大长度变量maxLen，最后扫描结束返回该值即可。
+* the basic idea is, keep a **hashmap which stores the characters in string as keys and their positions as values**, and keep two pointers which define the max substring. move the right pointer to scan through the string , and meanwhile update the hashmap. **If the character is already in the hashmap, then move the left pointer to the right of the same character last found**. Note that the two pointers can only move forward.代码如下：
+```
+    public int lengthOfLongestSubstring(String s) {
+        if (s.length()==0) return 0;
+        HashMap<Character, Integer> map = new HashMap<Character, Integer>();
+        int max=0;
+        for (int i=0, j=0; i<s.length(); ++i){
+            if (map.containsKey(s.charAt(i))){
+                j = Math.max(j,map.get(s.charAt(i))+1); //该行max函数是该方法的关键
+            }
+            map.put(s.charAt(i),i);
+            max = Math.max(max,i-j+1);
+        }
+        return max;
+    }
+```
 
 `上面的思路未参考discuss，只beat 22%，下次复习时再研究学习更高效的解法`
 
