@@ -578,3 +578,21 @@ if left depth < right depth,
 there are deepest nodes only in the right subtree,
 return pair (right.depth + 1, right subtree)
 ```
+
+**62.（285:Medium）（非常经典题）Inorder Successor in BST**
+* 宗旨：可以这样理解，**中序遍历，p的后继值一定都比p大，那么当root值已经大于p，就要缩小root值，找最接近p的node，所以root要遍历左子树；当root的值比p的值小，此时root不可能是p的后继，此时应该增大root的值直到恰好大于p**。代码如下：
+```
+    public TreeNode inorderSuccessor(TreeNode root, TreeNode p) {
+        TreeNode succ = null;
+        while (root != null) {
+            //可以这样理解，中序遍历，p的后继值一定都比p大，那么当root值已经大于p，就要缩小root值，找最接近p的node，所以root要遍历左子树；当root的值比p的值小，此时root不可能是p的后继，此时应该增大root的值直到恰好大于p
+            if (p.val < root.val) {   //当p在root的左子树上时，才记录succ，因为当前的root可能就是p的successor
+                succ = root;
+                root = root.left;
+            }
+            else
+                root = root.right;  //如果p在root的右子树上时，我们不记录succ，因为肯定存在比p还大的元素，或者是null
+        }
+        return succ;
+    }
+```
