@@ -301,6 +301,30 @@ first introducebest strategyto guess:
 * **注意**：将上图中dict的判断和递归函数交换一下顺序可以减少递归深度，提高效率
 * 具体细节**参考"代码实现"及"参考链接教程"**。
 * **参考链接**：[TOP-DOWN递归DP方法](http://zxi.mytechroad.com/blog/leetcode/leetcode-139-word-break/)
+* 该题用Bottom-up方法的DP求解非常简单，参看下面的代码：
+```
+public boolean wordBreak(String s, Set<String> dict) {
+      if (s == null || s.length() == 0) return false;
+
+      int n = s.length();
+
+      // dp[i] represents whether s[0...i] can be formed by dict
+      boolean[] dp = new boolean[n];
+
+      for (int i = 0; i < n; i++) {
+        for (int j = 0; j <= i; j++) {
+          String sub = s.substring(j, i + 1);
+
+          if (dict.contains(sub) && (j == 0 || dp[j - 1])) {
+            dp[i] = true;
+            break;
+          }
+        }
+      }
+
+      return dp[n - 1];
+}
+```
 
 ## 提醒
 ### DP问题是有自上而下递归求解的，所以遇到动态规划问题，不要只局限于bottom-up，只能从底层开始求解。有时，top-down带备忘机制的递归DP求解方法更简单，更易被理解。
