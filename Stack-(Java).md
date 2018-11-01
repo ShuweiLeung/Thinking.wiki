@@ -37,6 +37,32 @@
 **9.（394:Medium）（非常经典题）Decode String**
 * 该题其实就是字符串String类型的题目，之前总结过：**这种"字符串中带括号"的解析问题，需要使用"递归"或者"堆栈"来解决，每遇到内层的一个括号，向下递归一次或压栈一次，当内层括号处理结束后，向上层返回递归结果或者出栈**。个人感觉这种题使用递归应该较简单，但因为此题被标注为Stack题，所以我在这里使用堆栈尝试解决了一下。中心思想和总结的一样，具体实现参看代码及备注。
 * **注意**：只要出现'['']'左右括号，括号前的数字一定是大于1的
+* 该题感觉用Stack实现的话代码还是比较冗余，用**DFS**实现代码看起来非常简洁。思路是，**我们把一个中括号中的所有内容看做一个整体，一次递归函数返回一对中括号中解码后的字符串。给定的编码字符串实际上只有四种字符，数字，字母，左中括号，和右中括号。那么我们开始用一个变量i从0开始遍历到字符串的末尾，由于左中括号都是跟在数字后面，所以我们首先遇到的字符只能是数字或者字母，如果是字母，我们直接存入结果中，如果是数字，我们循环读入所有的数字，并正确转换，那么下一位非数字的字符一定是左中括号，我们指针右移跳过左中括号，对之后的内容调用递归函数求解，注意我们循环的停止条件是遍历到末尾和遇到右中括号，由于递归调用的函数返回了子中括号里解码后的字符串，而我们之前把次数也已经求出来了，那么循环添加到结果中即可**。
+```
+    //DFS
+    private int pos = 0;
+    public String decodeString(String s) {
+        StringBuilder sb = new StringBuilder();
+        String num = "";
+        for (int i = pos; i < s.length(); i++) {
+            if (s.charAt(i) != '[' && s.charAt(i) != ']' && !Character.isDigit(s.charAt(i))) {
+                sb.append(s.charAt(i));
+            } else if (Character.isDigit(s.charAt(i))) {
+                num += s.charAt(i);
+            } else if (s.charAt(i) == '[') {
+                pos = i + 1;
+                String next = decodeString(s);
+                for (int n = Integer.valueOf(num); n > 0; n--) sb.append(next);
+                num = "";
+                i = pos;
+            } else if (s.charAt(i) == ']') {
+                pos = i;
+                return sb.toString();
+            }
+        }
+        return sb.toString();
+    }
+``
 
 `该题自己的堆栈实现方法可能有些细节（压栈时条件）处理的逻辑不是很清晰，下次复习时可以参看discuss中的解法`
 
