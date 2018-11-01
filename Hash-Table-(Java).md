@@ -240,6 +240,18 @@ public int leastBricks(List<List<Integer>> wall) {
 **35.（138:Medium）（非常非常经典题）Copy List with Random Pointer**
 * 该题一开始想把它看成一棵树，**根据dfs来进行深度拷贝**，但是，**每个节点的random指针还可能回指到自己的父节点或者祖先节点**，因此逻辑非常混乱，**递归结束条件不好判断，栈溢出**。
 * 一种**非常直观的方法**是，用Map存储链表中的结点，key是原结点，value是根据key的结点建立的新结点。**两次遍历链表**，第一次沿next指针方向建立标签label值与key节点相等的新节点，第二次同样根据next指针方向，建立value新节点的next和random指向。（beat 49%）
+* **如果要求O(1)空间复杂度，我们就不能采取上面的HashMap来进行存储结点，应采取如下的方式**：
+```
+如图分三步：
+
+1. 插入拷贝节点
+
+2. 复制random指针
+
+3.分解至两个独立列表 
+```
+
+![](http://lh3.ggpht.com/-eCBS821-49k/UomwmRJQxUI/AAAAAAAAHsU/Q3tRDNi5Q14/image_thumb%25255B4%25255D.png?imgmax=800)
 
 `该题还可以简化上述的空间复杂度，可以参看discuss中最高票答案，下次复习时再学习研究`
 
