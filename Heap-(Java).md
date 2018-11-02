@@ -161,3 +161,29 @@ It is a **direct graph**.
 * 非常难的题目，参考视频教程：[花花两种方法讲解](http://zxi.mytechroad.com/blog/?s=818.+Race+Car)
 
 `该题可以用DP或Binary Search来求解，因为题目较难，讲解视频时间较长，第一次做时没看，下次复习时参考花花视频学习研究`
+
+**15.（703:Easy）Kth Largest Element in a Stream**
+* 用**PriorityQueue**即可，看下面的代码：
+```
+class KthLargest {
+    final PriorityQueue<Integer> q;
+    final int k;
+
+    public KthLargest(int k, int[] a) {
+        this.k = k;
+        q = new PriorityQueue<>(k);
+        for (int n : a)
+            add(n);
+    }
+
+    public int add(int n) {
+        if (q.size() < k)
+            q.offer(n);
+        else if (q.peek() < n) {
+            q.poll();
+            q.offer(n);
+        }
+        return q.peek();
+    }
+}
+```
