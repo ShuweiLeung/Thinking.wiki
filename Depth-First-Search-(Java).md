@@ -29,6 +29,7 @@
 
 **7.（200:Medium）（非常经典题）Number of Islands**
 * 该题与第5题（547）思路有些相似，我们在这里使用**DFS（union-find、BFS也可以）**，对于已经标记过的'1'结点标记为'*'，然后试探其上下左右四个方向是否还有'1'结点，有的话即进行更深层次的搜索，相当于扩大当前land的面积。当与某一个'1'结点相邻的所有land都被探索完后，递归搜索函数会返回到最上层，那么当下一次再遇到一个'1'结点，就是另外一个land，要将总land数变量num加1。（beat 98.75%）
+* **Union-Find解法，有时对于follow up也需要参考**：[Union Find解法](https://leetcode.com/problems/number-of-islands/discuss/56354/1D-Union-Find-Java-solution-easily-generalized-to-other-problems)
 
 `该题还可以使用union-find、bfs，下次复习时再研究其他两种解法`
 
