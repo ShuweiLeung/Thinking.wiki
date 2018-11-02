@@ -330,3 +330,7 @@ Iterate middle cuts and then find left cuts which divides the first half into tw
 * Initially, I had not read the Hint in the question and came up with an O(n) solution. After reading the extremely helpful hint; a much easier approach became apparent. The key observation is that in order to win Tic-Tac-Toe you must have the entire row or column. Thus, we don't need to keep track of an entire n^2 board. We only need to keep a count for each row and column. If at any time a row or column matches the size of the board then that player has won.
 * To keep track of which player, I add one for Player1 and -1 for Player2. There are two additional variables to keep track of the count of the diagonals. Each time a player places a piece we just need to check the count of that row, column, diagonal and anti-diagonal.
 * 简单来说，**我们假设player1的mark会在对应方向加1，player2的mark会在对应方向减1，那么只要某行、某列、对角线、反对角线上的绝对值之和与n相等，那么最后下棋的player就会获胜**。我们注意到题目条件中，**place是有效的，它只会放在空的block里，所以不用考虑两个player放置mark重叠的情况**。
+
+**32.（272:Hard）（非常经典题）Closest Binary Search Tree Value II**
+* **BST中序遍历的性质，数组元素从小到大排序，所以以inorder traversal遍历后的结果中，第一个元素一定是偏离target最远的元素**。如果某一时刻，**当前root的value值减去target的差异大于当前结果集中第一个元素的差异，之后就没必要遍历了，因为根据inorder遍历元素升序的关系，后面遍历到的结果会偏离target更远**。
+* 直接在中序遍历的过程中完成比较，当遍历到一个节点时，如果此时结果数组不到k个，我们直接将此节点值加入res中，如果该节点值和目标值的差值的绝对值小于res的首元素和目标值差值的绝对值，说明当前值更靠近目标值，则将首元素删除，末尾加上当前节点值，反之的话说明当前值比res中所有的值都更偏离目标值，由于中序遍历的特性，之后的值会更加的偏离，所以此时直接返回最终结果即可。
