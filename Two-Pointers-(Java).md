@@ -107,3 +107,6 @@ We count and sum, and it will be out answer.
         return result;
     }
 ```
+
+**9.（904:Medium）（非常经典题）Fruit Into Baskets**
+* 该题应该算作比较典型的**滑动窗口问题**（**双指针**），我们用一个变量`types`记录当前窗口内的fruit种类，当fruit种类达到两个时，我们就右移左边界，删除左边界指向的fruit直到当前篮子里只有一种水果，然后我们再将新水果加入篮子中，每次循环都需要更新`res`变量。具体思路可以参看代码实现
