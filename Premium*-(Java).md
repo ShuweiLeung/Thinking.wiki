@@ -334,3 +334,6 @@ Iterate middle cuts and then find left cuts which divides the first half into tw
 **32.（272:Hard）（非常经典题）Closest Binary Search Tree Value II**
 * **BST中序遍历的性质，数组元素从小到大排序，所以以inorder traversal遍历后的结果中，第一个元素一定是偏离target最远的元素**。如果某一时刻，**当前root的value值减去target的差异大于当前结果集中第一个元素的差异，之后就没必要遍历了，因为根据inorder遍历元素升序的关系，后面遍历到的结果会偏离target更远**。
 * 直接在中序遍历的过程中完成比较，当遍历到一个节点时，如果此时结果数组不到k个，我们直接将此节点值加入res中，如果该节点值和目标值的差值的绝对值小于res的首元素和目标值差值的绝对值，说明当前值更靠近目标值，则将首元素删除，末尾加上当前节点值，反之的话说明当前值比res中所有的值都更偏离目标值，由于中序遍历的特性，之后的值会更加的偏离，所以此时直接返回最终结果即可。
+
+**33.（562:Hard）（非常经典题）Longest Line of Consecutive One in Matrix**
+* 该题的discuss解法中用了三维的DP，但第三维的个数是固定的4个，代表四个方向的最多连续1的个数，其实我们可以将其简化为二维DP，只不过需要四个二维DP数组来分别代表四个方向上连续1的个数。
