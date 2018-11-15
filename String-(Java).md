@@ -823,3 +823,5 @@ Output put should be dp[s.len][p.len], referring to the whole s matches the whol
 
 `下次复习时再研究学习`
 
+**78.（833:Medium）（非常经典题）Find And Replace in String**
+* 该题需要用到一个小技巧：如果我们从前向后replace字符串，那么之后的字符下标索引会被改变，所以我们**将索引index降序排列，那么先处理靠后位置的字符串并不会影响之前下标的索引**。
