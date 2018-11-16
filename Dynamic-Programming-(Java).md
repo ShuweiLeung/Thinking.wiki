@@ -698,3 +698,8 @@ public int wordsTyping(String[] sentence, int rows, int cols) {
 ```
 
 `该题还能用动态规划的思路，下次复习时研究`
+
+**55.（750:Medium）（经典题）Number Of Corner Rectangles**
+* fix two rows (or two columns) first, then check column by column to find "1" on both rows. Say you find n pairs, then just pick any 2 of those to form an axis-aligned rectangle (calculating how many in total is just high school math, hint: combination).**固定两行，按列扫描，然后任选其中两个pairs组成矩形**
+
+`该题还能用动态规划的思路，下次复习时研究`
