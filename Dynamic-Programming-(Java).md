@@ -696,3 +696,5 @@ public int wordsTyping(String[] sentence, int rows, int cols) {
     return start / s.length();
 }
 ```
+
+`该题还能用动态规划的思路，下次复习时研究`
