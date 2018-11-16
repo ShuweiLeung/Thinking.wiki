@@ -679,20 +679,20 @@ so by deducting the first line from the second line, we have
 **54.（418:Medium）（非常经典题）Sentence Screen Fitting**
 * 该题用join函数用空格将sentence中word进行拼接，并在末尾也加上一个空格。使用一个变量start，代表新的一行第一个字符的起始位置，通过start%joinedSentence来定位当前行的结束位置，start/joinedSentence表示能展现几个完整的句子。
 ```
-    public int wordsTyping(String[] sentence, int rows, int cols) {
-        String s = String.join(" ", sentence) + " "; //sentence=["a","bc","d"]，拼接为"a bc d "
-        int start = 0, l = s.length();
-        for (int i = 0; i < rows; i++) {
-            start += cols;
-            if (s.charAt(start % l) == ' ') {
-                start++;  //当我们进行切割时，切割点刚好为' '时，可以将start加1，因为不同行的首尾相连的两个单词不必用' '分开 
-            } else {
-                while (start > 0 && s.charAt((start-1) % l) != ' ') { //当start-1指向的字符不是' '时，持续将start减小
-                    start--;
-                }
+public int wordsTyping(String[] sentence, int rows, int cols) {
+    String s = String.join(" ", sentence) + " "; //sentence=["a","bc","d"]，拼接为"a bc d "
+    int start = 0, l = s.length();
+    for (int i = 0; i < rows; i++) {
+        start += cols;
+        if (s.charAt(start % l) == ' ') {
+            start++;  //当我们进行切割时，切割点刚好为' '时，可以将start加1，因为不同行的首尾相连的两个单词不必用' '分开 
+        } else {
+            while (start > 0 && s.charAt((start-1) % l) != ' ') { //当start-1指向的字符不是' '时，持续将start减小
+                start--;
             }
         }
-        
-        return start / s.length();
     }
+        
+    return start / s.length();
+}
 ```
