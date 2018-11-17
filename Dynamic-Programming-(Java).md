@@ -703,3 +703,22 @@ public int wordsTyping(String[] sentence, int rows, int cols) {
 * fix two rows (or two columns) first, then check column by column to find "1" on both rows. Say you find n pairs, then just pick any 2 of those to form an axis-aligned rectangle (calculating how many in total is just high school math, hint: combination).**固定两行，按列扫描，然后任选其中两个pairs组成矩形**
 
 `该题还能用动态规划的思路，下次复习时研究`
+
+**56.（920:Hard）（非常经典题）Number of Music Playlists**
+* 该题使用DFS，递推公式为`F(N,L,K) = F(N - 1, L - 1, K) * N + F(N, L - 1, K) * (N - K)`，其中：
+
+`F(N - 1, L - 1, K)`：If only N - 1 in the L - 1 first songs. We need to put the rest one at the end of music list. Any song can be this last song, so there are N possible combinations.
+
+`F(N, L - 1, K)`：If already N in the L - 1 first songs. We can put any song at the end of music list,
+but it should be different from K last song. We have N - K choices.
+
+Time Complexity: `O((L-K)(N-K))`
+
+* 该递推公式将题目分为两种情况。第一种情况：前N-1首歌曲凑成L-1个听过的歌单，第N首歌曲可以加到任意一个歌单的最后。第二种情况：前N首歌曲凑成N-1个听过的歌单，因为总共要听L个歌曲，所以需保证添加的第L首歌曲在最后的[L-K,L-1]的范围内，不能与第L首歌曲重复。
+* **对于base case的理解**：
+
+If N == L, every song is played at least once, then the result equals to the number of permutation of N music.
+
+If N == K + 1, then we need to repeat the N first music, still the result equals to the number of permutation of N music.
+
+the same songs must be K = N-1 songs apart, so the first N songs among L songs must be a permutation of N, so it's N!(N的阶乘). Since the same songs must be at least K = N-1 songs apart again, the next N songs must repeat exact orders of the first N songs, ... In other words, the first N songs determine the whole list. Hope this helps.
