@@ -705,7 +705,7 @@ public int wordsTyping(String[] sentence, int rows, int cols) {
 `该题还能用动态规划的思路，下次复习时研究`
 
 **56.（920:Hard）（非常经典题）Number of Music Playlists**
-* 该题使用DFS，递推公式为`F(N,L,K) = F(N - 1, L - 1, K) * N + F(N, L - 1, K) * (N - K)`，其中：
+* 该题使用**DFS**，递推公式为`F(N,L,K) = F(N - 1, L - 1, K) * N + F(N, L - 1, K) * (N - K)`，其中：
 
 `F(N - 1, L - 1, K)`：If only N - 1 in the L - 1 first songs. We need to put the rest one at the end of music list. Any song can be this last song, so there are N possible combinations.
 
