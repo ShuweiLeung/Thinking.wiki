@@ -806,7 +806,16 @@ public int maxProfit(int[] prices) {
 >        if matrix[i][j]=='1', height(i,j) = height(i-1,j) + 1;
 >        if matrix[i][j]=='0', height(i,j) = 0;
 
-参考链接:[求最大矩形：DP思路“中文”说明](https://blog.csdn.net/maxiaotiaoti/article/details/62230381)
+---------------------------------------------------------------------------------------------
+
+* **另一种思路（容易理解记忆）**：This question is similar as Leetcode 84. Largest Rectangle in Histogram(**单调栈**)
+
+You can maintain a row length of Integer array H recorded its height of '1's, and scan and update row by row to find out the largest rectangle of each row.
+
+For each row, if `matrix[row][i] == '1'`. `H[i] +=1`, or reset the `H[i]` to zero.
+and accroding the algorithm of "Largest Rectangle in Histogram", to update the maximum area.
+
+**参考链接**:[求最大矩形：DP思路“中文”说明](https://blog.csdn.net/maxiaotiaoti/article/details/62230381)
         [DP思路“英文”说明](https://leetcode.com/problems/maximal-rectangle/discuss/29054/Share-my-DP-solution)
 
 **104.（57:Hard）（经典题）Insert Interval**
