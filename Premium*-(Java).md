@@ -337,3 +337,41 @@ Iterate middle cuts and then find left cuts which divides the first half into tw
 
 **33.（562:Hard）（非常经典题）Longest Line of Consecutive One in Matrix**
 * 该题的discuss解法中用了三维的DP，但第三维的个数是固定的4个，代表四个方向的最多连续1的个数，其实我们可以将其简化为二维DP，只不过需要四个二维DP数组来分别代表四个方向上连续1的个数。
+
+**34.（431:Hard）（非常非常经典题）Encode N-ary Tree to Binary Tree**
+* 直接参看代码及注释
+```
+class Codec {
+    // Encodes an n-ary tree to a binary tree.
+    // Encode的时候，对于一个当前的根节点，转换后二叉树的左子树是原来N叉树的孩子结点，右子树是原来N叉树的兄弟结点
+    public TreeNode encode(Node root) {
+        if (root == null) {
+            return null;
+        }
+        TreeNode result = new TreeNode(root.val);
+        if (root.children.size() > 0) {
+            result.left = encode(root.children.get(0));
+        }
+        TreeNode cur = result.left;
+        for (int i = 1; i < root.children.size(); i++) {
+            cur.right = encode(root.children.get(i));
+            cur = cur.right;
+        }
+        return result;
+    }
+
+    // Decodes your binary tree to an n-ary tree.
+    public Node decode(TreeNode root) {
+        if (root == null) {
+            return null;
+        }
+        Node result = new Node(root.val, new LinkedList<>());
+        TreeNode cur = root.left;
+        while (cur != null) {
+            result.children.add(decode(cur)); //添加的是cur及其子树结点
+            cur = cur.right;
+        }
+        return result;
+    }
+}
+```
