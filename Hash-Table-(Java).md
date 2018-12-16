@@ -265,3 +265,6 @@ public int leastBricks(List<List<Integer>> wall) {
 * 自我感觉这道题的方法就是**暴力破解**，因为使用DFS尝试了所有的数字。但却beat 87%，具体实现思路细节看代码及注释。
 
 **参考链接**：[中文视频讲解](https://www.youtube.com/watch?v=qKk--WUQKMQ)
+
+**38.（734:Easy）Sentence Similarity**
+* 该题建立一个同义词映射关系的map即可，但需要注意，**可能同一个单词会对多个不同的单词是similar pairs，所以map的key是String，value则是set，存储key的所有同义词**。
