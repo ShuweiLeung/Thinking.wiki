@@ -268,3 +268,6 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **38.（734:Easy）Sentence Similarity**
 * 该题建立一个同义词映射关系的map即可，但需要注意，**可能同一个单词会对多个不同的单词是similar pairs，所以map的key是String，value则是set，存储key的所有同义词**。
+
+**39.（760:Easy）Find Anagram Mappings**
+* 用一个map存储B中元素出现的位置即可，且可以通过map的数据结构快速判断某单词是否在B中出现过
