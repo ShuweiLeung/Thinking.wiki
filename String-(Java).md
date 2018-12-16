@@ -828,3 +828,6 @@ Output put should be dp[s.len][p.len], referring to the whole s matches the whol
 
 **79.（929:Easy）Unique Email Addresses**
 * 用String的split()函数以符号'@'作切分，来处理local name和domain name
+
+**80.（482:Easy）License Key Formatting**
+* 首先遍历一遍输入字符串，将'-'删去且将其转换为大写字符。然后判断第一个group的字符数是否少于K，若小于的话需要注意特殊处理。
