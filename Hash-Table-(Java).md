@@ -271,3 +271,6 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **39.（760:Easy）Find Anagram Mappings**
 * 用一个map存储B中元素出现的位置即可，且可以通过map的数据结构快速判断某单词是否在B中出现过
+
+**40.（939:Medium）（经典题）Minimum Area Rectangle**
+* 该题**用一个map存储坐标信息，key是行位置，value是该行的坐标点列位置**。然后**用两个for循环解决该题，思路是寻找一个矩形的对角坐标，然后进而判断另外两个矩形的顶点是否存在**。
