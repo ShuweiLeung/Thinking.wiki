@@ -1097,3 +1097,19 @@ public int numberOfArithmeticSlices(int[] A) {
         return result;
     }
 ```
+
+**115.（849:Easy）Maximize Distance to Closest Person**
+* 只需要记录数组元素为1的下标即可，比较相邻两1值所在的位置，即可得到最大的距离。需要特殊处理第一个1元素，参考代码如下：
+```
+public int maxDistToClosest(int[] seats) {
+    int i, j, res = 0, n = seats.length;
+    for (i = j = 0; j < n; ++j) //i记录了上一个1值的下一个位置，j记录新的1值位置
+        if (seats[j] == 1) {
+            if (i == 0) res = Math.max(res, j - i); 
+            else res = Math.max(res, (j - i + 1) / 2);
+            i = j + 1;
+        }
+    res = Math.max(res, n - i);
+    return res;
+}
+```
