@@ -506,4 +506,28 @@ private Result traverse(TreeNode node) {
 * To use binary search, we need to find the search space defined by low and hi. Find hi by moving hi exponentially. Once hi is found, low is previous hi. Then do binary search.
 
 **40.（320:Medium）（非常经典题）Generalized Abbreviation**
-* The idea is: **for every character, we can keep it or abbreviate it**. **To keep it**, we add it to the current solution(但同时也要把现在已有的count添加到该字符的前边) and carry on backtracking. **To abbreviate it**, we omit it in the current solution, but increment the count, which indicates how many characters have we abbreviated. When we reach the end or need to put a character in the current solution, and count is bigger than zero, we add the number into the solution. 具体可以参看代码及注释
+* The idea is: **for every character, we can keep it or abbreviate it**. **To keep it**, we add it to the current solution(但同时也要把现在已有的count添加到该字符的前边) and carry on backtracking. **To abbreviate it**, we omit it in the current solution, but increment the count, which indicates how many characters have we abbreviated. When we reach the end or need to put a character in the current solution, and count is bigger than zero, we add the number into the solution. 具体可以参看代码及注释。
+
+**41.（333:Medium）（非常经典题）Largest BST Subtree**
+* 思路：先验证以当前结点为根的子树是否是BST，若是则统计树的大小；否则递归判断左右子树是否是BST。代码及注释如下：
+```
+    public int largestBSTSubtree(TreeNode root) {
+        if (root == null) return 0;
+        if (root.left == null && root.right == null) return 1;
+        if (isValid(root, null, null)) return countNode(root); //验证以当前root为根节点的子树是否是BST，是的话则统计结点数
+        return Math.max(largestBSTSubtree(root.left), largestBSTSubtree(root.right));
+    }
+
+    public boolean isValid(TreeNode root, Integer min, Integer max) { //验证以当前结点为根的树是否为BST
+        if (root == null) return true;
+        if (min != null && min >= root.val) return false;
+        if (max != null && max <= root.val) return false;
+        return isValid(root.left, min, root.val) && isValid(root.right, root.val, max);
+    }
+
+    public int countNode(TreeNode root) { //统计以当前结点为根的树的大小
+        if (root == null) return 0;
+        if (root.left == null && root.right == null) return 1;
+        return 1 + countNode(root.left) + countNode(root.right);
+    }
+```
