@@ -375,3 +375,23 @@ class Codec {
     }
 }
 ```
+
+**35.（163:Medium）（经典题）Missing Ranges**
+* 该题主要是一些corner case比较多，且写出concise code有一定难度。下面的代码**注意要将变量设为long类型，防止变量的溢出**。
+```
+public List<String> findMissingRanges(int[] A, int lower, int upper) {
+    List<String> result = new ArrayList<String>();
+    //注意变量的类型都是long，来handle一些corner cases
+    long pre = (long)lower - 1;  
+    for(int i = 0 ; i <= A.length  ; i++){
+        long after = i == A.length ? (long)upper + 1 : (long)A[i]; 
+        if(pre + 2 == after){ //检查是差一个数还是差一个序列
+            result.add(String.valueOf(pre + 1));
+        }else if(pre + 2 < after){
+            result.add(String.valueOf(pre + 1) + "->" + String.valueOf(after - 1));
+        }
+        pre = after;
+    }
+    return result;
+}
+```
