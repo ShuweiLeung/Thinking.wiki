@@ -502,5 +502,8 @@ private Result traverse(TreeNode node) {
 **38.（370:Medium）（非常经典题）Range Addition**
 * 在这题中**没必要每次把区间的每一个值都更新, 只需要更新起点和终点后的一点即可. 也就是说把增加的值放在起点, 终点后的一点减去增加的值, 这样再扫描的时候把之前累加的和作为最终值即可**，例如从index 2到index4的值都要加2，那么`index2=2,index3=0,index4=0,index5=-2`，这样从左往右在做累加和的时候，从index2到index4均+2，到index5时加2-2=0，保证了增加的范围只有2至4。
 
-**39.（702:Medium）（经典题）Search in a Sorted Array of Unknown Size**
+**39.（702:Medium）（非常经典题）Search in a Sorted Array of Unknown Size**
 * To use binary search, we need to find the search space defined by low and hi. Find hi by moving hi exponentially. Once hi is found, low is previous hi. Then do binary search.
+
+**40.（320:Medium）（非常经典题）Generalized Abbreviation**
+* The idea is: **for every character, we can keep it or abbreviate it**. **To keep it**, we add it to the current solution(但同时也要把现在已有的count添加到该字符的前边) and carry on backtracking. **To abbreviate it**, we omit it in the current solution, but increment the count, which indicates how many characters have we abbreviated. When we reach the end or need to put a character in the current solution, and count is bigger than zero, we add the number into the solution. 具体可以参看代码及注释
