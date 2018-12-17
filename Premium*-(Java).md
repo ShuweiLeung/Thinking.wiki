@@ -531,3 +531,6 @@ private Result traverse(TreeNode node) {
         return 1 + countNode(root.left) + countNode(root.right);
     }
 ```
+
+**42.（298:Medium）（非常经典题）Binary Tree Longest Consecutive Sequence**
+* 该题采用**后序遍历**进行**递归求解**，自底向上进行处理，取左右子树路径中较长的一条进行返回，在每一层都需要跟新res结果变量。具体可以参看代码实现
