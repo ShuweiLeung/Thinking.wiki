@@ -498,3 +498,6 @@ private Result traverse(TreeNode node) {
     return curr;
 }
 ```
+
+**38.（370:Medium）（非常经典题）Range Addition**
+* 在这题中**没必要每次把区间的每一个值都更新, 只需要更新起点和终点后的一点即可. 也就是说把增加的值放在起点, 终点后的一点减去增加的值, 这样再扫描的时候把之前累加的和作为最终值即可**，例如从index 2到index4的值都要加2，那么`index2=2,index3=0,index4=0,index5=-2`，这样从左往右在做累加和的时候，从index2到index4均+2，到index5时加2-2=0，保证了增加的范围只有2至4。
