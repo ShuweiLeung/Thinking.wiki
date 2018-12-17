@@ -501,3 +501,6 @@ private Result traverse(TreeNode node) {
 
 **38.（370:Medium）（非常经典题）Range Addition**
 * 在这题中**没必要每次把区间的每一个值都更新, 只需要更新起点和终点后的一点即可. 也就是说把增加的值放在起点, 终点后的一点减去增加的值, 这样再扫描的时候把之前累加的和作为最终值即可**，例如从index 2到index4的值都要加2，那么`index2=2,index3=0,index4=0,index5=-2`，这样从左往右在做累加和的时候，从index2到index4均+2，到index5时加2-2=0，保证了增加的范围只有2至4。
+
+**39.（702:Medium）（经典题）Search in a Sorted Array of Unknown Size**
+* To use binary search, we need to find the search space defined by low and hi. Find hi by moving hi exponentially. Once hi is found, low is previous hi. Then do binary search.
