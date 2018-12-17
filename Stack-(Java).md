@@ -137,3 +137,6 @@ so the result is "acdb"
 2. in step 3, the **beginning index of the search range should be the index of previous determined letter plus one**,end指针可能后移，也可能不后移，比如[0,2]中存在字母比'a'还小，则搜索区域截止的位置不变，只改变搜索的起始位置(该选定字符索引下标加1)
 
 `该题被分为Greedy贪心算法类题目，"贪心"体现的位置可能在于指定搜索区域内找出最小字母，下次复习时与同学讨论请教。此外该题应该还有其他思路，下次复习时再研究学习`
+
+**18.（853:Medium）（非常经典题）Car Fleet**
+* Calculate time needed to arrive the target, sort by the start position. Loop on each car from the end to the beginning since `a car can never pass another car ahead of it, but it can catch up to it, and drive bumper to bumper at the same speed` **越靠近终点的车辆越可能最先到达**. `cur` records the current biggest time (the slowest). If another car needs less or equal time than cur, it can catch up this car. Otherwise it will become the new slowest car, that is new lead of a car fleet **到达时间越长的车辆越可能成为制约后边车辆的fleet**.
