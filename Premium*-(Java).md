@@ -395,3 +395,55 @@ public List<String> findMissingRanges(int[] A, int lower, int upper) {
     return result;
 }
 ```
+
+**36.（776:Medium）（非常经典题）Split BST**
+* 该题要用Backtracking进行求解，**核心思想**是：设立一个长度为2的一维数组，res[0]存储root with values <= V，res[1]存储root with values > V。可以直接参看下边的代码及注释，很详细：
+```
+public TreeNode[] splitBST(TreeNode root, int V) {
+	// res[0]: root with values <= V
+        // res[1]: root with values > V
+
+        if (root == null)
+        {
+            return new TreeNode[]{null, null};
+        }
+
+        if (root.val <= V)
+        {
+            // The cut off is somewhere in the right subtree relative to root
+
+            TreeNode[] res = splitBST(root.right, V);
+
+            // res[0] is the node for all values <= V found in the right sub tree
+            // since it's form the right sub tree, all values must be greater than root
+            // so safe to do the following
+            root.right = res[0];
+
+            // root along with everything in its left subtree are already <= V
+            // so after setting root.right=res[0], now root represents all nodes <= V
+
+            // the node for all values greater than V is still res[1], some node found on the right subtree
+            
+            return new TreeNode[]{root, res[1]};
+        }
+        else //root.val > V
+        {
+            // The cut off is somewhere in the left subtree relative to root
+                           
+            TreeNode[] res = splitBST(root.left, V);
+
+            // res[1] is the node for all values >V found in the left sub tree
+            // since it's from the left sub tree, all values must be less than root
+            // so safe to do the following
+            
+            root.left = res[1];
+            
+            // root along with everything in its right subtree are already >V
+            // so after setting root.left=res[1], now root represents all values >V
+            
+            // the node for all values less than V is still res[0], some node found on the left subtree 
+            
+            return new TreeNode[]{res[0], root};
+        }
+}
+```
