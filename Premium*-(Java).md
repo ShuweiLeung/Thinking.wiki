@@ -447,3 +447,54 @@ public TreeNode[] splitBST(TreeNode root, int V) {
         }
 }
 ```
+
+**37.（549:Medium）（非常经典题）Binary Tree Longest Consecutive Sequence II**
+* 使用Backtracking，思路是要**以每一个当前结点作为基准，来比较左右子树的最长连续递增子序列的长度**，以后序遍历进行traverse
+```
+int max = 0;
+class Result {  //用于统计以当前结点作为参考，记录左右子树的连续递增、连续递减序列长度
+    TreeNode node;
+    int inc;
+    int des;
+}
+    
+public int longestConsecutive(TreeNode root) {
+    traverse(root);
+    return max;
+}
+    
+private Result traverse(TreeNode node) {
+    //使用后序遍历的方法
+    if (node == null) return null;
+    
+    Result left = traverse(node.left);
+    Result right = traverse(node.right);
+        
+    Result curr = new Result();
+    curr.node = node;
+    curr.inc = 1;
+    curr.des = 1;
+        
+    if (left != null) {
+        if (node.val - left.node.val == 1) {
+            curr.inc = Math.max(curr.inc, left.inc + 1);
+        }
+        else if (node.val - left.node.val == -1) {
+            curr.des = Math.max(curr.des, left.des + 1);
+        }
+    }
+        
+    if (right != null) {
+        if (node.val - right.node.val == 1) {
+            curr.inc = Math.max(curr.inc, right.inc + 1);
+        }
+        else if (node.val - right.node.val == -1) {
+            curr.des = Math.max(curr.des, right.des + 1);
+        }
+    }
+        
+    max = Math.max(max, curr.inc + curr.des - 1);  //每一层比较完后都会更新max返回值
+        
+    return curr;
+}
+```
