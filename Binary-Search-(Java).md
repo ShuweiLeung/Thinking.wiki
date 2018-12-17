@@ -101,3 +101,6 @@ idx in [11,14] return 3
 then become LeetCode 35. Search Insert Position
 Time: `O(n)` to init, `O(logn)` for one pick
 Space: `O(n)`
+
+**13.（497:Medium）（经典题）Random Point in Non-overlapping Rectangles**
+* 用一个map保存面积和矩形信息，key是当前为止的矩形总共包括多少个整数坐标点，value是当前遍历的矩形的坐标。我们首先在area面积的基础上随机找到一个矩形，然后再以该矩形的长和宽为基准随机找该矩形的一个坐标。
