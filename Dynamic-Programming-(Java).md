@@ -724,3 +724,32 @@ If N == L, every song is played at least once, then the result equals to the num
 If N == K + 1, then we need to repeat the N first music, still the result equals to the number of permutation of N music.
 
 the same songs must be K = N-1 songs apart, so the first N songs among L songs must be a permutation of N, so it's N!(N的阶乘). Since the same songs must be at least K = N-1 songs apart again, the next N songs must repeat exact orders of the first N songs, ... In other words, the first N songs determine the whole list. Hope this helps.
+
+**57.（363:Hard）（非常经典题）Max Sum of Rectangle No Larger Than K**
+* 先求以(0,0)、(p,q)为顶点的各个矩形面积，然后求该矩形内部小矩形的面积，可直接参看下面的代码，注释非常详细。
+```
+public int maxSumSubmatrix(int[][] matrix, int k) {
+    if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return 0;
+    int m = matrix.length, n = matrix[0].length, res = Integer.MIN_VALUE;
+    int[][] sum = new int[m][n];	//存储以(0,0)、(p,q)为顶点的各个矩形面积
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
+            int t = matrix[i][j];	//求以(0,0)、(i,j)为顶点的矩形面积
+            if (i > 0) t += sum[i - 1][j];
+            if (j > 0) t += sum[i][j - 1];
+            if (i > 0 && j > 0) t -= sum[i - 1][j - 1];	//减去重复的部分
+            sum[i][j] = t;
+            for (int r = 0; r <= i; ++r) {	//求以(0,0)、(i,j)为顶点的矩形内部的子矩形面积
+                for (int c = 0; c <= j; ++c) {
+                    int d = sum[i][j];
+                    if (r > 0) d -= sum[r - 1][j];
+                    if (c > 0) d -= sum[i][c - 1];
+                    if (r > 0 && c > 0) d += sum[r - 1][c - 1];	//加上多减去的部分
+                    if (d <= k) res = Math.max(res, d);	//更新res结果变量
+                }
+            }
+        }
+    }
+    return res;
+}
+```
