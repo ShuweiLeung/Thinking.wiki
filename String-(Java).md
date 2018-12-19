@@ -831,3 +831,7 @@ Output put should be dp[s.len][p.len], referring to the whole s matches the whol
 
 **80.（482:Easy）License Key Formatting**
 * 首先遍历一遍输入字符串，将'-'删去且将其转换为大写字符。然后判断第一个group的字符数是否少于K，若小于的话需要注意特殊处理。
+
+**81.（395:Medium）（非常经典题）Longest Substring with At Least K Repeating Characters**
+* In each step, just find the infrequent elements (show less than k times) as splits since any of these infrequent elements couldn't be any part of the substring we want.
+* 此外以出现频率少于k的字符为分界点，利用backtracking进行求解
