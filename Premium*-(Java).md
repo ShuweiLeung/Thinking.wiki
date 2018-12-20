@@ -535,7 +535,7 @@ private Result traverse(TreeNode node) {
 **42.（298:Medium）（非常经典题）Binary Tree Longest Consecutive Sequence**
 * 该题采用**后序遍历**进行**递归求解**，自底向上进行处理，取左右子树路径中较长的一条进行返回，在每一层都需要跟新res结果变量。具体可以参看代码实现
 
-**43.（256:Easy）（非常经典题）Paint House**
+**43.（256:Easy）（非常非常经典题）Paint House**
 * Dynamic Programming. 在前一个房子已经涂好颜色的基础上计算当前房子，代码如下：
 ```
 public int minCost(int[][] costs) {
@@ -551,3 +551,6 @@ public int minCost(int[][] costs) {
     return Math.min(Math.min(costs[n][0], costs[n][1]), costs[n][2]);
 }
 ```
+
+**44.（265:Easy）（非常非常经典题）Paint House II**
+* 这道题是之前那道Paint House的拓展，那道题只让用红绿蓝三种颜色来粉刷房子，而**这道题让我们用k种颜色，这道题不能用之前那题的解法，会TLE**。这题的**解法的思路**还是用DP，但是在找不同颜色的最小值不是遍历所有不同颜色，而是**用min1和min2来记录之前房子的最小和第二小的花费的颜色，如果当前房子颜色和min1相同，那么我们用min2对应的值计算，反之我们用min1对应的值**，**这种解法实际上也包含了求次小值的方法**，感觉也是一种很棒的解题思路
