@@ -274,3 +274,6 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **40.（939:Medium）（经典题）Minimum Area Rectangle**
 * 该题**用一个map存储坐标信息，key是行位置，value是该行的坐标点列位置**。然后**用两个for循环解决该题，思路是寻找一个矩形的对角坐标，然后进而判断另外两个矩形的顶点是否存在**。
+
+**41.（340:Hard）（经典题）Longest Substring with At Most K Distinct Characters**
+* 该题就是典型的滑动窗口的题，我们可以统计窗口内不同字符的出现频率或者不同字符最后一次出现的位置，当窗口包含新的字符时，若此时distinct characters的数量大于K，则将左窗口右移到第一个distinct的右边1个位置，按此思路一直右滑窗口即可。
