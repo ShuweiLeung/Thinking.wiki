@@ -835,3 +835,24 @@ Output put should be dp[s.len][p.len], referring to the whole s matches the whol
 **81.（395:Medium）（非常经典题）Longest Substring with At Least K Repeating Characters**
 * In each step, just find the infrequent elements (show less than k times) as splits since any of these infrequent elements couldn't be any part of the substring we want.
 * 此外以出现频率少于k的字符为分界点，利用backtracking进行求解
+
+**82.（809:Medium）（非常经典题）Expressive Words**
+* 题目说了一大堆，简单理解就是，**给出一个长字符串S，以及一个words list。Words 里面每个word，可以通过扩展当前的char，来尝试构造S。extend的规则是，S中的char，必须连续出现>=3 才可以extend。问，words里面会有几个word 能够extend到S中**。
+* 需要注意的是，S中可能的字符有的可能只出现了3次，有的可能出现了大于3次，需要分别处理。具体可以参看如下的代码及注释。
+```
+public int expressiveWords(String S, String[] words) {
+    int res = 0;
+    for (String W : words) if (check(S, W)) res++;
+    return res;
+}
+    
+public boolean check(String S, String W) {
+    int n = S.length(), m = W.length(), j = 0;
+    for (int i = 0; i < n; i++)
+        if (j < m && S.charAt(i) == W.charAt(j)) j++; //如果当前j没有到达word 末尾。且 当前word的char == S的char
+        else if (i > 1 && S.charAt(i) == S.charAt(i - 1) && S.charAt(i - 1) == S.charAt(i - 2)); //当前word的char ！= S的当前word char，可能S中当前字符重复出现超过3次
+        else if (0 < i && i < n - 1 && S.charAt(i - 1) == S.charAt(i) && S.charAt(i) == S.charAt(i + 1)); // 当前字符可能出现3次
+        else return false; //当前word的字符与S中对应字符不可能匹配，或者S中当前的字符只出现了两次且与word中字符不匹配
+    return j == m; //看看是不是当前的word也遍历完毕
+}
+```
