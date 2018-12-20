@@ -596,3 +596,62 @@ return pair (right.depth + 1, right subtree)
         return succ;
     }
 ```
+
+**63.（428:Medium）（非常经典题）Serialize and Deserialize N-ary Tree**
+* **Idea**: preorder recursive traversal; add number of children after root val, in order to know when to terminate.
+* **Example**: The example in description is serialized as: "1,3,3,2,5,0,6,0,2,0,4,0"
+* 所以在每次序列化的时候都把结点值和当前结点的孩子数量存入list中，然后递归序列。同样在反序列化的时候，先把结点值和孩子个数读出来，然后递归的建树。参考代码如下：
+```
+// Definition for a Node.
+class Node {
+    public int val;
+    public List<Node> children;
+
+    public Node() {}
+
+    public Node(int _val,List<Node> _children) {
+        val = _val;
+        children = _children;
+    }
+};
+
+// Encodes a tree to a single string.
+public String serialize(Node root) {
+    List<String> list=new LinkedList<>();
+    serializeHelper(root,list);
+    return String.join(",",list);
+}
+    
+private void serializeHelper(Node root, List<String> list){
+    if(root==null){
+        return;
+    }else{
+        list.add(String.valueOf(root.val));
+        list.add(String.valueOf(root.children.size()));
+        for(Node child:root.children){
+            serializeHelper(child,list);
+        }
+    }
+}
+
+// Decodes your encoded data to tree.
+public Node deserialize(String data) {
+    if(data.isEmpty())
+        return null;
+        
+    String[] ss=data.split(",");
+    Queue<String> q=new LinkedList<>(Arrays.asList(ss));
+    return deserializeHelper(q);
+}
+    
+private Node deserializeHelper(Queue<String> q){
+    Node root=new Node();
+    root.val=Integer.parseInt(q.poll());
+    int size=Integer.parseInt(q.poll());
+    root.children=new ArrayList<Node>(size);
+    for(int i=0;i<size;i++){
+        root.children.add(deserializeHelper(q));
+    }
+    return root;
+}
+```
