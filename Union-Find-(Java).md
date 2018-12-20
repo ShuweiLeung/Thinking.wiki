@@ -74,3 +74,58 @@ How are the emails linked in such case?
 * **如果两个石头在同行或者同列，两个石头就是连接的。连在一起的石头，可以组成一个连通图。每一个连通图至少会剩下1个石头。所以我们希望存在一种思路，每个连通图都只剩下1个石头。这样这题就转化成了数岛屿的问题**。所以我们用一个字符串"stone[0]+' ' + stone[1]"来表示一个石头，当两个石头的行index或列index相同时，就将其union。
 
 `上面的实现方法需要嵌套遍历两次stones数组O(n^2)的时间复杂度，比较耗时，discuss里还有其他更高效的方法，可以只需要遍历一次数组O(n)时间复杂度解决问题，但没有看懂，好像用到了补码`
+
+**3.（803:Hard）（非常非常经典题）Bricks Falling When Hit**
+* 该题需要用到连通分量的知识，可以具体参看下面的代码及注释
+```
+int[] dirs = new int[]{0, -1, 0, 1, 0};
+int m;
+int n;
+int[][] g;
+int seq;
+int count;
+	  
+public int[] hitBricks(int[][] grid, int[][] hits) {
+    this.g = grid;
+    this.m = grid.length;
+    this.n = grid[0].length;
+    this.seq = 1;
+	    
+    int[] ans = new int[hits.length];
+	    
+    for (int i = 0; i < hits.length; ++i)
+        ans[i] = hit(hits[i][1], hits[i][0]);   //hit函数返回击落对应celling后掉落砖块的数量
+	    
+    return ans;
+}
+	  
+private int hit(int x, int y) {
+    if (x < 0 || x >= n || y < 0 || y >= m || g[y][x] == 0) return 0;
+    g[y][x] = 0;
+    int ans = 0;  //击碎(x,y)引起的砖块掉落的数量
+    for (int i = 0; i < 4; ++i) { //遍历与(x,y)相连的其他方向的砖块，判断是否会掉落
+        ++seq;  //把同一连通分量全都标记为seq
+	count = 0;
+	if (!fall(x + dirs[i], y + dirs[i + 1], false)) continue;  //如果不掉落的话就continue，判断下一个方向的砖块  
+	    ans += count;
+	    ++seq; //注意此处seq++，从而不会与之前的seq重复，用于清除掉落的砖块
+	    fall(x + dirs[i], y + dirs[i + 1], true);  //将要掉落的砖块清零
+	}
+    return ans;
+}
+	  
+/*
+ * Set all nodes in this CC(Connected Component) as seq_ or 0 if clear.
+ * count: the # of nodes in this CC.
+ */
+private boolean fall(int x, int y, boolean clear) {
+    if (x < 0 || x >= n || y < 0 || y >= m) return true;
+    if (g[y][x] == seq || g[y][x] == 0) return true; //g[y][x]==seq代表之前已经遍历过，已经判断为掉落
+    if (y == 0) return false;  //该砖块在第一层，不会掉落
+    g[y][x] = clear ? 0 : seq; //变量clear用在hit第二次调用fall函数用来清除掉落砖块时使用
+    ++count; //从目前的情况看该砖块是要掉落的，然而一旦在下面的fall函数调用过程中，有一个相连的砖块不掉落，会返回false，从而hit函数中不会添加该次遍历统计得到的count
+    for (int i = 0; i < 4; ++i)
+        if (!fall(x + dirs[i], y + dirs[i + 1], clear)) return false; //与其相连的一个砖块不掉落，则整个连通分量不掉落，返回false
+    return true;
+}
+```
