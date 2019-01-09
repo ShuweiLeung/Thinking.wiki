@@ -1,6 +1,7 @@
-**1.（324:Medium）Wiggle Sort II**
+**1.（324:Medium）（非常经典题）Wiggle Sort II**
 * **核心思想**：这道题给了我们一个无序数组，让我们排序成摆动数组，满足nums[0] < nums[1] > nums[2] < nums[3]...，并给了我们例子。我们可以先给数组排序，然后在做调整。调整的方法是**找到数组的中间的数，相当于把有序数组从中间分成两部分，然后从前半段的末尾取一个，在从后半的末尾去一个，这样保证了第一个数小于第二个数，然后从前半段取倒数第二个，从后半段取倒数第二个，这保证了第二个数大于第三个数，且第三个数小于第四个数，以此类推直至都取完**。该方法并不是最优解，但下边的O(n) time and/or in-place with O(1) extra space是在该思路的基础上推导出来的。
 * 该题**参考三个链接**如下：
+
 [Three-way partition](https://leetcode.com/problems/wiggle-sort-ii/discuss/77677/O(n)+O(1)-after-median-Virtual-Indexing)
 
 [Step by step explanation of index mapping](https://leetcode.com/problems/wiggle-sort-ii/discuss/77682/Step-by-step-explanation-of-index-mapping-in-Java)
