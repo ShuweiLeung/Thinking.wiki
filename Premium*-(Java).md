@@ -215,6 +215,15 @@ public void wiggleSort(int[] nums) {
 ```
 * 另一种方法就是严格按定义进行重排列，不用进行数组排序，所以效率比第一种方法更高，代码如下：
 ```
+    The final sorted nums needs to satisfy two conditions:
+
+    If i is odd, then nums[i] >= nums[i - 1];
+
+    If i is even, then nums[i] <= nums[i - 1].
+
+    The code is just to fix the orderings of nums that do not satisfy 1
+    and 2.
+
     public void wiggleSort(int[] nums) {
         for (int i = 0; i < nums.length; i++) {
             if (i % 2 == 1) {
