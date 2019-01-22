@@ -856,3 +856,6 @@ public boolean check(String S, String W) {
     return j == m; //看看是不是当前的word也遍历完毕
 }
 ```
+
+**83.（819:Easy）Most Common Word**
+* 该题逻辑非常清晰的一个思路是，首先将字符串转化为小写字母之后，用正则表达式将字符串分解成一个个word，然后统计他们出现的频率。接着遍历banned数组，将banned words从map中删去，确保剩余的单词都是有效的，最后找出出现频率最高的单词并返回。
