@@ -591,3 +591,67 @@ public int find(int[] roots, int id) {
     return id;
 }
 ```
+
+**48.（545:Medium）（非常经典题）Boundary of Binary Tree**
+* **该题因为是顺时针顺序遍历边界元素，所以不能用单一的函数处理所有的情况，因此设立三个函数，分别遍历处理左边界、叶子结点和右边界。在运行左边界函数和右边界函数时，注意避开叶子结点，叶子节点的处理应单独再叶子结点函数中去访问**。
+```
+    List<Integer> list = new ArrayList<Integer>();
+    public List<Integer> boundaryOfBinaryTree(TreeNode root) {
+        if(root == null)
+            return list;
+        // Add the root to the result list
+            list.add(root.val);
+        // perform left boundary traversal
+            leftBoundary(root.left);
+        // Collect the leaf nodes of the left subtree
+            collectLeafNodes(root.left);
+        // Collect the leaf nodes of the right subtree
+            collectLeafNodes(root.right);
+        // perform right boundary traversal
+            rightBoundary(root.right);
+        
+        return list;
+    }
+    
+    public void leftBoundary(TreeNode root) {
+        if(root != null){
+            // print all the left nodes first ,if left is not there print the right nodes, if its a leaf node skip it
+            if(root.left != null){
+                // first add the result and then recurse call to maintain the top-down order
+                list.add(root.val);
+                leftBoundary(root.left);
+            }else if(root.right != null){
+                // first add the result and then recurse call to maintain the top-down order
+                list.add(root.val);
+                leftBoundary(root.right);           
+            }
+        }
+    }
+    
+    public void rightBoundary(TreeNode root) {
+        if(root != null){
+            // print all the right nodes first ,if right is not there print the left nodes, if its a leaf node skip it
+            if(root.right != null){
+                // first recurse call then add to result to maintain the bottom-up order
+                rightBoundary(root.right);
+                list.add(root.val);
+            }else if(root.left != null){
+                   // first recurse call then add to result to maintain the bottom-up order
+                rightBoundary(root.left); 
+                list.add(root.val);          
+            }
+        }
+    }
+    
+    public void collectLeafNodes(TreeNode root){
+        if(root != null){
+            // go to the left most depth
+            collectLeafNodes(root.left);
+            if(root.left == null && root.right == null)
+                list.add(root.val);
+            
+            // go to the right half, and repeat going to its leftmost end
+            collectLeafNodes(root.right);
+        }
+    }
+```
