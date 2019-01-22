@@ -670,3 +670,6 @@ d、如果正在遍历的元素的优先级和运算符堆栈栈顶的元素的�
 
 **61.（412:Easy）Fizz Buzz**
 * 简单题，i从1到n，判断i是否能整除3或5即可。
+
+**62.（973:Easy）K Closest Points to Origin**
+* 个人认为该题是一个典型的使用**Priority Queue**的问题
