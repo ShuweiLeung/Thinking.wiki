@@ -665,3 +665,6 @@ private Node deserializeHelper(Queue<String> q){
           /  \
          50  89
 ```
+
+**65.（701:Medium）Insert into a Binary Search Tree**
+* 如果插入的val值比当前结点值大，则向右搜索，否则向左搜索。按此思路直到到达一个null结点，然后插入即可。
