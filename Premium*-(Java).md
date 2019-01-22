@@ -578,3 +578,16 @@ public int minCost(int[][] costs) {
 
 **46.（243:Easy）Shortest Word Distance**
 * 用两个变量分别记录最新的word1和word2的位置，从左往右遍历数组并更新位置变量，每有一次更新时，更新结果值res。
+
+**47.（323:Medium）（经典题）Number of Connected Components in an Undirected Graph**
+* 典型的Union Find题目
+* Union Find中路径压缩的代码如下:
+```
+public int find(int[] roots, int id) {
+    while(roots[id] != id) {
+        roots[id] = roots[roots[id]];  // optional: path compression
+        id = roots[id];
+    }
+    return id;
+}
+```
