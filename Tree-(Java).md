@@ -655,3 +655,13 @@ private Node deserializeHelper(Queue<String> q){
     return root;
 }
 ```
+
+**64.（783:Easy）（经典题）Minimum Distance Between BST Nodes**
+* 该题一开始认为最小差值只存在于相邻的父子结点之间，但发现test case通不过，例如下例，最下差值为1（90-89）。所以为了解决该问题，应使用中序遍历，保证搜索的值是从小到大排列的，用pre指针记录前一个结点，从而获取在中序遍历过程中，相邻两个访问节点的差值。
+```
+             90
+            /   \
+           60    200
+          /  \
+         50  89
+```
