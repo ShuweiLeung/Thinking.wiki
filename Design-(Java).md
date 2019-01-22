@@ -180,3 +180,35 @@ class MyCircularDeque {
     }
 }
 ```
+
+**5.（284:Medium）（经典题）Peeking Iterator**
+* 该题可以设置一个list将iterator中的所有元素都存入list中，然后用index进行索引判断，但需要额外的空间。下面的代码是O(1)空间复杂度的实现方法，用一个变量peek存储当前顶端的元素。
+```
+    Integer peek = null;
+    Iterator<Integer> itr;
+
+    public PeekingIterator(Iterator<Integer> iterator) {
+        // initialize any member here.
+        itr = iterator;
+        if(itr.hasNext())
+            peek =itr.next();
+    }
+
+    // Returns the next element in the iteration without advancing the iterator.
+    public Integer peek() {
+        return peek;
+    }
+
+    // hasNext() and next() should behave the same as in the Iterator interface.
+    // Override them if needed.
+    @Override
+    public Integer next() {
+        Integer temp = peek;
+        peek = itr.hasNext()?itr.next():null;
+        return temp;
+    }
+    @Override
+    public boolean hasNext() {
+        return peek != null;
+    }
+```
