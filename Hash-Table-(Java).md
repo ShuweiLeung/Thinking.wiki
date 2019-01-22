@@ -277,3 +277,6 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **41.（340:Hard）（经典题）Longest Substring with At Most K Distinct Characters**
 * 该题就是典型的滑动窗口的题，我们可以统计窗口内不同字符的出现频率或者不同字符最后一次出现的位置，当窗口包含新的字符时，若此时distinct characters的数量大于K，则将左窗口右移到第一个distinct的右边1个位置，按此思路一直右滑窗口即可。
+
+**42.（706:Easy）Design HashMap**
+* 因为key是int类型，所以能简单的设置一个很长的数组作映射。
