@@ -668,3 +668,8 @@ private Node deserializeHelper(Queue<String> q){
 
 **65.（701:Medium）Insert into a Binary Search Tree**
 * 如果插入的val值比当前结点值大，则向右搜索，否则向左搜索。按此思路直到到达一个null结点，然后插入即可。
+
+**66.（863:Medium）（非常非常经典题）All Nodes Distance K in Binary Tree**
+* 该题可以将树建成一个无向图，然后从target出发，BFS寻找走K步能到达的所有结点。具体请参考代码。
+* 上面的思路比较好理解，但时间复杂度相对高一些，还有使用Recursive的方法，具体可以参考下面的花花讲解链接。
+* **参考链接**：[花花讲解：Graph+BFS and Recrusive](http://zxi.mytechroad.com/blog/tree/leetcode-863-all-nodes-distance-k-in-binary-tree/)
