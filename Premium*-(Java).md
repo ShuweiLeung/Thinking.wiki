@@ -727,4 +727,4 @@ public int find(int[] roots, int id) {
 **UNION** operation is only changing the root parent so the running time is `O(1)`.
 
 **FIND** operation is proportional to the depth of the tree. If N is the number of points added, the average running time is `O(logN)`, and a sequence of `4N` operations take `O(NlogN)`. If there is no balancing, the worse case could be `O(N^2)`.
-* 我们可以使用路径压缩来缩短查找根的时间
+* 我们可以使用**路径压缩**来缩短查找根的时间
