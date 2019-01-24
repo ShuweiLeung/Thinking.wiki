@@ -728,3 +728,35 @@ public int find(int[] roots, int id) {
 
 **FIND** operation is proportional to the depth of the tree. If N is the number of points added, the average running time is `O(logN)`, and a sequence of `4N` operations take `O(NlogN)`. If there is no balancing, the worse case could be `O(N^2)`.
 * 我们可以使用**路径压缩**来缩短查找根的时间
+
+**51.（159:Hard）（非常非常经典题）Longest Substring with At Most Two Distinct Characters**
+* 该题使用**滑动窗口**来解决，**用一个map来记录窗口中的字符及每个字符最后一次出现的位置(这样便于将最开始出现的字符删去)，在窗口右边界向右滑动的过程中，始终保证窗口内字符的种类为2**。参考代码如下：
+
+```
+    public int lengthOfLongestSubstringTwoDistinct(String s) {
+        if(s.length() < 1) return 0;
+        HashMap<Character,Integer> index = new HashMap<Character,Integer>(); //key是当前窗口内的字符，value是该字符最后一次出现的位置
+        int lo = 0;
+        int hi = 0;
+        int maxLength = 0;  //结果变量
+        while(hi < s.length()) {
+        		//注意下边的两个if语句是并列的，假如新加入的字符是之前出现过的，map的长度并不改变，lo不变，hi+1
+            if(index.size() <= 2) {
+                char c = s.charAt(hi);
+                index.put(c, hi);
+                hi++;
+            }
+            if(index.size() > 2) {  //删去最早出现的字符，并更新lo值
+                int leftMost = s.length();
+                for(int i : index.values()) {
+                    leftMost = Math.min(leftMost,i);
+                }
+                char c = s.charAt(leftMost);
+                index.remove(c);
+                lo = leftMost+1;
+            }
+            maxLength = Math.max(maxLength, hi-lo);
+        }
+        return maxLength;
+    }
+```
