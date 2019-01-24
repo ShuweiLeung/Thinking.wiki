@@ -719,3 +719,12 @@ public int find(int[] roots, int id) {
 	    }
     }
 ```
+
+**50.（305:Hard）（非常非常经典题）Number of Islands II**
+* 该题使用**Union-Find**来进行求解。我们需要将一个position (x,y)转化为一个id便于find查找根，这里使用自定义一个规则`int id = n * x + y; n是行数`。
+* **Initially assume every cell are in non-island set `{-1}`. When point A is added, we create a new root, i.e., a new island. Then, check if any of its 4 neighbors belong to the same island.** If not, `union` the neighbor by setting the root to be the same. Remember to skip non-island cells.
+
+**UNION** operation is only changing the root parent so the running time is `O(1)`.
+
+**FIND** operation is proportional to the depth of the tree. If N is the number of points added, the average running time is `O(logN)`, and a sequence of `4N` operations take `O(NlogN)`. If there is no balancing, the worse case could be `O(N^2)`.
+* 我们可以使用路径压缩来缩短查找根的时间
