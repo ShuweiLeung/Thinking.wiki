@@ -69,6 +69,7 @@
 * 在将上述两种最基本的情况考虑在内后，我们做出的每一次修改，都不能破坏**之后序列的上升性（第一种情况）**或**之前序列的上升性（第二种情况）**。举例来说，nums = [3,4,6,2,3],若将2修改为6，则破坏了[2,3]的上升性；若将6修改为2，则破坏了[3,4,6]的上升性。
 
 `更简单的方法见代码实现的注释部分！`
+* 清晰的理解思路：（**贪心Greedy**）This problem is like a greedy problem. When you find nums[i-1] > nums[i] for some i, you will prefer to change nums[i-1]'s value, since a larger nums[i] will give you more risks that you get inversion errors after position i（将nums[i]增大可能会影响后面的升序关系，所以先尽量降低nums[i-1]，在迫不得已的情况下，即nums[i]比nums[i-2]还小的情况下，才增大nums[i]）. But, if you also find nums[i-2] > nums[i], then you have to change nums[i]'s value instead, or else you need to change both of nums[i-2]'s and nums[i-1]'s values.
 
 **10.（661:easy）Image Smoother**
 * 该题在实现时需要复制一个相同的matrix作为运算的参照，原matrix用于修改。
