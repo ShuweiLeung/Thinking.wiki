@@ -584,6 +584,32 @@ Define dp array:
 * 虽然意识到了“双指针解法”，但解决的思路并不是完美的，在测试test case的过程中，当nums的长度过长（大于1000）时，会提示**递归深度溢出**，但思路确实正确的。接下来我把思路（**双指针+递归**）简述如下：以nums = [10, 5, 2, 6], k = 100为例，开始设置两个指针left、right分别指向数组的最左端和最右端，并求出left和right所夹所有元素的乘积product，若product>=k，则比较nums[left]、nums[right]的值，假如nums[right]较大，则我们接下来递归left...right-1的部分，而剩余的部分right，因为可能出现nums[x]..nums[right](right<=x<left)满足乘积小于k的条件，所以我们需要额外处理剩余部分，即从right开始往左数，看看是否有以nums[right]结尾的子数组满足条件，并记录个数，每次递归都按此思路。当某一层的nums[left]...nums[right]整个子数组的product<k时，我们发现，该子数组中满足条件的子数组个数为(设length=left-right+1)：(length+1)*length/2。这样只要递归到满足条件的子数组时停止即可，最后返回总的个数。
 * 其实**上面的解法虽然使用到了双指针，但并没有完全抛弃DFS，仍然使用到了递归**。虽然认识到了当某段数组的乘积小于k，其内满足条件子数组个数为(length+1)*length/2，但**并没有将该性质**“**活用**”，**真正的双指针解法**（**完全抛弃递归**）如下：
 * 1.我们总是维护一个窗口中子数组元素的积小于k的长度可变的窗口（滑动窗口），并使用指针i、j分别指向滑动窗口的两侧作为边界，初始时刻i=j=0，每次我们将j向右移动一个单位增加一个新的数字到窗口中（product *= nums[j]）并计算新窗口的积。当新窗口的积大于k时，我们将左侧的i指针向右移动，即，使当前的product更新为product/nums[i]**直到**i、j所夹的数组的积满足product<k的条件（窗口的大小可以为空）；当积小于k时，我们在总的个数上加“**当前窗口的大小j-i+1**”，即**以nums[j]为尾的满足条件的子数组个数**。
+* **下面的思路更简洁清楚**：
+```
+/*
+    The idea is always keep an max-product-window less than K;
+    Every time shift window by adding a new number on the right(j), if the product is greater than k, 
+     then try to reduce numbers on the left(i), until the subarray product fit less than k again, 
+      (subarray could be empty);
+    Each step introduces x new subarrays, where x is the size of the current window (j + 1 - i);
+    example:
+    for window (5, 2), when 6 is introduced, it add 3 new subarray: (5, (2, (6)))
+
+    */
+    public int numSubarrayProductLessThanK(int[] nums, int k) {  //数组中的元素值均大于0，维护一个小于K的最大积窗口
+        if (k == 0) return 0;
+        int cnt = 0;
+        int pro = 1;
+        for (int i = 0, j = 0; j < nums.length; j++) {
+            pro *= nums[j];
+            while (i <= j && pro >= k) {
+                pro /= nums[i++];
+            }
+            cnt += j - i + 1;
+        }
+        return cnt;        
+    }
+```
 
 **81.（63:Medium）Unique Paths II**
 * 该题与第51题（62）的题目类似，解法也类似，只需要O(n)的额外空间复杂度即可解决问题。唯一不同的地方是，当我们遍历的obstacleGrid[i][j]为1时，证明该处有障碍物，于是应将row[j]的对应位置设为0表示没有一条路径可以到达此处。在处理第一行与第一列元素时，也要遵循物体只能从上侧或左侧到来，而不能一味的全部设为1，为了防止第一行与第一列中也可能有障碍物。
