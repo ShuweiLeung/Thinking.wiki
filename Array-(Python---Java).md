@@ -294,6 +294,23 @@
 * 网上给出了这样的一个解题的思路，非常**奇妙**。在任何一天i，我们可以将其分为当前步持有股票的收益s0和当前持有股票的收益s1，而这两个变量的更新又是由前一天i-1的两个状态决定的。即s0应该取“前一天没有股票的收益”和“至i-1天以前我手里有一支股票（不用关心i-1天前是否也有过其他股票的买卖），在今天i我将该股票卖出的收益”的较大值。而s1的更新策略相似，即取“仍然持有i-1天股票的收益”和“在i-1天没有持有股票的情况下，在第i天买入一支股票的收益”中较大值。最后一天返回s0，因为我们肯定不会在最后一天再买入股票（因为没机会卖出），要么维持前一天没有股票的收益，要么选择将倒数第二天的股票在最后一天卖出。
 * 以上思路较易理解，但有一点非常关键：为什么要设立两个状态s0、s1？这两个状态是有主次之分的吗还是有同样优先级的？个人理解：**s0和s1代表“并列”的两个状态，区别可能只是在时序上的关系。在返回答案的时候，因为题目隐形限制了时序（没有股票），因而返回s0而不是s1**。
 * **该题是动态规划问题，没有完全搞懂，需继续琢磨，what's the relationship of s0 and s1 on day i?具体实现及注释请参看代码**。
+* 下面讲一个通俗易理解的方法：
+```
+Define dp array:
+    hold[i] : The maximum profit of holding stock until day i;
+    notHold[i] : The maximum profit of not hold stock until day i;
+
+    dp transition function:
+    For day i, we have two situations:
+
+        Hold stock:
+        (1) We do nothing on day i: hold[i - 1];
+        (2) We buy stock on day i: notHold[i - 1] - prices[i];
+
+        Not hold stock:
+        (1) We do nothing on day i: notHold[i - 1];
+        (2) We sell stock on day i: hold[i - 1] + prices[i] - fee;
+```
 
 **49.（78:Medium）Subsets**
 * 该题与47题（216）很像，同样是使用“**回溯**”的思想，使用**深度搜索算法(dfs)**，将可能的所有值都罗列出来。
