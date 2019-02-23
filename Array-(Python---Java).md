@@ -803,7 +803,7 @@ Define dp array:
 
         int res = 0;
         for (int i = 0; i < n - 1; i++) {
-            if (maxOfLeft[i] <= minOfRight[i + 1]) res++;  //比较相邻的maxOfLeft和minOfRight，如果左面最大的元素要比右边最小的元素还大，说明这个chunk应该继续向右延伸
+            if (maxOfLeft[i] <= minOfRight[i + 1]) res++;  //比较相邻的maxOfLeft和minOfRight，如果左面最大的元素要比右边最小的元素还大，说明这个chunk应该继续向右延伸;否则说明当前的排序已经是满足升序的，可以进行切割
         }
 
         return res + 1;
