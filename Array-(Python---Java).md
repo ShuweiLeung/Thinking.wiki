@@ -779,6 +779,36 @@ Define dp array:
 * 因为**该题的元素值并不是在[0,1,...,arr.length-1]，而是在[0, 10^8]，所以我们不能保证当元素的值为val时，排序后就应该放置在val位置上，所以，为了确定元素排序后的位置，我们只能对输入的数组arr进行排序**。因为我们要**记录每个元素排序后的位置**，最快捷最高效的方法就是使用**字典dict**，键值为数组中的元素，对应的值为一个**列表**（考虑到会有重复元素），列表中存储的是**该元素在排序后数组中的各个位置**。那么，在计算输入数组arr的元素的移动距离时，对应的**偏移量**为dict[val][0] - i（i为当前元素在arr数组中的位置，val为当前元素值），即取出字典中对应数据值列表的第一个元素，**计算完成后，需要将第一个值删除**，dict[val].pop(0)，表示相同元素的第一个目标位置已经被占用，应使用下一个目标位置。完成了position数组之后，后续的思路可以参照第44题（769），剩余的部分没有什么区别，在此不再赘述。（该方法beat 74%）
 
 `该题可能还有其他高效的方法，做题时并没有看discuss的讨论，下次复习时需要研究学习`
+* 一种高效的解题思路：
+```
+    /*
+    Algorithm: Iterate through the array, each time all elements to the left are smaller (or equal) to all elements to the right, there is a new chunck.
+    Use two arrays to store the left max and right min to achieve O(n) time complexity. Space complexity is O(n) too.
+    This algorithm can be used to solve ver1 too.
+    */
+    public int maxChunksToSorted(int[] arr) {
+        int n = arr.length;
+        int[] maxOfLeft = new int[n];
+        int[] minOfRight = new int[n];
+
+        maxOfLeft[0] = arr[0];
+        for (int i = 1; i < n; i++) {
+            maxOfLeft[i] = Math.max(maxOfLeft[i-1], arr[i]);
+        }
+
+        minOfRight[n - 1] = arr[n - 1];
+        for (int i = n - 2; i >= 0; i--) {
+            minOfRight[i] = Math.min(minOfRight[i + 1], arr[i]);
+        }
+
+        int res = 0;
+        for (int i = 0; i < n - 1; i++) {
+            if (maxOfLeft[i] <= minOfRight[i + 1]) res++;  //比较相邻的maxOfLeft和minOfRight，如果左面最大的元素要比右边最小的元素还大，说明这个chunk应该继续向右延伸
+        }
+
+        return res + 1;
+    }
+```
 
 **96.（128:Hard）（经典题）Longest Consecutive Sequence**
 * 这道题虽是hard题目，但其实解决起来并不困难，我们只需要解决“**两个问题**”即可。
