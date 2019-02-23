@@ -1269,3 +1269,29 @@ public int maxDistToClosest(int[] seats) {
         return count;
     }
 ```
+
+**119.（548:Medium）（非常非常经典题）Split Array with Equal Sum**
+* **这种将数组多分割的问题，首先都需要先固定中间指针的位置即确定中间指针的活动范围，然后再移动首尾指针**。
+```
+    public boolean splitArray(int[] nums) {
+        if (nums.length < 7)
+            return false;
+        int[] sum = new int[nums.length]; //累加和数组
+        sum[0] = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            sum[i] = sum[i - 1] + nums[i];
+        }
+        for (int j = 3; j < nums.length - 3; j++) { //确定中间指针的活动范围,这种将数组多分割的问题，首先都需要先固定中间指针的位置，然后再移动首尾指针
+            HashSet<Integer> set = new HashSet<>(); 
+            for (int i = 1; i < j - 1; i++) {
+                if (sum[i - 1] == sum[j - 1] - sum[i])  //先确定前半部分的符合值，按定义来求值即可
+                    set.add(sum[i - 1]);
+            }
+            for (int k = j + 2; k < nums.length - 1; k++) { //再遍历后半部分的符合值，且该值要与前半部分相同，按定义来求值即可
+                if (sum[nums.length - 1] - sum[k] == sum[k - 1] - sum[j] && set.contains(sum[k - 1] - sum[j]))
+                    return true;
+            }
+        }
+        return false;
+    }
+```
