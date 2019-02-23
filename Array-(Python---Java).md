@@ -581,6 +581,33 @@ Define dp array:
 * **Tips**：**Python中，有一种字典它本身提供了默认值的功能，即collections.defaultdict类**，defaultdict类的初始化函数接受一个类型作为参数，即defaultdict类就好像是一个dict，但是它是使用一个类型来初始化的，当所访问的键不存在的时候，可以实例化一个值（初始化时接收的类型）作为默认值。   
 
 `第二种实现只beat了10+%的人，可能还有其他更高效的实现，在下次复习时需要学习`
+* 一种非常高效巧妙的思路：
+```
+    public int numMatchingSubseq(String S, String[] words) {
+        Map<Character, Deque<String>> map = new HashMap<>();
+        for (char c = 'a'; c <= 'z'; c++) {
+            map.putIfAbsent(c, new LinkedList<String>());
+        }
+        for (String word : words) {
+            map.get(word.charAt(0)).addLast(word);  //先将每个单词完整的存储进去，代表从每个单词的第一个字符开始匹配
+        }
+
+        int count = 0;
+        for (char c : S.toCharArray()) {
+            Deque<String> queue = map.get(c);
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                String word = queue.removeFirst();
+                if (word.length() == 1) { //说明该word之前的部分已全部匹配
+                    count++;
+                } else {
+                    map.get(word.charAt(1)).addLast(word.substring(1));  //一种很好的进行subsequence后续cut比较的思路
+                }
+            }
+        }
+        return count;
+    }
+```
 
 **77.（106:Medium）Construct Binary Tree from Inorder and Postorder Traversal**
 * 该题与第75题（105）思路基本一模一样，除了后序遍历的根是在序列的末尾位置，所以在此不做过多的赘述。
