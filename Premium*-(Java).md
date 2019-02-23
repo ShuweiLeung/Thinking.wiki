@@ -335,6 +335,7 @@ Iterate middle cuts and then find left cuts which divides the first half into tw
         return false;
     }
 ```
+* **这种将数组多分割的问题，首先都需要先固定中间指针的位置，然后再移动首尾指针**
 
 **31.（348:Medium）（非常经典题）Design Tic-Tac-Toe**
 * Initially, I had not read the Hint in the question and came up with an O(n) solution. After reading the extremely helpful hint; a much easier approach became apparent. The key observation is that in order to win Tic-Tac-Toe you must have the entire row or column. Thus, we don't need to keep track of an entire n^2 board. We only need to keep a count for each row and column. If at any time a row or column matches the size of the board then that player has won.
