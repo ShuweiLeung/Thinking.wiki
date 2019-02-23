@@ -1223,3 +1223,19 @@ public int maxDistToClosest(int[] seats) {
 
 **117.（905:Easy）Sort Array By Parity**
 * 该题设立两个指针i和j，分别指向array数组的开头和结尾。当前的数字是偶数时，存在i指针指向的位置；当前的数字是奇数时，存在j指针指向的位置。
+
+**118.（825:Medium）Friends Of Appropriate Ages**
+```
+    public int numFriendRequests(int[] ages) {
+        int count = 0, count_ages[] = new int[121], count_no_more_than_ages[] = new int[121];  //最大年龄为121，count是结果变量    
+        for(int age: ages) count_ages[age]++;   //统计不同年龄的人数
+        for(int ageA = 15; ageA<=120; ageA++){ //only older can sent request to younger or peer，注意age从15开始，是因为要同时满足两个条件不为真：age[B] <= 0.5 * age[A] + 7，age[B] > age[A]。否则不会发送request    
+            count_no_more_than_ages[ageA]=count_ages[ageA]+count_no_more_than_ages[ageA-1]; //统计比当前年龄小或同龄的人的个数
+            if(count_ages[ageA]==0) continue;  //当前年龄没人就跳过，因为该年龄不可能发request
+            //count_no_more_than_ages[ageA]-count_no_more_than_ages[ageA/2+7] is the number of younger or peer <= ageA
+            //-1 means people can't sent request to himself
+            count+=count_ages[ageA]*(count_no_more_than_ages[ageA]-count_no_more_than_ages[ageA/2+7]-1); //减去count_no_more_than_ages[ageA/2+7]是因为保证该条件不为true，age[B] <= 0.5 * age[A] + 7
+        }
+        return count;
+    }
+```
