@@ -445,6 +445,35 @@ Define dp array:
 
 `该题应还有其他解法，第三种实现只beat 15%，在下次复习时应该研究理解其他更巧妙的思路`
 
+* 该题高效的解题思路如下：
+```
+    /*
+    the explanation is: in every iteration, we add the number of valid subarrays that ends at the current element.
+    For example, for input A = [0, 1, 2, -1], L = 2, R = 3:
+    for 0, no valid subarray ends at 0;
+    for 1, no valid subarray ends at 1;
+    for 2, three valid subarrays end at 2, which are [0, 1, 2], [1, 2], [2];
+    for -1, the number of valid subarrays is the same as 2, which are [0, 1, 2, -1], [1, 2, -1], [2, -1];
+    */
+    public int numSubarrayBoundedMax(int[] A, int L, int R) {
+        int j=0,count=0,res=0;
+        
+        for(int i=0;i<A.length;i++){
+            if(A[i]>=L && A[i]<=R){    //A[j],...,A[i] 所有从j开始，以i为尾的子数组有i-j+1个，即j...i;j+1..i;j+2..i;...;i-1..i;i
+                res+=i-j+1;count=i-j+1;
+            }
+            else if(A[i]<L){    //设从j到i的最大元素为max,则有效子数组为j..max..A[i];j+1..max..A[i];j+2..max..A[i];...;max-1 max..A[i];max...A[i]，count是i-max时i-j+1的长度
+                res+=count;
+            }
+            else{
+                j=i+1; //将j指针后移，count值清零
+                count=0;
+            }
+        }
+        return res;
+    }
+```
+
 **65.（90:Medium）Subsets II**
 * 该题用第49题（78）**相同的代码**即可通过OJ，但只能beat 48%的人。
 
