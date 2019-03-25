@@ -767,7 +767,7 @@ public int find(int[] roots, int id) {
 ```
     public void reverseWords(char[] s) {
         // Three step to reverse
-        // 1, reverse the whole sentence
+        // 1, reverse the whole sentence，保证每个单词在reverse前占用的空间是正确的，即eulb对应blue的位置
         reverse(s, 0, s.length - 1);
         // 2, reverse each word
         int start = 0;
