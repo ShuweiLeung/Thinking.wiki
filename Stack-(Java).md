@@ -97,8 +97,46 @@
 
 `该题O(n)时间复杂度、O(n)空间复杂度的解法思路比较复杂，第一次做的时候看过一次但不大理解，下次复习时需要再研究，并且和其他同学讨论`
 
-**15.（402:Medium）（非常经典题）Remove K Digits**
+**15.（402:Medium）（非常非常经典题）Remove K Digits**
 * 该题也被归为**Greedy贪心算法类题目**。该题其实主要关注的是删除的策略，我们从左向右扫描输入字符串并装入结果集中，**如果当前扫描的字符比结果集最后一个数字小，那么就把结果集最后一个数字删去并将当前字符加入结果集中**；否则，保留结果集最后一个字符，然后将该字符加入结果集中。这可以看成是关注"**局部最优**"从而达到"**全局最优**"的思路。
+* 该题应该使用的是单调栈的解法，代码如下：
+```
+    public String removeKdigits(String num, int k) {
+        int len = num.length();
+        //corner case
+        if(k==len)        
+            return "0";
+            
+        Stack<Character> stack = new Stack<>();  //单调栈，栈底到栈顶递增
+        int i =0;
+        while(i<num.length()){
+            //whenever meet a digit which is less than the previous digit, discard the previous one
+            while(k>0 && !stack.isEmpty() && stack.peek()>num.charAt(i)){
+                stack.pop();
+                k--;
+            }
+            stack.push(num.charAt(i));
+            i++;
+        }
+        
+        // corner case like "1111"，当有相同元素时，总删除栈顶的元素才能保证最后的结果最小，因为栈是递增的，若删除的是栈底元素，则要比删除栈顶元素的结果大
+        while(k>0){
+            stack.pop();
+            k--;            
+        }
+        
+        //construct the number from the stack
+        StringBuilder sb = new StringBuilder();
+        while(!stack.isEmpty())
+            sb.append(stack.pop());
+        sb.reverse();
+        
+        //remove all the 0 at the head
+        while(sb.length()>1 && sb.charAt(0)=='0')
+            sb.deleteCharAt(0);
+        return sb.toString();
+    }
+```
 
 **16？？.（未做）（770:Hard）Basic Calculator IV**
 * 太复杂，要毕设答辩没做，**下次复习时再做**，该题同样也属于String类题目，当时也没做。
