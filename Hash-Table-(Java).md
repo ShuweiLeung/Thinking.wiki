@@ -3,6 +3,16 @@
 ## 字符串中多层括号的问题求解思路
 ### 根据第36题（726）的思路，对于字符串中"多层括号嵌套"的问题，我们可以使用递归来模拟这样的过程。递归本身就是栈，所以也可以用栈来模拟这样一个递归过程。
 
+###将map集合按value值降序排序的方法
+```
+ArrayList<Entry<Character, Integer>> list = new ArrayList<>(map.entrySet());
+Collections.sort(list, new Comparator<Entry<Character, Integer>>(){
+    public int compare(Entry<Character, Integer> a, Entry<Character, Integer> b) {
+         return  b.getValue() - a.getValue();
+    }
+});
+```
+
 ***
 
 **1.（771:Easy）Jewels and Stones**
