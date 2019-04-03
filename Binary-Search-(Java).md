@@ -81,6 +81,22 @@
 * 更高级更高效的二分查找思路是：固定一个长度为k的**滑动窗口，mid是滑窗的左边界，mid+k是滑窗的右边界，比较窗口左右边界与x的大小**，最后退出二分查找while循环时，只需要从mid位置取连续k个数返回即可。
 * **具体思路请参看代码实现**。
 
+Assume we are taking `A[i] ~ A[i + k -1]`.
+
+We can binary research `i`
+
+We compare the distance between `x - A[mid]` and `A[mid + k] - x`
+
+If `x - A[mid] > A[mid + k] - x`,
+
+it means `A[mid + 1] ~ A[mid + k]` is better than `A[mid] ~ A[mid + k - 1]`,
+
+and we have `mid` smaller than the right `i`.
+
+So assign `left = mid + 1`.
+
+Reversely, it's similar.
+
 **11.（668:Hard）（非常非常经典题）Kth Smallest Number in Multiplication Table**
 * 我们可以清楚的看到第i行第j列的数等于i*j，根据这一点，可以很快的判断一个数x在n×m表中是第几大的：**第i行小于等于x的数有min（n，x/i）个，将m行的值加起来即可**(一行最多有n个数，所以要从n和x/i中取较小的值才有效)。根据这一特点我们**可以判断一个数x是在第k大的数之前还是之后**，从而就可以使用二分法来获取第k大的数。
 
