@@ -673,3 +673,23 @@ private Node deserializeHelper(Queue<String> q){
 * 该题可以将树建成一个无向图，然后从target出发，BFS寻找走K步能到达的所有结点。具体请参考代码。
 * 上面的思路比较好理解，但时间复杂度相对高一些，还有使用Recursive的方法，具体可以参考下面的花花讲解链接。
 * **参考链接**：[花花讲解：Graph+BFS and Recrusive](http://zxi.mytechroad.com/blog/tree/leetcode-863-all-nodes-distance-k-in-binary-tree/)
+
+**67.（958:Medium）（非常非常经典题）Check Completeness of a Binary Tree**
+* 核心思想：**在BFS过程中，null结点后不应再出现任何有效结点，否则不complete**。When level-order traversal in a complete tree, after the last node, all nodes in the queue should be null. Otherwise, the tree is not complete.
+```
+    public boolean isCompleteTree(TreeNode root) {
+        boolean end = false;
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(root);
+        while(!queue.isEmpty()) {
+            TreeNode cur = queue.poll();   //如果tree是complete的，那么可能只有队列的最后连续几个元素是null的，因为倒数第二层的后面几个树结点可能没有左右孩子，此时会append进null空结点
+            if(cur == null) end = true;  //对于null结点，我们不访问它的左右子树
+            else{
+                if(end) return false; //当null元素后仍然存在有效结点时，说明tree是不完整的
+                queue.add(cur.left);
+                queue.add(cur.right);
+            }
+        }
+        return true;
+    }
+```
