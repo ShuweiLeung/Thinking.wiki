@@ -754,3 +754,29 @@ public int maxSumSubmatrix(int[][] matrix, int k) {
     return res;
 }
 ```
+
+**58.（935:Medium）（非常经典题）Knight Dialer**
+* The problem can be transformed into: **Traverse a directed graph (each node with a number as label and edges are defined by Knight's moving rule)**
+
+Start from `0 to 9` (因为可以从任意数字键开始)
+
+Move `N - 1` step
+
+Return `how many ways to reach the end`
+
+Easy to come up with a DFS solution to start traversal from 0 to 9
+
+In each recursion, move to one of the current node's neighbors and the remain step becomes `N-1`
+
+Stop recursion when `N == 0`
+
+**Optimization:**
+
+Observe the recursive problem. The variances are:
+
+1. Current Node
+2. Remain Steps
+
+Therefore, we can store these two variables as the memo to speed up DFS (then it's a **Top Down DP**)
+
+* 具体思路请参考代码和注释
