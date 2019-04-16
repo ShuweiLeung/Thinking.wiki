@@ -294,3 +294,6 @@ public int leastBricks(List<List<Integer>> wall) {
 **43.（953:Easy）（经典题）Verifying an Alien Dictionary**
 * **通过遍历一遍order字符串，用一个hashmap或一个长度为26的数组来存储每一个字符的优先级。然后两两比较words中的相邻字符串。**
 * **注意**：需要特殊处理这种前缀相同的反序情况，"apple","app"，此时应返回false
+
+**44.（359:Easy）Logger Rate Limiter**
+* 该题只需要初始化一个HashMap，使得key是log，value是该log打印的时间。当每次输入一个新的log的时候，查找map中是否之前存在，若不存在则将该log和打印时间输入map；否则判断上一次的打印时间和当前输入时间是否差10，若差10，则更新打印的timestamp为当前时间并返回true，否则返回false，不修改map。
