@@ -868,3 +868,20 @@ For example, with A = "abcde", B = "cdeab", we have
   “cdeab” (B)
 ```
 B is found in (A + A), so B is a rotated string of A.
+
+**85.（824:Easy）Goat Latin**
+* 严格按照题意实现即可
+```
+//下面是非常concise的code，应该学习
+    public String toGoatLatin(String S) {
+        Set<Character> vowel = new HashSet<Character>();
+        for (char c : "aeiouAEIOU".toCharArray()) vowel.add(c);
+        String res = "";
+        int i = 0, j = 0;
+        for (String w : S.split(" ")) {
+            res += ' ' + (vowel.contains(w.charAt(0)) ? w : w.substring(1) + w.charAt(0)) + "ma";
+            for (j = 0, ++i; j < i; ++j) res += "a";
+        };
+        return res.substring(1);
+    }
+```
