@@ -290,3 +290,7 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **42.（706:Easy）Design HashMap**
 * 因为key是int类型，所以能简单的设置一个很长的数组作映射。
+
+**43.（953:Easy）（经典题）Verifying an Alien Dictionary**
+* **通过遍历一遍order字符串，用一个hashmap或一个长度为26的数组来存储每一个字符的优先级。然后两两比较words中的相邻字符串。**
+* **注意**：需要特殊处理这种前缀相同的反序情况，"apple","app"，此时应返回false
