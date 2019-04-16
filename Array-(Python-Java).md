@@ -1318,3 +1318,23 @@ public int maxDistToClosest(int[] seats) {
         return count;
     }
 ```
+
+**121.（977:Easy）（非常经典题）Squares of a Sorted Array**
+* 该题利用了**双指针**的思想，是利用了该输入数组的特性，因为**较大的squared numbers的值只能从输入数组的最开始(负数)或最末尾(正数)中取，所以从后往前的填充result数组**
+```
+    public int[] sortedSquares(int[] A) {
+        int n = A.length;
+        int[] result = new int[n];
+        int i = 0, j = n - 1;
+        for (int p = n - 1; p >= 0; p--) {
+            if (Math.abs(A[i]) > Math.abs(A[j])) {
+                result[p] = A[i] * A[i];
+                i++;
+            } else {
+                result[p] = A[j] * A[j];
+                j--;
+            }
+        }
+        return result;
+    }
+```
