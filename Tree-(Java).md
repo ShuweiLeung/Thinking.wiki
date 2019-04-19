@@ -693,3 +693,21 @@ private Node deserializeHelper(Queue<String> q){
         return true;
     }
 ```
+
+**68.（897:Easy）（非常经典题）Increasing Order Search Tree**
+* 参照如下的DFS思路，始终记录前一个结点，从而便于拼接
+```
+    TreeNode prev=null, head=null;
+    public TreeNode increasingBST(TreeNode root) {
+        if(root==null) return null;   
+        increasingBST(root.left);  
+        if(prev!=null) { 
+        	root.left=null; // we no  longer needs the left  side of the node, so set it to null
+        	prev.right=root; 
+        }
+        if(head==null) head=root; // record the most left node as it will be our root
+        prev=root; //keep track of the prev node
+        increasingBST(root.right); 
+        return head;
+    }
+```
