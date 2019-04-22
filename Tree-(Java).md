@@ -711,3 +711,6 @@ private Node deserializeHelper(Queue<String> q){
         return head;
     }
 ```
+
+**69.（872:Easy）（非常经典题）Leaf-Similar Trees**
+* 直白的思路是，先遍历第一个树，将其叶子按序保存在list中，然后遍历第二个树，按序与第一个树list的对应位置进行比较。优化：用字符串拼接所有叶子结点，最后通过字符串比较判断两个树的叶子是否相同。具体思路可以参看代码。
