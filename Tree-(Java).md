@@ -714,3 +714,20 @@ private Node deserializeHelper(Queue<String> q){
 
 **69.（872:Easy）（非常经典题）Leaf-Similar Trees**
 * 直白的思路是，先遍历第一个树，将其叶子按序保存在list中，然后遍历第二个树，按序与第一个树list的对应位置进行比较。优化：用字符串拼接所有叶子结点，最后通过字符串比较判断两个树的叶子是否相同。具体思路可以参看代码。
+
+**70.（1008:Medium）（经典题）Construct Binary Search Tree from Preorder Traversal**
+* 该题只要顺次从list中取元素当作树节点即可，通过当前value值和之前的value值额外判断是左子树还是右子树。代码如下：
+```
+    int i = 0;
+    public TreeNode bstFromPreorder(int[] A) {
+        return bstFromPreorder(A, Integer.MAX_VALUE);
+    }
+
+    public TreeNode bstFromPreorder(int[] A, int bound) {
+        if (i == A.length || A[i] > bound) return null;
+        TreeNode root = new TreeNode(A[i++]);
+        root.left = bstFromPreorder(A, root.val);
+        root.right = bstFromPreorder(A, bound);
+        return root;
+    }
+```
