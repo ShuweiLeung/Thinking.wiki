@@ -886,14 +886,14 @@ B is found in (A + A), so B is a rotated string of A.
     }
 ```
 
-**86.（921:Medium）Minimum Add to Make Parentheses Valid**
+**86.（921:Medium）（非常经典题）Minimum Add to Make Parentheses Valid**
 * Loop through the input array.
 ```
     if encounter '(', push '(' into stack;
     otherwise, ')', check if there is a matching '(' on top of stack; if no, increase the counter by 1; if yes, pop it out;
     after the loop, count in the un-matched characters remaining in the stack.
 ```
-* `Discuss还有代码更加精简的版本，但我认为提交的代码较容易理解，所以下次复习时需要学习一下更精简的算法`
+* `Discuss还有代码更加精简的版本，但我认为提交的代码较容易理解，所以下次复习时需要学习一下更精简的算法`。该题之所以不能遍历一次字符串计算出左括号和右括号的数量，然后返回它们的差值，是因为例如"()))(("的字符串是无法用这种方法求出来的。
 ```
 public int minAddToMakeValid(String S) {
     Deque<Character> stk = new ArrayDeque<>();
