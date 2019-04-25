@@ -885,3 +885,22 @@ B is found in (A + A), so B is a rotated string of A.
         return res.substring(1);
     }
 ```
+
+**86.（921:Medium）Minimum Add to Make Parentheses Valid**
+* Loop through the input array.
+```
+    if encounter '(', push '(' into stack;
+    otherwise, ')', check if there is a matching '(' on top of stack; if no, increase the counter by 1; if yes, pop it out;
+    after the loop, count in the un-matched characters remaining in the stack.
+```
+* `Discuss还有代码更加精简的版本，但我认为提交的代码较容易理解，所以下次复习时需要学习一下更精简的算法`
+```
+public int minAddToMakeValid(String S) {
+    Deque<Character> stk = new ArrayDeque<>();
+    for (char c : S.toCharArray()) {
+        if (c == ')' && !stk.isEmpty() && stk.peek() == '(') { stk.pop(); } // pop out matched pairs.
+        else { stk.push(c); } // push in unmatched chars.
+    }
+    return stk.size();
+}
+```
