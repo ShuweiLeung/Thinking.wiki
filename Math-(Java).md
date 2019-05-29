@@ -745,7 +745,7 @@ x1,y1         |                   |
 * When X wins, O cannot move anymore, so `turns` must be 1. When O wins, X cannot move anymore, so `turns` must be 0. Finally, when we return, `turns` must be either 0 or 1, and X and O cannot win at same time. 在代码实现时，紧紧扣住这些条件进行判断即可。
 
 **65.（885:Medium）（非常经典题）Spiral Matrix III**
-* 根据example 2，我们可以发现当向右走或者向左走的时候，遍历的len总是在原来基础上加1，于是根据行走的步长，有序列:1,1,2,2,3,3,4,4...。所以，我们沿着当前方向行走len步，在行走过程中，若当前位置的元素不在grid上，我们不将其加入res结果集中，只增加当前已行走的步长i，当在该方向走完len步后，换方向，方向依次为east->south->west->north。参考代码如下：
+* 根据example 2，我们可以发现**当向右走或者向左走的时候，遍历的len总是在原来基础上加1**，于是根据行走的步长，有序列:1,1,2,2,3,3,4,4...。所以，我们沿着当前方向行走len步，在行走过程中，若当前位置的元素不在grid上，我们不将其加入res结果集中，只增加当前已行走的步长i，**当在该方向走完len步后，换方向**，方向依次为east->south->west->north。参考代码如下：
 ```
 public int[][] spiralMatrixIII(int R, int C, int r0, int c0) {
 	int[][] res = new int[R*C][2];
