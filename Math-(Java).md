@@ -743,3 +743,29 @@ x1,y1         |                   |
 **64.（794:Easy）（非常经典题）Valid Tic-Tac-Toe State**
 * When `turns` is 1, X moved. When `turns` is 0, O moved. `rows` stores the number of X or O in each row. `cols` stores the number of X or O in each column. `diag` stores the number of X or O in diagonal. `antidiag` stores the number of X or O in antidiagonal. When any of the value gets to 3, it means X wins. When any of the value gets to -3, it means O wins.
 * When X wins, O cannot move anymore, so `turns` must be 1. When O wins, X cannot move anymore, so `turns` must be 0. Finally, when we return, `turns` must be either 0 or 1, and X and O cannot win at same time. 在代码实现时，紧紧扣住这些条件进行判断即可。
+
+**65.（885:Medium）（非常经典题）Spiral Matrix III**
+* 根据example 2，我们可以发现当向右走或者向左走的时候，遍历的len总是在原来基础上加1，于是根据行走的步长，有序列:1,1,2,2,3,3,4,4...。所以，我们沿着当前方向行走len步，在行走过程中，若当前位置的元素不在grid上，我们不将其加入res结果集中，只增加当前已行走的步长i，当在该方向走完len步后，换方向，方向依次为east->south->west->north。参考代码如下：
+```
+public int[][] spiralMatrixIII(int R, int C, int r0, int c0) {
+	int[][] res = new int[R*C][2];
+	int[][] dir = new int[][] {{0, 1}, {1, 0}, {0, -1}, {-1, 0}}; // east, south, west, north
+	int len = 0, d = 0; // move <len> steps in the <d> direction
+	res[0] = new int[] {r0, c0};
+	int size = 1;
+	while(size < R*C) {
+	  if (d == 0 || d == 2) len++; // when move east or west, the length of path need plus 1，根据图片观察出的规律
+             for (int i = 0; i < len; i++) {
+                r0 += dir[d][0];
+                c0 += dir[d][1];
+                if (r0 >= 0 && r0 < R && c0 >= 0 && c0 < C) { // check valid，如果在grid中才加入res中
+                    res[size] = new int[] {r0, c0};
+                    size++;
+                }
+             }
+            d = (d + 1) % 4; // turn to next direction，遍历完这个方向的长度后，换方向
+        }
+		
+	return res;
+}
+```
