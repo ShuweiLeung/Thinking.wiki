@@ -1338,3 +1338,9 @@ public int maxDistToClosest(int[] seats) {
         return result;
     }
 ```
+
+**122.（540:Medium）（非常非常经典题）Single Element in a Sorted Array**
+* 感觉是一辆比较tricky的题目，需要观察题目例子的特征，才能给出符合要求的答案。正如题目的限制条件所说，如果需要在O(logn)时间复杂度下解决这个问题，一定是要用到**二分查找**。
+* 因为题目中给的条件是**sorted array**，我们观察例子 [1,1,**2**,3,3,4,4,8,8]，**假如当索引i左侧没有只出现一次的数字，那么所有左侧所有的数字都是两两配对的，也就是说2j和2j+1两个数字一定是相等的。但是，若当索引i是偶数时，它和i+1位置的数字不相等；或者，当索引i是奇数时，它和i-1位置的数字不相等，那么这两种情况就说明，在索引i及其左侧一定是有一个只出现一次的落单数字**。
+* 此外，我们还能发现，**落单的数字一定是在偶数索引位置上**。
+* 基于以上分析，我们可以写出binary search的解法，具体可以参考代码实现。参考视频：[花花讲解视频](https://zxi.mytechroad.com/blog/algorithms/binary-search/leetcode-540-single-element-in-a-sorted-array/)
