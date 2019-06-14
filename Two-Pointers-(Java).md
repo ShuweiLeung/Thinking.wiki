@@ -110,3 +110,6 @@ We count and sum, and it will be out answer.
 
 **9.（904:Medium）（非常经典题）Fruit Into Baskets**
 * 该题应该算作比较典型的**滑动窗口问题**（**双指针**），我们用一个变量`types`记录当前窗口内的fruit种类，当fruit种类达到两个时，我们就右移左边界，删除左边界指向的fruit直到当前篮子里只有一种水果，然后我们再将新水果加入篮子中，每次循环都需要更新`res`变量。具体思路可以参看代码实现
+
+**10.（986:Medium）（非常经典题）Interval List Intersections**
+* 该题维护两个指针分别指向A和B数组，当当前的两个区间有相交时，将interception加入res结果集中，然后比较两个区间结束的位置，将结束位置靠前的指针向后移动一个单位。
