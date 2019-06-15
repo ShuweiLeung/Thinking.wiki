@@ -792,3 +792,23 @@ public int find(int[] roots, int id) {
         }
     }
 ```
+
+**53.（487:Medium）（非常非常经典题）Max Consecutive Ones II**
+* 我们需要用一个变量`curr`来记录当前连续1的个数，那么当遇到了0的时候，因为我们有一次0变1的机会，所以我们遇到0了还是要累加`curr`。然后我们此时需要用另外一个变量`pre`来保存当前`curr`的值，然后`curr`重置为0，以便于让`curr`一直用来统计纯连续1的个数，然后我们每次都用用`pre+curr`来更新结果res。具体意会的代码如下：
+```
+public int findMaxConsecutiveOnes(int[] nums) {
+    if(nums == null || nums.length == 0)
+        return 0;
+    int res = 0, preCnt = 0, curCnt = 0;
+    for (int i = 0; i < nums.length; i++) {
+        //这里不判断当前i指向的数字是否为1，均将curCnt加一，是因为题目允许翻转一个0，当当前的数字是0时，由下面的if语句handle
+        curCnt++; //该思路是把所有翻转的1都归咎到前半段上
+        if (nums[i] == 0) {
+            preCnt = curCnt; //如果nums=[1,1,1,0,1,1],当i=3时，preCnt是4，curCnt是0; 如果nums=[1,1,1,0,0,1], i=4，那么此时preCnt=1, curCnt=0
+            curCnt = 0;
+        }
+        res = Math.max(res, preCnt + curCnt);
+    }
+    return res;
+}
+```
