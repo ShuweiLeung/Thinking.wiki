@@ -114,7 +114,7 @@ We count and sum, and it will be out answer.
 **10.（986:Medium）（非常经典题）Interval List Intersections**
 * 该题维护两个指针分别指向A和B数组，当当前的两个区间有相交时，将interception加入res结果集中，然后比较两个区间结束的位置，将结束位置靠前的指针向后移动一个单位。
 
-**11.（1004:Medium）（非常经典题）Max Consecutive Ones III**
+**11.（1004:Medium）（非常非常经典题）Max Consecutive Ones III**
 * 该题可以转化为，寻找包含最多K个0的最长subarray。参考代码如下(含注释)：
 ```
 //维持一个窗口，统计窗口中0的个数，保证窗口中0的个数小于等于K
