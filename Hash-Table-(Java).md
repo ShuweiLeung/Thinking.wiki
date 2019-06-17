@@ -297,3 +297,33 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **44.（359:Easy）Logger Rate Limiter**
 * 该题只需要初始化一个HashMap，使得key是log，value是该log打印的时间。当每次输入一个新的log的时候，查找map中是否之前存在，若不存在则将该log和打印时间输入map；否则判断上一次的打印时间和当前输入时间是否差10，若差10，则更新打印的timestamp为当前时间并返回true，否则返回false，不修改map。
+
+**45.（981:Medium）Time Based Key-Value Store**
+* 该题的关键是如何设计数据结构，采取**两层TreeMap**，利用TreeMap的key值自动排序的性质，调用floorKey方法获得小于给定timestamp的最大prev_timestamp。在第二层的TreeMap中使用timestamp作为key值，是因为传入的string类型value可能会有重复，但timestamp理论上来讲不会出现duplicate.
+```
+    private Map<String,TreeMap<Integer,String>> map;
+
+    /** Initialize your data structure here. */
+    public TimeMap() {
+        map = new HashMap<>();
+    }
+
+    public void set(String key, String value, int timestamp) {
+        if(!map.containsKey(key)) {
+            map.put(key,new TreeMap<>());
+        }
+        map.get(key).put(timestamp,value);
+    }
+
+    public String get(String key, int timestamp) {
+        TreeMap<Integer,String> treeMap = map.get(key);
+        if(treeMap==null) {
+            return "";
+        }
+        Integer floor = treeMap.floorKey(timestamp);
+        if(floor==null) {
+            return "";
+        }
+        return treeMap.get(floor);
+    }
+```
