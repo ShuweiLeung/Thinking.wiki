@@ -113,3 +113,26 @@ We count and sum, and it will be out answer.
 
 **10.（986:Medium）（非常经典题）Interval List Intersections**
 * 该题维护两个指针分别指向A和B数组，当当前的两个区间有相交时，将interception加入res结果集中，然后比较两个区间结束的位置，将结束位置靠前的指针向后移动一个单位。
+
+**11.（1004:Medium）（非常经典题）Max Consecutive Ones III**
+* 该题可以转化为，寻找包含最多K个0的最长subarray。参考代码如下(含注释)：
+```
+//维持一个窗口，统计窗口中0的个数，保证窗口中0的个数小于等于K
+public int longestOnes(int[] A, int K) {
+    int i = 0, j; //窗口的两个边界
+    int res = 0; //最长连续0的个数
+    for (j = 0; j < A.length; ++j) {
+        if (A[j] == 0) K--; //当当前j指向的元素为0时，将K减一
+        if(K < 0){ //如果K<0,说明窗口中的0个数超标，需要移动左边界
+            while(A[i] != 0){ //找到i后边的第一个0位置
+                i++;
+            }
+            //此时i指向的是后面的第一个0，略去
+            i++; //移向当前0的下一位
+            K++;
+        }
+        res = Math.max(res, j - i + 1); //更新res变量
+    }
+    return res;
+}
+```
