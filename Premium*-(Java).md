@@ -813,4 +813,34 @@ public int findMaxConsecutiveOnes(int[] nums) {
 }
 ```
 
-**54.（249:Medium）（非常经典题）Group Shifted Strings**
+**54.（249:Medium）（经典题）Group Shifted Strings**
+* 该道题的**核心**是：例如'cbd','efg','xyz'都能用'abc'类型来表示，因为它们长度相同，且与'abc'的偏移一致。所以我们需要找出每个string字符串序列的类型，并将它们归类在一起
+```
+public List<List<String>> groupStrings(String[] strings) {
+    List<List<String>> result = new ArrayList<List<String>>();
+    Map<String, List<String>> map = new HashMap<String, List<String>>(); //map的key就是上面的类型，如'abc'
+    for (String str : strings) {
+        int offset = str.charAt(0) - 'a'; //计算偏移量
+        String key = "";
+        //下面计算当前字符串str的类型
+        for (int i = 0; i < str.length(); i++) {
+            char c = (char) (str.charAt(i) - offset);
+            if (c < 'a') {
+                c += 26;
+            }
+            key += c;
+        }
+        if (!map.containsKey(key)) { //看看之前是否有该类型出现过
+            List<String> list = new ArrayList<String>();
+            map.put(key, list);
+        }
+        map.get(key).add(str);
+    }
+    for (String key : map.keySet()) { //整理成符合题目要求格式的结果集
+        List<String> list = map.get(key);
+        Collections.sort(list); //对每个类型的list进行字母序排序
+        result.add(list);
+    }
+    return result;
+}
+```
