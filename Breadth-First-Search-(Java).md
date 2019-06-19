@@ -62,3 +62,45 @@ We also count how many building each '0' can be reached. It is stored in reach[]
 Finally, we can traverse the distance[][] matrix to get the point having shortest distance to all buildings. O(m*n)
 
 The total time complexity will be O(m^2*n^2), which is quite high!
+
+**7.（752:Medium）（非常经典题）Open the Lock**
+* **计算最大最小值，一般有两种思路：DP和BFS，因为该题感觉更像是图，所以下面应用BFS进行求解**
+```
+public int openLock(String[] deadends, String target) {
+    Queue<String> q = new LinkedList<>(); //有效的字符串，图中的中间结点
+    Set<String> deads = new HashSet<>(Arrays.asList(deadends)); //死胡同集合
+    Set<String> visited = new HashSet<>(); // BFS也算是递归的一种，所以也需要visited集合
+    q.offer("0000");
+    visited.add("0000");
+    int level = 0;
+    while(!q.isEmpty()) {
+        int n = q.size(); //当前层的有效字符串个数
+        while(n > 0) {
+            String s = q.poll();
+            if(deads.contains(s)) { //如果是无效字符串，将遍历过的数量减一
+                n --;
+                continue;
+            }
+            if(s.equals(target)) return level;
+            StringBuilder sb = new StringBuilder(s);
+            for(int i = 0; i < 4; i ++) { //修改每一个位置上的字符
+                char c = sb.charAt(i);
+                //因为密码锁转动的方向有两个
+                String s1 = sb.substring(0, i) + (c == '9' ? 0 : c - '0' + 1) + sb.substring(i + 1); //向前转动密码锁
+                String s2 = sb.substring(0, i) + (c == '0' ? 9 : c - '0' - 1) + sb.substring(i + 1); //向后转动密码锁
+                if(!visited.contains(s1) && !deads.contains(s1)) {
+                    q.offer(s1);
+                    visited.add(s1);
+                }
+                if(!visited.contains(s2) && !deads.contains(s2)) {
+                    q.offer(s2);
+                    visited.add(s2);
+                }
+            }
+            n --;
+        }
+        level ++; //进行下一层的BFS遍历
+    }
+    return -1;
+}
+```
