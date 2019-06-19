@@ -780,3 +780,21 @@ Observe the recursive problem. The variances are:
 Therefore, we can store these two variables as the memo to speed up DFS (then it's a **Top Down DP**)
 
 * 具体思路请参考代码和注释
+
+**59.（1027:Medium）（非常经典题）Longest Arithmetic Sequence**
+* 该题是典型的DP问题，对某一索引j上的数字A[j]，计算A[j]与所有A[i],i<j的所有数字的差，并在此基础上更新以当前A[j]为尾，方差为`A[j]-A[i]`的等差数列的最大长度，代码如下：
+```
+public int longestArithSeqLength(int[] A) {
+    int res = 2, n = A.length;
+    HashMap<Integer, Integer>[] dp = new HashMap[n]; 
+    for (int j = 0; j < A.length; j++) {
+        dp[j] = new HashMap<>(); //key是等差，value是以该A[j]为尾的相同等差的数列的最大长度
+        for (int i = 0; i < j; i++) {
+            int d = A[j] - A[i];
+            dp[j].put(d, dp[i].getOrDefault(d, 1) + 1);
+            res = Math.max(res, dp[j].get(d)); //更新结果集
+        }
+    }
+    return res;
+}
+```
