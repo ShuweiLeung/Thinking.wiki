@@ -844,3 +844,39 @@ public List<List<String>> groupStrings(String[] strings) {
     return result;
 }
 ```
+
+**55.（536:Medium）（非常非常经典题）Construct Binary Tree from String**
+* **该题使用recursive来构建树，在每一层递归过程中，先处理根节点，然后利用括号匹配原则，依次扫描出左子树的字符串序列和右子树的字符串序列，然后对左右子树的字符串分别进行递归调用建树**。参考代码如下：
+```
+public TreeNode str2tree(String s) {
+    // Base case
+    if (s.length() == 0) return null; //空结点
+
+    // Create root
+    int i = 0, j = 0;
+    while (j < s.length() && (Character.isDigit(s.charAt(j)) || s.charAt(j) == '-')) j++;  //可能树节点的值为1234，多位数字
+    TreeNode root = new TreeNode(Integer.parseInt(s.substring(i, j)));
+
+    //到该位置，j指向的应该是最外层左括号的索引
+
+    // Left child
+    if (j < s.length()) {
+        i = j; //当前i指向的是下一层左子树左括号的位置
+        int count = 1; //count计算括号未匹配的数量，1代表初始时为左括号
+        while (j + 1 < s.length() && count != 0) { //count=0代表所有括号均已匹配，下一层的遍历结束，进行深层次递归处理
+            j++; //此时指向下一层的第一个数字
+            if (s.charAt(j) == ')') count--; //右括号count--
+            if (s.charAt(j) == '(') count++; //左括号count++
+        }
+        root.left = str2tree(s.substring(i + 1, j)); // i+1才是下一层数字真正开始的地方，j现在指向下一层左子树的右括号位置
+    }
+
+    j++; //j现在指向下一层右子树的左括号位置
+    // Right child
+    if (j < s.length()) {
+        root.right = str2tree(s.substring(j + 1, s.length() - 1));
+    }
+
+    return root;
+}
+```
