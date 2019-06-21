@@ -915,3 +915,6 @@ public int depthSumInverse(List<NestedInteger> nestedList) {
     return totalSum;
 }
 ```
+
+**58.（362:Medium）（经典题）Design Hit Counter**
+* Use a **queue** to record the information of all the hits. **Each time we call the function getHits( ), we have to delete the elements which hits beyond 5 mins (300). The result would be the length of the queue.**
