@@ -885,3 +885,33 @@ public TreeNode str2tree(String s) {
 * For this question we need to take bottom-up approach. The key is to find the height of each node. Here **the definition of height** is:
 `The height of a node is the number of edges from the node to the deepest leaf`. 
 * I used a helper function to return the height of current node. According to the definition, **the height of leaf is 0**. `h(node) = 1 + max(h(node.left), h(node.right))`.
+
+**57.（364:Medium）（非常经典题）Nested List Weight Sum II**
+* 该题的思路是：**在计算某一层的数字和时，都要考虑该层以上的各数字之和，从而加入了权重的概念**，如下例所示
+* 例如 `list=[3,[2,[1]]]`，`sum = 3 + (3 + 2) + (3 + 2 + 1)`，分别代表第三层，第二层，第一层的数字和。参考代码如下：
+```
+public int depthSumInverse(List<NestedInteger> nestedList) {
+    int prevSum = 0, totalSum = 0; // preSum代表当前层以上各层的数字之和，totalSum代表到目前层为止的所有数字和
+    Queue<NestedInteger> queue = new LinkedList<>();
+    for (NestedInteger ni : nestedList) {
+        queue.add(ni);
+    }
+
+    while (!queue.isEmpty()) {
+        int size = queue.size(), levelSum = 0; //levelSum代表当前层的和,不考虑当前层以上各层数字的和
+        for (int i = 0; i < size; i++) {
+            NestedInteger current = queue.poll();
+            if (current.isInteger()) {
+                levelSum += current.getInteger();
+            } else {
+                for (NestedInteger ni: current.getList()) {
+                    queue.add(ni);
+                }
+            }
+        }
+        prevSum += levelSum; // 将当前层以上各层数字的和也考虑进去
+        totalSum += prevSum;
+    }
+    return totalSum;
+}
+```
