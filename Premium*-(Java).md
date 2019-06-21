@@ -880,3 +880,8 @@ public TreeNode str2tree(String s) {
     return root;
 }
 ```
+
+**56.（366:Medium）（非常经典题）Find Leaves of Binary Tree**
+* For this question we need to take bottom-up approach. The key is to find the height of each node. Here **the definition of height** is:
+`The height of a node is the number of edges from the node to the deepest leaf`. 
+* I used a helper function to return the height of current node. According to the definition, **the height of leaf is 0**. `h(node) = 1 + max(h(node.left), h(node.right))`.
