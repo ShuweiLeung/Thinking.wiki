@@ -1346,7 +1346,7 @@ public int maxDistToClosest(int[] seats) {
 * 基于以上分析，我们可以写出binary search的解法，具体可以参考代码实现。参考视频：[花花讲解视频](https://zxi.mytechroad.com/blog/algorithms/binary-search/leetcode-540-single-element-in-a-sorted-array/)
 
 **123.（334:Medium）（非常经典题）Increasing Triplet Subsequence**
-* **The main idea **is keep two values when check all elements in the array: the minimum value min until now and the second minimum value secondMin from the minimum value's position until now. Then if we can find the third one that larger than those two values at the same time, it must exists the triplet subsequence and return true.
+* **The main idea** is keep two values when check all elements in the array: the minimum value min until now and the second minimum value secondMin from the minimum value's position until now. Then if we can find the third one that larger than those two values at the same time, it must exists the triplet subsequence and return true.
 * What need to be careful is: we need to include the condition that some value has the same value with minimum number（当当前位置的数字与之前最小的数字相同时，并不更新次小的数字，相当于将之前的次小数看作无效，因为我们要的是递增的子序列，需要考虑次序关系）, otherwise this condition will cause the secondMin change its value.
 * 参考代码如下：
 ```
