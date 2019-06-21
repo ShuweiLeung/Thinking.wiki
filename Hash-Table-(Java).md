@@ -327,3 +327,6 @@ public int leastBricks(List<List<Integer>> wall) {
         return treeMap.get(floor);
     }
 ```
+
+**46.（987:Medium）（经典题）Vertical Order Traversal of a Binary Tree**
+* 该题是典型的**二叉树DFS和HashTable结合**的一道题，我们**利用TreeMap和PriorityQueue的自动排序特性**，根据坐标(x,y)，将对应位置的values都整理到一起，最后依次遍历建立res结果集返回即可。
