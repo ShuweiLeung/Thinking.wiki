@@ -1344,3 +1344,19 @@ public int maxDistToClosest(int[] seats) {
 * 因为题目中给的条件是**sorted array**，我们观察例子 [1,1,`2`,3,3,4,4,8,8]，**假如当索引i左侧没有只出现一次的数字，那么所有左侧的数字都是两两配对的，也就是说2j和2j+1两个数字一定是相等的。但是，若当索引i是偶数时，它和i+1位置的数字不相等；或者，当索引i是奇数时，它和i-1位置的数字不相等，那么这两种情况就说明，在索引i及其左侧一定是有一个只出现一次的落单数字**。
 * 此外，我们还能发现，**落单的数字一定是在偶数索引位置上**。
 * 基于以上分析，我们可以写出binary search的解法，具体可以参考代码实现。参考视频：[花花讲解视频](https://zxi.mytechroad.com/blog/algorithms/binary-search/leetcode-540-single-element-in-a-sorted-array/)
+
+**123.（334:Medium）（非常经典题）Increasing Triplet Subsequence**
+* **The main idea **is keep two values when check all elements in the array: the minimum value min until now and the second minimum value secondMin from the minimum value's position until now. Then if we can find the third one that larger than those two values at the same time, it must exists the triplet subsequence and return true.
+* What need to be careful is: we need to include the condition that some value has the same value with minimum number（当当前位置的数字与之前最小的数字相同时，并不更新次小的数字，相当于将之前的次小数看作无效，因为我们要的是递增的子序列，需要考虑次序关系）, otherwise this condition will cause the secondMin change its value.
+* 参考代码如下：
+```
+public boolean increasingTriplet(int[] nums) {
+    int min = Integer.MAX_VALUE, secondMin = Integer.MAX_VALUE; //当当前的数同时大于最小的数和次小的数时，返回true
+    for(int num : nums){
+        if(num <= min) min = num; //当当前的数比最小的数还小时(或等于)，次小的数不更新相当于无效，因为考虑到了次序关系
+        else if(num < secondMin) secondMin = num;
+        else if(num > secondMin) return true;
+    }
+    return false;
+}
+```
