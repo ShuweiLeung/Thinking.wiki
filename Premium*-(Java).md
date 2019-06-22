@@ -918,3 +918,24 @@ public int depthSumInverse(List<NestedInteger> nestedList) {
 
 **58.（362:Medium）（经典题）Design Hit Counter**
 * Use a **queue** to record the information of all the hits. **Each time we call the function getHits( ), we have to delete the elements which hits beyond 5 mins (300). The result would be the length of the queue.**
+
+**59.（156:Medium）（经典题）Binary Tree Upside Down**
+* 对于子树A，其上的各节点的父子兄弟关系顺时针移动一个单位就是变换后的子树.对于一个有着左右孩子的子树，它的左子树根节点成为新的root，root变成新子树的右结点，原来的右子树根节点变成新子树的左结点。参考代码如下：
+```
+public TreeNode upsideDownBinaryTree(TreeNode root) {
+    if (root == null || root.left == null && root.right == null)
+        return root;
+
+    TreeNode newRoot = upsideDownBinaryTree(root.left); //找新的根节点
+
+    //构建新的子树关系
+    root.left.left = root.right;
+    root.left.right = root;
+
+    //将新子树的原来root结点左右子树置空
+    root.left = null;
+    root.right = null;
+
+    return newRoot;
+}
+```
