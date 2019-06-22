@@ -910,3 +910,7 @@ public int minAddToMakeValid(String S) {
 
 **88.（710:Easy）Unique Morse Code Words**
 * 按题目所给的映射关系进行拼接即可，将转化后的字符串存入set中去重，最后函数返回set的size。
+
+**89.（937:Easy）Reorder Log Files**
+* 该题的思路：先把两类字符串分开，然后对纯字母的那些进行排序， 最后合并结果就好。
+* 另外一个关注点是：复习Comparator类的构造
