@@ -942,3 +942,31 @@ public TreeNode upsideDownBinaryTree(TreeNode root) {
 
 **60.（244:Medium）（非常经典题）Shortest Word Distance II**
 * 我们用一个map存储数组中的每一个单词及其出现的所有位置。然后维护两个指向输入的两个字符串对应的位置list指针，move forward比较找出最小的差值。具体思路可参考代码实现。
+
+**61.（254:Medium）（非常经典题）Factor Combinations**
+* 该题就是使用典型的recursive DFS的方法，将因子从小到大进行尝试，看看是否能被当前的数字整除，若能整除则加入到当前的path list里，注意，因子的尝试要保证从小到大，这样才能保证答案的结果唯一，不重复。参考代码如下：
+```
+public List<List<Integer>> getFactors(int n) {
+    List<List<Integer>> result = new ArrayList<List<Integer>>(); //结果集
+    helper(result, new ArrayList<Integer>(), n, 2); //DFS函数, start从2开始，不考虑因子1及其本身
+    return result;
+}
+
+public void helper(List<List<Integer>> result, List<Integer> item, int n, int start){
+    if (n <= 1) {
+        if (item.size() > 1) { // 判断是否为一个有效的factor combination
+            result.add(new ArrayList<Integer>(item));
+        }
+        return;
+    }
+
+    // 尝试所有可能的factor，注意因子是从start开始尝试，这样可以保证因子是升序记录的，最终的结果不会有重复
+    for (int i = start; i <= n; ++i) {
+        if (n % i == 0) {
+            item.add(i); //加上i
+            helper(result, item, n/i, i); //注意下一层循环的起始因子值是i，而不是当前层的start，去重复
+            item.remove(item.size()-1); //去掉i
+        }
+    }
+}
+```
