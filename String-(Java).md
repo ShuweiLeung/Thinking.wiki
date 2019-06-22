@@ -905,5 +905,8 @@ public int minAddToMakeValid(String S) {
 }
 ```
 
-**87.（709:Medium）（经典题）To Lower Case**
-* 利用ASCII码进行大小写的转化即可`char-'A'+'a'`.
+**87.（709:Easy）（经典题）To Lower Case**
+* **利用ASCII码进行大小写的转化**即可`char-'A'+'a'`.
+
+**88.（710:Easy）Unique Morse Code Words**
+* 按题目所给的映射关系进行拼接即可，将转化后的字符串存入set中去重，最后函数返回set的size。
