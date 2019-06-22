@@ -904,3 +904,6 @@ public int minAddToMakeValid(String S) {
     return stk.size();
 }
 ```
+
+**87.（709:Medium）（经典题）To Lower Case**
+* 利用ASCII码进行大小写的转化即可`char-'A'+'a'`.
