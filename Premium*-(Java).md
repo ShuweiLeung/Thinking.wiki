@@ -939,3 +939,6 @@ public TreeNode upsideDownBinaryTree(TreeNode root) {
     return newRoot;
 }
 ```
+
+**60.（244:Medium）（非常经典题）Shortest Word Distance II**
+* 我们用一个map存储数组中的每一个单词及其出现的所有位置。然后维护两个指向输入的两个字符串对应的位置list指针，move forward比较找出最小的差值。具体思路可参考代码实现。
