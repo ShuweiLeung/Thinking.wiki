@@ -293,3 +293,31 @@ group[i] = -1 means node i has been grouped to -1.
         return true;
     }
 ```
+
+**23.（427:Medium）（非常非常经典题）Construct Quad Tree**
+* 将区域平均的划分为四块，分别对应四个孩子，然后对每个区域的所有cell都进行遍历访问，观察他们的值是否相同，若均相同则说明该块区域是leaf结点，否则将该块区域继续划分为四块，直到区域内所有cell的值均相同为止。参考代码如下：
+```
+//DFS recursive遍历建树
+public Node construct(int[][] g) { return build(0, 0, g.length - 1, g.length - 1, g);}
+
+Node build(int r1, int c1, int r2, int c2, int[][] g) {
+    if (r1 > r2 || c1 > c2) return null;
+    boolean isLeaf = true;
+    int val = g[r1][c1];
+    for (int i = r1; i <= r2; i++)
+        for (int j = c1; j <= c2; j++)  //判断在指定的区域内是否grid的值全部相同，若全相同则说明该层遍历的是叶子结点
+            if (g[i][j] != val) {
+                isLeaf = false;
+                break;
+            }
+    if (isLeaf) //如果是叶子结点，它的四个孩子均为空，value值与cell的值相同
+        return new Node(val == 1, true, null, null, null, null);
+    int rowMid = (r1 + r2) / 2, colMid = (c1 + c2) / 2;
+    //如果不是叶子结点，则将当前层传入的区域再划分为4块，分别是左上、右上、左下、右下，对应四个孩子
+    return new Node(false, false,
+            build(r1, c1, rowMid, colMid, g),//top left
+            build(r1, colMid + 1, rowMid, c2, g),//top right
+            build(rowMid + 1, c1, r2, colMid, g),//bottom left
+            build(rowMid + 1, colMid + 1, r2, c2, g));//bottom right
+}
+```
