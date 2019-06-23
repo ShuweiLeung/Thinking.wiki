@@ -120,3 +120,8 @@ Space: `O(n)`
 
 **13.（497:Medium）（经典题）Random Point in Non-overlapping Rectangles**
 * 用一个map保存面积和矩形信息，key是当前为止的矩形总共包括多少个整数坐标点，value是当前遍历的矩形的坐标。我们首先在area面积的基础上随机找到一个矩形，然后再以该矩形的长和宽为基准随机找该矩形的一个坐标。
+
+**14.（911:Medium）（非常经典题）Online Election**
+* 该题题意是：先输入两个同样长度的整数数组，分别代表时间(time)和人物(person), {time[i], person[i]}表示在time[i]投票给person[i]
+然后对任意一个时间，返回当前时间谁的票数最多。
+* 我们在初始化的时候用一个Map来存储在固定的投票时间t，获得最高票数的人lead。然后在query时间t的最高票数获得者时时，我们查找floor time，即比t小的最大时间t'时刻的最高票数者。
