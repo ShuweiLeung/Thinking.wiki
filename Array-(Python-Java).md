@@ -1360,3 +1360,6 @@ public boolean increasingTriplet(int[] nums) {
     return false;
 }
 ```
+
+**124.（912:Medium）（经典题）Sort an Array**
+* 考察的就是排序算法，需要温习
