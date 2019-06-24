@@ -79,3 +79,7 @@
        nums[j] = temp;
     }
 ```
+
+**2.（220:Medium）（非常经典题）Contains Duplicate III**
+* 该题利用TreeSet的自动排序特性，并且利用TreeSet自带的两个API，分别是`ceiling(E e): Returns the least element in this set greater than or equal to the given element, or null if there is no such element.`和`floor(E e): Returns the greatest element in this set less than or equal to the given element, or null if there is no such element.`
+* 我们维护一个长度最大为k的滑动窗口(利用TreeSet和遍历的索引i来保证)，保证数字的位置范围是在k之内的。
