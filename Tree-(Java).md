@@ -735,3 +735,7 @@ private Node deserializeHelper(Queue<String> q){
 **71.（1008:Medium）（非常非常经典题）Construct Binary Search Tree from Preorder Traversal**
 * For each node, we use an int array to record the information `[# of nodes in the subtree (include itself), # of total coins in the subtree (include itself)]`. Then we know that for a certain node, if there are `more coins than nodes` in the subtree, the node must "contribute" the redundant coins to its parent. Else, if there are `more nodes than coins` in the subtree, then the node must take some coins from the parent.
 * Both of these two operations will create moves in the tree. And we just need to add the `absolute value` of the (# nodes - # coins) to the final result because the move can be "contribute" or "take". The time complexity is O(n) because we are just traversing the tree.
+
+**72.（1026:Medium）（非常经典题）Maximum Difference Between Node and Ancestor**
+* We pass the minimum and maximum values to the children. At the leaf node, we return `max - min` through the path from the root to the leaf.
+* 自上而下把路径上的最大最小值传下去即可，在子树的末端即叶子结点处进行最大最小值差值的比较
