@@ -739,3 +739,6 @@ private Node deserializeHelper(Queue<String> q){
 **72.（1026:Medium）（非常经典题）Maximum Difference Between Node and Ancestor**
 * We pass the minimum and maximum values to the children. At the leaf node, we return `max - min` through the path from the root to the leaf.
 * 自上而下把路径上的最大最小值传下去即可，在子树的末端即叶子结点处进行最大最小值差值的比较
+
+**73.（938:Easy）（经典题）Range Sum of BST**
+* 可以利用BST的性质来进行剪枝，只将在[L,R]范围内的值进行求和。
