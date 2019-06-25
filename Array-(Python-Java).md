@@ -1363,3 +1363,6 @@ public boolean increasingTriplet(int[] nums) {
 
 **124.（912:Medium）（经典题）Sort an Array**
 * 考察的就是排序算法，需要温习
+
+**125.（1002:Medium）Find Common Characters**
+* 计算每个单词里各个字符的出现频率,取所有单词的字符出现频率的最小值。
