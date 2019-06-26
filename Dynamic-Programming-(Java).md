@@ -801,3 +801,31 @@ public int longestArithSeqLength(int[] A) {
 
 **60.（1048:Medium）（非常经典题）Longest String Chain**
 * 该题一看就是一个典型的DP问题。为了使用DP，我们在这里使用bottom-up的思路，首先根据word的长度将数组进行排序，然后遍历每一个单词，通过尝试删除每一个位置上的字母构成新单词，查看当前的单词是否为之前单词的successor，并维护一个`max`变量记录当前单词对应chain的最大长度，最后将其存入字典中。
+
+**61.（918:Medium）（非常非常经典题）Maximum Sum Circular Subarray**
+* So there are two case:
+1. The first is that the subarray take only a middle part, and we know how to find the max subarray sum.
+2。 The second is that the subarray take a part of head array and a part of tail array. We can transfer this case to the first one. **The maximum result equals to the total sum minus the minimum subarray sum.**
+
+Here is a diagram:
+
+![](https://assets.leetcode.com/users/motorix/image_1538888300.png)
+
+So the max subarray circular sum equals to `max(the max subarray sum, the total sum - the min subarray sum)`.
+
+* **Corner case**: If all numbers are negative, `maxSum = max(A)` and `minSum = sum(A)`. In this case, `max(maxSum, total - minSum) = 0`, which means the sum of an empty subarray. According to the deacription, We need to return the `max(A)`, instead of sum of an empty subarray. So we return the `maxSum` to handle this corner case.
+
+```
+public int maxSubarraySumCircular(int[] A) {
+    int total = 0, maxSum = -30000, curMax = 0, minSum = 30000, curMin = 0;
+    for (int a : A) {
+        curMax = Math.max(curMax + a, a); //以当前数字结尾和以当前数字开头的两种情况
+        maxSum = Math.max(maxSum, curMax); //总的最大值
+        curMin = Math.min(curMin + a, a); //以当前数字结尾和以当前数字开头的两种情况
+        minSum = Math.min(minSum, curMin); //总的最小值
+        total += a; //数组求和
+    }
+    //若数组中全为负数，不能返回0，subarray不能为空
+    return maxSum > 0 ? Math.max(maxSum, total - minSum) : maxSum; //当maxSum大于0时，说明数组中存在正数，否则说明数组中全为负数，返回最大的那个负数
+}
+```
