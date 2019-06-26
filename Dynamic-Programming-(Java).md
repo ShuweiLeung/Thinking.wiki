@@ -805,7 +805,7 @@ public int longestArithSeqLength(int[] A) {
 **61.（918:Medium）（非常非常经典题）Maximum Sum Circular Subarray**
 * So there are two case:
 1. The first is that the subarray take only a middle part, and we know how to find the max subarray sum.
-2。 The second is that the subarray take a part of head array and a part of tail array. We can transfer this case to the first one. **The maximum result equals to the total sum minus the minimum subarray sum.**
+2. The second is that the subarray take a part of head array and a part of tail array. We can transfer this case to the first one. **The maximum result equals to the total sum minus the minimum subarray sum.**
 
 Here is a diagram:
 
