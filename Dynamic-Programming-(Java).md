@@ -798,3 +798,6 @@ public int longestArithSeqLength(int[] A) {
     return res;
 }
 ```
+
+**60.（1048:Medium）（非常经典题）Longest String Chain**
+* 该题一看就是一个典型的DP问题。为了使用DP，我们在这里使用bottom-up的思路，首先根据word的长度将数组进行排序，然后遍历每一个单词，通过尝试删除每一个位置上的字母构成新单词，查看当前的单词是否为之前单词的successor，并维护一个`max`变量记录当前单词对应chain的最大长度，最后将其存入字典中。
