@@ -1369,3 +1369,6 @@ public boolean increasingTriplet(int[] nums) {
 
 **126.（821:Easy）(非常非常经典题)Shortest Distance to a Character**
 * **Two pass**: First forward pass to find shortest distant to character on left. Second backward pass to find shortest distant to character on right.
+
+**127.（941:Easy）(经典题)Valid Mountain Array**
+* Two pointers climb from left and from right separately. If they are climbing the same mountain, they will meet at the same point.
