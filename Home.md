@@ -1,3 +1,12 @@
 Welcome to wiki!
 
 Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Pointers -> Heap -> Queue -> Greedy -> Dynamic Programming -> Depth-first Search -> Breadth-first Search -> Binary Search -> Backtracking -> Bit Manipulation -> Design(未全部做完)
+
+1. 单调栈
+2. Two pass(forward and backward)
+3. Two pointers
+4. Sliding window
+5. Dynamic programming
+6. Greedy
+7. Stack
+8. PriorityQueue
