@@ -1366,3 +1366,6 @@ public boolean increasingTriplet(int[] nums) {
 
 **125.（1002:Medium）Find Common Characters**
 * 计算每个单词里各个字符的出现频率,取所有单词的字符出现频率的最小值。
+
+**126.（821:Easy）(非常非常经典题)Shortest Distance to a Character**
+* **Two pass**: First forward pass to find shortest distant to character on left. Second backward pass to find shortest distant to character on right.
