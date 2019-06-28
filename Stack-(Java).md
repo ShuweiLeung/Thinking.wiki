@@ -178,3 +178,6 @@ so the result is "acdb"
 
 **18.（853:Medium）（非常经典题）Car Fleet**
 * Calculate time needed to arrive the target, sort by the start position. Loop on each car from the end to the beginning since `a car can never pass another car ahead of it, but it can catch up to it, and drive bumper to bumper at the same speed` **越靠近终点的车辆越可能最先到达**. `cur` records the current biggest time (the slowest). If another car needs less or equal time than cur, it can catch up this car. Otherwise it will become the new slowest car, that is new lead of a car fleet **到达时间越长的车辆越可能成为制约后边车辆的fleet**.
+
+**19.（1047:Easy）（经典题）Remove All Adjacent Duplicates In String**
+* 用**stack**来解决这个问题非常容易和巧妙。
