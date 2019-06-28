@@ -742,3 +742,6 @@ private Node deserializeHelper(Queue<String> q){
 
 **73.（938:Easy）（经典题）Range Sum of BST**
 * 可以利用BST的性质来进行剪枝，只将在[L,R]范围内的值进行求和。
+
+**74.（965:Easy）Univalued Binary Tree**
+* 只要子树非空，就比较子树上的值与根节点的值是否相等
