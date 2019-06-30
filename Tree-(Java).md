@@ -750,3 +750,28 @@ private Node deserializeHelper(Queue<String> q){
 * For all combinations of left and right number of children: 1. Recurse into left and right subtree; 2. Combine results
 * Note that there is no valid answer for even number of nodes, so we may add an early exit there.
 * 核心思路是，我们**用recursive的方法，用给定的剩余节点数构建所有可能的满二叉树，并返回给上层用于拼接**。
+```
+public List<TreeNode> allPossibleFBT(int N) {
+    List<TreeNode> list = new ArrayList<>(); //用当前层的剩余结点个数N构建的所有可能的满二叉树
+    if (N % 2 == 0) return list; //当N为偶数时，肯定不可能构建成满二叉树
+    if (N == 1) {
+        list.add(new TreeNode(0));
+        return list;
+    }
+    //下面的变量leftNum是用来构建满二叉左子树的，N-leftNum-1用来构建满二叉右子树，1代表当前层的根节点
+    for (int leftNum = 1; leftNum <= N-1; leftNum += 2) { // 因为只有奇数才能构建满二叉树，所以一次增加2，至于右子树的结点个数，当偶数时由程序开始的if条件来handle
+        List<TreeNode> fLeft = allPossibleFBT(leftNum);
+        List<TreeNode> fRight = allPossibleFBT(N-leftNum-1);
+        for (TreeNode left: fLeft) {
+            for (TreeNode right: fRight) {
+                TreeNode node = new TreeNode(0); //拼接所有可能的满二叉左右子树
+                node.left = left;
+                node.right = right;
+                list.add(node);
+            }
+        }
+    }
+
+    return list; //将总结点个数为N的当前层的所有可能的满二叉子树返回给上层
+}
+```
