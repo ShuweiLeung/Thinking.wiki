@@ -169,3 +169,5 @@ Answer is 6.
 4. initiate a **result array** and fill it with -1. (unassigned)
 5. **poll every possible pair from the priority queue and check if the person already got his bike or the bike has been assigned**.
 6. early exist on every people got their bike.
+
+* `上面的解法可能并不是最高效的，有待进一步的学习研究`
