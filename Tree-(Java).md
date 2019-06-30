@@ -745,3 +745,8 @@ private Node deserializeHelper(Queue<String> q){
 
 **74.（965:Easy）Univalued Binary Tree**
 * 只要子树非空，就比较子树上的值与根节点的值是否相等
+
+**75.（894:Medium）（非常非常经典题）All Possible Full Binary Trees**
+* For all combinations of left and right number of children: 1. Recurse into left and right subtree; 2. Combine results
+* Note that there is no valid answer for even number of nodes, so we may add an early exit there.
+* 核心思路是，我们**用recursive的方法，用给定的剩余节点数构建所有可能的满二叉树，并返回给上层用于拼接**。
