@@ -1376,3 +1376,9 @@ public boolean increasingTriplet(int[] nums) {
 **128.（840:Easy）Magic Squares In Grid**
 * The center of the square must be 5.
 * Besides, I judge whether 1. the square contains number 1~9. 2. the four sides and two diagonal lines all equal to 15.
+
+**129.（723:Medium）（非常经典题）Candy Crush**
+* **The idea is to traverse the entire matrix again and again to remove crush until no crush can be found**.
+* For each traversal of the matrix, **we only check two directions: rightward and downward**. There is no need to check upward and leftward because they would have been checked from previous cells.
+* For each cell, if there are at least three candies of the same type rightward or downward, set them all to its negative value to mark them.
+* After each traversal, we need to remove all those negative values by setting them to 0, then let the rest drop down to their correct position. A easy way is to iterate through each column, for each column, move positive values to the bottom then set the rest to 0.
