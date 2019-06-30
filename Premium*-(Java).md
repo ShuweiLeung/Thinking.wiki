@@ -977,3 +977,20 @@ public void helper(List<List<Integer>> result, List<Integer> item, int n, int st
 
 **63.（544:Medium）（经典题）Output Contest Matches**
 * 注意：每次都是折半的和倒数的相对位置字符串进行拼接。代码如下：
+```
+public String findContestMatch(int n) {
+    String[] m = new String[n];
+    for (int i = 0; i < n; i++) {
+        m[i] = String.valueOf(i + 1);
+    }
+
+    while (n > 1) {
+        for (int i = 0; i < n / 2; i++) {
+            m[i] = "(" + m[i] + "," + m[n - 1 - i] + ")"; // 注意，每次都是折半的和倒数的相对位置字符串进行拼接
+        }
+        n /= 2; //n也是折半二分
+    }
+
+    return m[0];
+}
+```
