@@ -159,3 +159,13 @@ Answer is 6.
 * 参考链接：[花花讲解](http://zxi.mytechroad.com/blog/dynamic-programming/leetcode-321-create-maximum-number/)
 
 `下次复习时需要仔细研究实现细节`
+
+**17.（1057:Medium）（非常非常经典题）Campus Bikes**
+* As the question states, there are `n` workers and `m` bikes, and `m > n`. We are able to solve this question using a greedy approach.
+
+1. initiate a priority queue of bike and worker pairs. The heap order should be `Distance ASC`, `WorkerIndex ASC`, `Bike ASC`，这个是按照题目里的描述，进行break tie时进行比较的优先级设定
+2. Loop through **all** workers and bikes, calculate their distance, and then **throw it to the priority queue** (很粗鲁的解决方式).
+3. Initiate a **set** to keep track of the bikes that have been assigned.
+4. initiate a **result array** and fill it with -1. (unassigned)
+5. **poll every possible pair from the priority queue and check if the person already got his bike or the bike has been assigned**.
+6. early exist on every people got their bike.
