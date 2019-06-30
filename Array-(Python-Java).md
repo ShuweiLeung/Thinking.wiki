@@ -1372,3 +1372,7 @@ public boolean increasingTriplet(int[] nums) {
 
 **127.（941:Easy）(经典题)Valid Mountain Array**
 * Two pointers climb from left and from right separately. If they are climbing the same mountain, they will meet at the same point.
+
+**128.（840:Easy）Magic Squares In Grid**
+* The center of the square must be 5.
+* Besides, I judge whether 1. the square contains number 1~9. 2. the four sides and two diagonal lines all equal to 15.
