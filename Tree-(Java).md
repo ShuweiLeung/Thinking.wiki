@@ -775,3 +775,16 @@ public List<TreeNode> allPossibleFBT(int N) {
     return list; //将总结点个数为N的当前层的所有可能的满二叉子树返回给上层
 }
 ```
+
+**76.（951:Medium）（非常非常经典题）Flip Equivalent Binary Trees**
+* 按题目条件，若两个数时flip equivalent的，需要满足:当前比较的两结点必须同时为空，或者均不为空且值相等，此外，他们的子树配对原则有两种：不是左子树和左子树，右子树和右子树配对；就是左子树和右子树，右子树和左子树配对，没有其他情况。
+```
+public boolean flipEquiv(TreeNode r1, TreeNode r2) {
+    // 有一个为空就返回false，因为二者必须一致
+    if (r1 == null || r2 == null) return r1 == r2;
+    //均非空时，值必须相等
+    if (r1.val != r2.val) return false;
+    //注意：不是左子树和左子树，右子树和右子树配对；就是左子树和右子树，右子树和左子树配对。没有其他情况
+    return flipEquiv(r1.left, r2.left) && flipEquiv(r1.right, r2.right) || flipEquiv(r1.left, r2.right) && flipEquiv(r1.right, r2.left);
+}
+```
