@@ -10,3 +10,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 6. Greedy
 7. Stack
 8. PriorityQueue
+9. 如果原来数组中的数字为正，则将其置为负数与其他元素以作状态区分。
