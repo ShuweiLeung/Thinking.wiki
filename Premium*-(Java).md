@@ -994,3 +994,37 @@ public String findContestMatch(int n) {
     return m[0];
 }
 ```
+
+**64.（1055:Medium）（非常经典题）Shortest Way to Form String**
+* We traverse the target string while matching source string multiple times.
+```
+t: index for target string
+s: index for source string
+ans: results
+```
+* Each time, we want to ensure that t index moves forward instead of staying steady. 我们使t一次移动尽量远的距离，代码如下：
+```
+public int shortestWay(String source, String target) {
+    int t = 0; //指向target字符串的指针，只会一直前进
+    int ans = 0; //结果，需要多少个source的subsequence来构成target
+    while (t < target.length()) {
+        int pt = t; //记录一下当前loop初始时刻t的位置
+
+        for (int s = 0; s < source.length(); s++) {
+            //因为我们是拿source的subsequence去与target进行匹配，所以尽量的最大匹配，只要保证匹配的顺序一致就可以
+            //假如source字符串是ababc，匹配的是abxxc还是xxabc效果均相同
+            if (t < target.length() && source.charAt(s) == target.charAt(t)) {
+                t++;
+            }
+        }
+
+        //假如比较完source字符串后，t没有移动，说明target中一定存在source中没有的字符
+        if (t == pt) {
+            return -1;
+        }
+        ans++;
+    }
+
+    return ans;
+}
+```
