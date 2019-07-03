@@ -41,3 +41,39 @@
         return end;
     }
 ```
+
+**3.（241:Hard）（非常非常经典题）Different Ways to Add Parentheses**
+* 其实是用recursive的方法，以操作符作为分界点，将字符串分为两部分，最后将两部分返回的所有可能结果进行合并计算，参考代码如下：
+```
+public List<Integer> diffWaysToCompute(String input) {
+    List<Integer> ret = new LinkedList<Integer>();
+    for (int i=0; i<input.length(); i++) {
+        if (input.charAt(i) == '-' ||
+            input.charAt(i) == '*' ||
+            input.charAt(i) == '+' ) {
+            String part1 = input.substring(0, i);
+            String part2 = input.substring(i+1);
+            List<Integer> part1Ret = diffWaysToCompute(part1);
+            List<Integer> part2Ret = diffWaysToCompute(part2);
+            for (Integer p1 :   part1Ret) {
+                for (Integer p2 :   part2Ret) {
+                    int c = 0;
+                    switch (input.charAt(i)) {
+                        case '+': c = p1+p2;
+                            break;
+                        case '-': c = p1-p2;
+                            break;
+                        case '*': c = p1*p2;
+                            break;
+                    }
+                    ret.add(c);
+                }
+            }
+        }
+    }
+    if (ret.size() == 0) { //说明传入的字符串没有操作符，只是单纯的数字
+        ret.add(Integer.valueOf(input));
+    }
+    return ret;
+}
+```
