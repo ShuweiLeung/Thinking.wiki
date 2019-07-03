@@ -12,3 +12,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 8. PriorityQueue
 9. 如果原来数组中的数字为正，则将其置为负数与其他元素以作状态区分。
 10. Divide and Conquer
+11. Properties of BST. Inorder traversal.
