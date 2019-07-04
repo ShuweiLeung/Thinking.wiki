@@ -321,3 +321,33 @@ Node build(int r1, int c1, int r2, int c2, int[][] g) {
             build(rowMid + 1, colMid + 1, r2, c2, g));//bottom right
 }
 ```
+
+**24.（386:Medium）（非常经典题）Lexicographical Numbers**
+* 该题其实是一个典型的recursive的问题，但因为题目要求我们使用尽量少的空间和时间复杂度，所以我们需要将相同的recursive的思路转化为对应的算术运算逻辑，但通过下面recursive的代码，会对该问题有一个非常直观的认识。
+```
+// 下面的解法借用了StringBuilder，比较耗费时间，其实将相同的思路转化为算术运算效率和速度会更高
+public List<Integer> lexicalOrder(int n) {
+    List<Integer> res = new ArrayList<>();
+    StringBuilder sb = new StringBuilder();
+    for (int i = 1; i <= 9; i++){
+        sb.append(i);
+        helper(n, 0, sb, res);
+        sb.deleteCharAt(sb.length() - 1);
+    }
+
+    return res;
+}
+
+public void helper(int n, int start, StringBuilder sb, List<Integer> res){
+    int value = Integer.valueOf(sb.toString());
+    if(value > n)
+        return;
+
+    res.add(value);
+    for (int i = start; i <= 9; i++){
+        sb.append(i);
+        helper(n, 0, sb, res);
+        sb.deleteCharAt(sb.length() - 1);
+    }
+}
+```
