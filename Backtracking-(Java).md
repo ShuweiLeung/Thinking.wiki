@@ -132,3 +132,47 @@ boolean isSame(String a, String search){
 **<14???>.（126:Hard）（非常经典题）（解法较复杂，未做）Word Ladder II**
 
 `该题同样是一道老生常谈的题，有很多解法，比较复杂未做，下次复习时再研究学习`
+
+**15.（351:Hard）（非常非常经典题）Android Unlock Patterns**
+* The general idea is DFS all the possible combinations from 1 to 9 and skip invalid moves along the way.
+* We can check invalid moves by using a jumping table. e.g. **If a move requires a jump and the key that it is crossing is not visited, then the move is invalid**. Furthermore, we can **utilize symmetry to reduce runtime**, in this case it reduced from ~120ms to ~70ms.
+```
+private int[][] jumps; // jumps[i][j]代表从数字i到数字j必须要经过的中间键
+private boolean[] visited; //代表当前哪些数字已经visited过
+
+public int numberOfPatterns(int m, int n) {
+    jumps = new int[10][10]; //jumps[i][j]初始化值为0
+    // 初始化jumps数组
+    jumps[1][3] = jumps[3][1] = 2;
+    jumps[4][6] = jumps[6][4] = 5;
+    jumps[7][9] = jumps[9][7] = 8;
+    jumps[1][7] = jumps[7][1] = 4;
+    jumps[2][8] = jumps[8][2] = 5;
+    jumps[3][9] = jumps[9][3] = 6;
+    jumps[1][9] = jumps[9][1] = jumps[3][7] = jumps[7][3] = 5;
+    visited = new boolean[10];
+    int count = 0;
+    // 利用对称性来加速计算提高效率
+    count += DFS(1, 1, 0, m, n) * 4; // 1, 3, 7, 9 are symmetrical
+    count += DFS(2, 1, 0, m, n) * 4; // 2, 4, 6, 8 are symmetrical
+    count += DFS(5, 1, 0, m, n);
+    return count;
+}
+
+private int DFS(int num, int len, int count, int m, int n) {
+    if (len >= m && len <= n)
+        count++; // only count if moves are larger than m and less than n
+    if (len > n)
+        return count;
+
+    visited[num] = true;
+    for (int next = 1; next <= 9; next++) {
+        int jump = jumps[num][next];
+        if (!visited[next] && (jump == 0 || visited[jump])) {
+            count = DFS(next, len+1, count, m, n); //注意传入的是count，最后将外层的count值进行更新
+        }
+    }
+    visited[num] = false; // backtracking
+    return count;
+}
+```
