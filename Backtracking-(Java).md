@@ -133,7 +133,7 @@ boolean isSame(String a, String search){
 
 `该题同样是一道老生常谈的题，有很多解法，比较复杂未做，下次复习时再研究学习`
 
-**15.（351:Hard）（非常非常经典题）Android Unlock Patterns**
+**15.（351:Medium）（非常非常经典题）Android Unlock Patterns**
 * The general idea is DFS all the possible combinations from 1 to 9 and skip invalid moves along the way.
 * We can check invalid moves by using a jumping table. e.g. **If a move requires a jump and the key that it is crossing is not visited, then the move is invalid**. Furthermore, we can **utilize symmetry to reduce runtime**, in this case it reduced from ~120ms to ~70ms.
 ```
