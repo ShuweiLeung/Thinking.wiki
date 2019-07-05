@@ -181,3 +181,22 @@ so the result is "acdb"
 
 **19.（1047:Easy）（经典题）Remove All Adjacent Duplicates In String**
 * 用**stack**来解决这个问题非常容易和巧妙。
+
+**20.（1019:Medium）（非常非常经典题）Next Greater Node In Linked List**
+* 该题是非常典型的单调栈的问题，具体代码思路如下：
+```
+//该题是非常典型的单调栈问题
+public int[] nextLargerNodes(ListNode head) {
+    ArrayList<Integer> A = new ArrayList<>();
+    for (ListNode node = head; node != null; node = node.next)
+        A.add(node.val);
+    int[] res = new int[A.size()];
+    Stack<Integer> stack = new Stack<>();
+    for (int i = 0; i < A.size(); ++i) {
+        while (!stack.isEmpty() && A.get(stack.peek()) < A.get(i))
+            res[stack.pop()] = A.get(i);
+        stack.push(i);
+    }
+    return res;
+}
+```
