@@ -14,3 +14,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 10. Divide and Conquer
 11. Properties of BST. Inorder traversal.
 12. Recursive/DFS
+13. Binary Search
