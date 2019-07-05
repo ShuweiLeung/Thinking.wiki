@@ -1382,3 +1382,39 @@ public boolean increasingTriplet(int[] nums) {
 * For each traversal of the matrix, **we only check two directions: rightward and downward**. There is no need to check upward and leftward because they would have been checked from previous cells.
 * For each cell, if there are at least three candies of the same type rightward or downward, set them all to its negative value to mark them.
 * After each traversal, we need to remove all those negative values by setting them to 0, then let the rest drop down to their correct position. A easy way is to iterate through each column, for each column, move positive values to the bottom then set the rest to 0.
+
+**130.（969:Medium）（经典题）Pancake Sorting**
+* **思路是:每次循环都将当前最大的元素放到他应当在的位置上**。我们从最大的数字n开始找起，先找到当前最大的元素位置索引，将其放到A[0]上，再将它从A[0]放到它应该在的位置上，然后开始找次大的元素。思路如下：
+```
+// 思路是，每次循环都将当前最大的元素放到他应当在的位置上
+public List<Integer> pancakeSort(int[] A) {
+    List<Integer> result = new ArrayList<>();
+    int n = A.length, largest = n; // 从最大的数字n开始放置
+    for (int i = 0; i < n; i++) {
+        int index = find(A, largest); //找到最大的元素位置
+        flip(A, index); //先将其放到A[0]上
+        flip(A, largest - 1); //再将它从A[0]放到它应该在的位置上
+        result.add(index + 1);
+        result.add(largest--);
+    }
+    return result;
+}
+    
+private int find(int[] A, int target) {
+    for (int i = 0; i < A.length; i++) {
+        if (A[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+    
+private void flip(int[] A, int index) {
+    int i = 0, j = index;
+    while (i < j) {
+        int temp = A[i];
+        A[i++] = A[j];
+        A[j--] = temp;
+    }
+}
+```
