@@ -788,3 +788,24 @@ public boolean flipEquiv(TreeNode r1, TreeNode r2) {
     return flipEquiv(r1.left, r2.left) && flipEquiv(r1.right, r2.right) || flipEquiv(r1.left, r2.right) && flipEquiv(r1.right, r2.left);
 }
 ```
+
+**77.（979:Medium）（非常非常经典题）Distribute Coins in Binary Tree**
+* 该题计算子树具有的总coin数量和该子树的总结点数量，当二者相等时，说明该子树内部可以自己调节使每个结点上至少有一个coin，否则的话需要该子树的结点给该子树进行coins的输送，而一次move只能移动一个coin。具体的代码如下：
+```
+int moves = 0;
+public int distributeCoins(TreeNode root) {
+    getNumAndCoins(root);
+    return moves;
+}
+
+/*
+ * return [number_of_nodes_in_subtree, number_of_total_coins_in_subtree]
+ */
+private int[] getNumAndCoins(TreeNode node) {
+    if (node == null) return new int[] {0, 0};
+    int[] left = getNumAndCoins(node.left);
+    int[] right = getNumAndCoins(node.right);
+    moves += Math.abs(left[0] - left[1]) + Math.abs(right[0] - right[1]); //判断当前的根节点是否需要给左右子树输送coins，如果左右子树的coins总数和节点数的差为0，说明他们可以自己调节，需要移动的次数在下层递归时就已经考虑过了
+    return new int[] {left[0] + right[0] + 1, left[1] + right[1] + node.val};
+}
+```
