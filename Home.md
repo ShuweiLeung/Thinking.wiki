@@ -11,7 +11,7 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 7. Stack
 8. PriorityQueue
 9. 如果原来数组中的数字为正，则将其置为负数与其他元素以作状态区分。
-10. Divide and Conquer
+10. Divide and Conquer,感觉LC 241很好，divide and conquer以及递归的结合
 11. Properties of BST. Inorder traversal.
 12. Recursive/DFS
 13. Binary search
