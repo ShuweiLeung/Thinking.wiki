@@ -19,3 +19,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 15. Stack 先进先出特性
 16. 将数组作为水桶，访问一个元素则将对应位置的值+1或-1
 17. 对数组求和，计算missing number
+18. 用二进制的one bit作为掩码mask
