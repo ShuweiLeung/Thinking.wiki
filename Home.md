@@ -23,3 +23,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 19. 用quick sort的哨兵作为分界线寻找kth largest element
 20. 当题目要求和数组index有关，且前一个change会造成数组原来后面的元素index的修改，可以从index较后的change开始处理，从而不影响前面的index改变
 21. 一种很好的利用字符串截取和hashmap并行判断subsequence的方法：792. Number of Matching Subsequences
+22. 在list中删除中间元素而不改变后面的元素索引的方法，是将其与list的最后一个元素调换，只修改最后一个元素的索引，然后删除最后一个元素即可（O(1)复杂度）
