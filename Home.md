@@ -16,11 +16,12 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 12. Recursive/DFS：通常都要设立一个visited数组，或者map和set也行（O(1)时间复杂度）
 13. Binary search
 14. BFS最短距离
-15. Stack 先进先出特性
-16. 将数组作为水桶，访问一个元素则将对应位置的值+1或-1
-17. 对数组求和，计算missing number
-18. 用二进制的one bit作为掩码mask
-19. 用quick sort的哨兵作为分界线寻找kth largest element
-20. 当题目要求和数组index有关，且前一个change会造成数组原来后面的元素index的修改，可以从index较后的change开始处理，从而不影响前面的index改变
-21. 一种很好的利用字符串截取和hashmap并行判断subsequence的方法：792. Number of Matching Subsequences
-22. 在list中删除中间元素而不改变后面的元素索引的方法，是将其与list的最后一个元素调换，只修改最后一个元素的索引，然后删除最后一个元素即可（O(1)复杂度）
+15. Union Find
+16. Stack 先进先出特性
+17. 将数组作为水桶，访问一个元素则将对应位置的值+1或-1
+18. 对数组求和，计算missing number
+19. 用二进制的one bit作为掩码mask
+20. 用quick sort的哨兵作为分界线寻找kth largest element
+21. 当题目要求和数组index有关，且前一个change会造成数组原来后面的元素index的修改，可以从index较后的change开始处理，从而不影响前面的index改变
+22. 一种很好的利用字符串截取和hashmap并行判断subsequence的方法：792. Number of Matching Subsequences
+23. 在list中删除中间元素而不改变后面的元素索引的方法，是将其与list的最后一个元素调换，只修改最后一个元素的索引，然后删除最后一个元素即可（O(1)复杂度）
