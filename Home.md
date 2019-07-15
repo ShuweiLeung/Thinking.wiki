@@ -28,3 +28,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 24. Full Binary Tree如果根节点是n,左子树根节点则为2n，右子树根节点则为2n+1
 25. 拓扑排序
 26. 从A到B以条件C访问可以看作从B到A以条件-C访问
+27. Trie字典树
