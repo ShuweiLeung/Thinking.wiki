@@ -29,3 +29,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 25. 拓扑排序
 26. 从A到B以条件C访问可以看作从B到A以条件-C访问
 27. Trie字典树
+28. Two pointers滑动窗口，有时可以借用map来存储字符及索引的对应关系，从而根据读取map直接滑动左窗口边界，如LC 3
