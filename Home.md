@@ -29,6 +29,6 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 25. 拓扑排序
 26. 从A到B以条件C访问可以看作从B到A以条件-C访问
 27. Trie字典树
-28. Two pointers滑动窗口，有时可以借用map来存储字符及索引的对应关系，从而根据读取map直接滑动左窗口边界，如LC 3
+28. Two pointers滑动窗口，有时可以借用map来存储字符及该字符最后一次出现的位置索引，从而根据读取map直接滑动左窗口边界，如LC 3
 29. 一般，word集合问题一般都要将list变成set，方便O(1)时间复杂度进行判断
 30. 多叉树的序列化需要保存孩子结点的数量，因为孩子的个数是不定的，必须得存储该信息才可以反序列化(LC 428)
