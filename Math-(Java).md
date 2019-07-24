@@ -769,3 +769,8 @@ public int[][] spiralMatrixIII(int R, int C, int r0, int c0) {
 	return res;
 }
 ```
+
+**66.（829:Medium）（非常非常经典题）Consecutive Numbers Sum**
+* 这道题的要求的另一种说法: 把N表示成一个等差数列（公差为1）的和，我们不妨设这个数列的首项是x，项数为m，则这个数列的和就是`[x + (x + (m-1))]m / 2 = mx + m(m-1)/2 = N`。
+* 接下来，一个很自然的想法就是，枚举m，通过上式判断对于相应的m是否存在合法的x。`x = ((N - m(m-1)/2)) / m`.显然枚举的复杂度是O(sqrt(N))。因为m能取到的最大值显然是sqrt(n)数量级的
+* O(N)时间复杂度的解法超时，所以只能选取O(sqrt(n))数量级的解法
