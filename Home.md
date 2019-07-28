@@ -15,7 +15,7 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 11. Properties of BST. Inorder traversal.
 12. Recursive/DFS：通常都要设立一个visited数组，或者map和set也行（O(1)时间复杂度）
 13. Binary search
-14. BFS最短距离
+14. BFS最短距离,求tree上距某个结点特定距离的结点，也需要先将树转化成无向图 LC 863
 15. Union Find
 16. Stack 先进先出特性
 17. 将数组作为水桶，访问一个元素则将对应位置的值+1或-1
