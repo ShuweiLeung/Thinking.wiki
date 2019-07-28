@@ -121,6 +121,8 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
 * 该题有**两个点需要注意**：1.当从一个departure出发能到达两个目的地时，要先到字典序较小的目的地 2.该题不能使用BFS，因为BFS使用一个队列（考虑到按字典序大小排列，这里使用优先队列），当departure A能到达两个目的地B和C时，先到达B，假如B还有可到达的目的地D，此时将D加入队列中，优先队列中存在C和D，那么下次再取的时候会取到C，这时候错误就发生了，因为现在所在的是B地，他只有B->D的路径，而没有B->C的路径。所以**应该使用DFS**。
 * 我们使用DFS，建立一个map，key是departure，value是一个PriorityQueue，按字典序排列departure可以到达的其他目的地。然后从"JFK"开始，每次取当前起点能到达的目的地中字典序最小的，然后进行递归搜索。具体请参看代码及参考链接。
 * **参考链接**：[花花中文讲解](https://www.youtube.com/watch?v=4udFSOWQpdg)
+* In this problem, the path we are going to find is an itinerary which: `1. uses all tickets to travel among airports`， `2. preferably in ascending lexical order of airport code`.
+* Keep in mind that requirement 1 must be satisfied before we consider 2. If we always choose the airport with the smallest lexical order, this would lead to a perfectly lexical-ordered itinerary, but pay attention that when doing so, there can be a "dead end" somewhere in the tickets such that we are not able visit all airports (or we can't use all our tickets), which is bad because it fails to satisfy requirement 1 of this problem. Thus we need to take a step back and try other possible airports, which might not give us a perfectly ordered solution, but will use all tickets and cover all airports. Thus it's natural to think about the "backtracking" feature of DFS. 
 * **代码**如下：
 ```
     Map<String, PriorityQueue<String>> flights;
@@ -140,8 +142,8 @@ The termination condition for the recursion is when the subarray is empty, i.e.,
     public void dfs(String departure) {
         PriorityQueue<String> arrivals = flights.get(departure);
         while (arrivals != null && !arrivals.isEmpty())  //按字典序从小到大遍历所有从当前departure出发能到达的目的地
-            dfs(arrivals.poll());
-        path.addFirst(departure);   //将其所有目的地都遍历完以后，再把出发地加入路径集合中
+            dfs(arrivals.poll()); //遍历当前departure的可达地点时，将领近机场弹出pq，起到了visited数组的作用，当再次访问departure时，不会出现无限递归
+        path.addFirst(departure);   //将其所有目的地都遍历完以后，再把出发地加入路径集合中（backtracking，保证将死胡同的目的地放到后边访问）
     }
 ```
 
