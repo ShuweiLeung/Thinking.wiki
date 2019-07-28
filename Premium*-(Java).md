@@ -70,6 +70,35 @@ A -> B -> C -> D <- E <- F
 * 其实我们**首先要排除的情况**是：1. 当字符串s和t的长度相差大于1时，肯定是不符合条件的，返回false 2. 当字符串s和t完全相同时，相差0 edit distance，返回false 3. 当s和t的长度其中一个是0，另一个是1时，肯定符合条件，返回true
 * 在进行完以上判别后，我们在traverse过程中(指针要同时小于s和t的长度)只需要分三种情况：1. s与t长度相等，replace一个字符 2. s比t长度大，delete一个字符 3. s比t长度小，add一个字符三种情况进行分类讨论，一旦traverse的过程中发现某个字符不对应相等，则按对应的操作进行处理，然后比较更新后的字符串与t是否相同，相同返回true，不相同返回false。
 * 此外，需要**注意最后的默认返回值**，当`s="ab"`,`t="abc"`时，我们在traverse的过程中所有字符一定都相同，所以最后默认返回true，因为只要在s字符串末尾添加t的最后一个字符即可。`s="abc"`, `t="ab"`同理。
+* There're 3 possibilities to satisfy one edit distance apart: 
+```
+1) Replace 1 char:
+   s: a B c
+   t: a D c
+2) Delete 1 char from s: 
+   s: a D  b c
+   t: a    b c
+3) Delete 1 char from t
+   s: a   b c
+   t: a D b c
+```
+* Concise code is following:
+```
+public boolean isOneEditDistance(String s, String t) {
+    for (int i = 0; i < Math.min(s.length(), t.length()); i++) {
+	if (s.charAt(i) != t.charAt(i)) {
+	    if (s.length() == t.length()) // s has the same length as t, so the only possibility is replacing one char in s and t
+	        return s.substring(i + 1).equals(t.substring(i + 1));
+	    else if (s.length() < t.length()) // t is longer than s, so the only possibility is deleting one char from t
+		return s.substring(i).equals(t.substring(i + 1));
+	    else // s is longer than t, so the only possibility is deleting one char from s
+		return t.substring(i).equals(s.substring(i + 1));
+	}
+    }
+    //All previous chars are the same, the only possibility is deleting the end char in the longer one of s and t
+    return Math.abs(s.length() - t.length()) == 1;
+}
+```
 
 **13.（408:Easy）（经典题）Valid Word Abbreviation**
 * 该题不应求word的所有缩写，而是应该直接用缩写去验证word，记得利用`Character.isLetter()`和`Character.isDigit()`两个API来方便的进行处理。当处理缩写abbr时，要分别处理数字和字符。
