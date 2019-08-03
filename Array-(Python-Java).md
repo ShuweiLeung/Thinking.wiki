@@ -1402,7 +1402,7 @@ public boolean increasingTriplet(int[] nums) {
 **128.（840:Easy）（Google面经题）Magic Squares In Grid**
 * The center of the square must be 5.
 * Besides, I judge whether 1. the square contains number 1~9. 2. the four sides and two diagonal lines all equal to 15.
-* **为什么中心数是5?每行或每列的和为15?**原因：https://blog.csdn.net/firefly_2002/article/details/7886989
+* **为什么中心数是5**?**每行或每列的和为15**?原因：https://blog.csdn.net/firefly_2002/article/details/7886989
 
 **129.（723:Medium）（非常经典题）Candy Crush**
 * **The idea is to traverse the entire matrix again and again to remove crush until no crush can be found**.
