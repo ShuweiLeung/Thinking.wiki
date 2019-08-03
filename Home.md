@@ -35,3 +35,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 31. 用一个最大堆和一个最小堆找中点median，[1,2,3] X [4,5,6]
 32. 链表若从最后一个尾结点逆向往前进行操作，可以用stack顺序存储链表结点，然后弹栈进行链表从后往前的逆操作
 33. 若要求连续数组的和为target的k倍，则只需要用map存储subarray sum对target取的余数以及对应sum的index即可，查找同样的余数是否在之前出现来判断有没有符合条件的子数组(LC 523)
+34. Stack虽然是先进后出，但对于输入的List可以从后向前将list中元素入栈，这样在出栈过程中实际上是从前向后遍历list的元素
