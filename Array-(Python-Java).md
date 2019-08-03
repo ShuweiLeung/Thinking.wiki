@@ -1399,9 +1399,10 @@ public boolean increasingTriplet(int[] nums) {
 **127.（941:Easy）(经典题)Valid Mountain Array**
 * Two pointers climb from left and from right separately. If they are climbing the same mountain, they will meet at the same point.
 
-**128.（840:Easy）Magic Squares In Grid**
+**128.（840:Easy）（Google面经题）Magic Squares In Grid**
 * The center of the square must be 5.
 * Besides, I judge whether 1. the square contains number 1~9. 2. the four sides and two diagonal lines all equal to 15.
+* **为什么中心数是5？每行或每列的和为15？**原因：https://blog.csdn.net/firefly_2002/article/details/7886989
 
 **129.（723:Medium）（非常经典题）Candy Crush**
 * **The idea is to traverse the entire matrix again and again to remove crush until no crush can be found**.
