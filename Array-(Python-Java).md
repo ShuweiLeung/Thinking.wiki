@@ -382,6 +382,32 @@ Define dp array:
 >        4 5 6     直到到达(0,2)位置，此时是当前“右方向”的尽头，于是我们将试探方向改为“向下”同样访问到(2,2)位置再换为
 >        7 8 9     “向左”。需要注意的是，当我们访问到(1,0)位置时，因(0,0)已访问过，所以此时就应该将方向调为"向右"。
 * 另外一种思路：我们来自己画一个螺旋线的行走轨迹。我们会发现，螺旋始终重复四个遍历过程，向右遍历（列递增）-->向下遍历（行递增）-->向左遍历（列递减）-->向上遍历（行递减）。但是在螺旋线行走的过程中，我们的行列的上下边界一直在变。所以我们维护四个变量，rowBegin, rowEnd, colBegin, colEnd. 我们用这个四个变量来指示遍历时的边界。遍历终止条件是rowBegin > rowEnd || colBegin > colEnd. 需要注意的是，我们在向左遍历和向上遍历时，需要判断遍历的行或者列是否存在，避免重复。具体实现的链接：[另一种思路](http://blog.csdn.net/cinderella_niu/article/details/42874969)
+```
+//下面的解法不需要特殊考虑corner case，interview friendly
+public List<Integer> spiralOrder(int[][] matrix) {
+    List<Integer> res = new LinkedList<>();
+    if (matrix == null || matrix.length == 0) return res;
+    int n = matrix.length, m = matrix[0].length;
+    int up = 0,  down = n - 1;
+    int left = 0, right = m - 1;
+    while (res.size() < n * m) {
+        for (int j = left; j <= right && res.size() < n * m; j++)
+            res.add(matrix[up][j]);
+
+        for (int i = up + 1; i <= down - 1 && res.size() < n * m; i++)
+            res.add(matrix[i][right]);
+
+        for (int j = right; j >= left && res.size() < n * m; j--)
+            res.add(matrix[down][j]);
+
+        for (int i = down - 1; i >= up + 1 && res.size() < n * m; i--)
+            res.add(matrix[i][left]);
+
+        left++; right--; up++; down--;
+    }
+    return res;
+}
+```
 
 **55.（59:Medium）Spiral Matrix II**
 * 该题的解题方法与上面的54题(54)没有太大差别。因为题目要求数组中的元素是[1, n^2]，所以我们可以先初始化一个元素全为0的n*n矩阵，如果位置上元素为0则代表可访问。我们仍然按螺旋形的搜索顺序来访问这个初始化的全0矩阵，每访问一个位置，我们将cur(存储当前位置应该存放的数)的值+1直到n^2为止。
