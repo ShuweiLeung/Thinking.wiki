@@ -200,3 +200,17 @@ public int[] nextLargerNodes(ListNode head) {
     return res;
 }
 ```
+
+**21.（1021:Easy）Remove Outermost Parentheses**
+* 该题感觉也可以用stack来求解，stack中存入括号的index，当最后左括号只剩一个时，利用substring函数求得。此外也可以利用以下方法：
+```
+public String removeOuterParentheses(String S) {
+    StringBuilder s = new StringBuilder();
+    int opened = 0;
+    for (char c : S.toCharArray()) {
+        if (c == '(' && opened++ > 0) s.append(c);
+        if (c == ')' && opened-- > 1) s.append(c);
+    }
+    return s.toString();
+}
+```
