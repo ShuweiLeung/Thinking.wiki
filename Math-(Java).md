@@ -774,3 +774,16 @@ public int[][] spiralMatrixIII(int R, int C, int r0, int c0) {
 * 这道题的要求的另一种说法: 把N表示成一个等差数列（公差为1）的和，我们不妨设这个数列的首项是x，项数为m，则这个数列的和就是`[x + (x + (m-1))]m / 2 = mx + m(m-1)/2 = N`。
 * 接下来，一个很自然的想法就是，枚举m，通过上式判断对于相应的m是否存在合法的x。`x = ((N - m(m-1)/2)) / m`.显然枚举的复杂度是O(sqrt(N))。因为m能取到的最大值显然是sqrt(n)数量级的
 * O(N)时间复杂度的解法超时，所以只能选取O(sqrt(n))数量级的解法
+
+**67.（942:Easy）（经典题）DI String Match**
+* **Outside-in思想**
+```
+public int[] diStringMatch(String S) {
+    int n = S.length(), left = 0, right = n;
+    int[] res = new int[n + 1];
+    for (int i = 0; i < n; ++i)
+        res[i] = S.charAt(i) == 'I' ? left++ : right--;
+    res[n] = left;
+    return res;
+}
+```
