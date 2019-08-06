@@ -809,3 +809,28 @@ private int[] getNumAndCoins(TreeNode node) {
     return new int[] {left[0] + right[0] + 1, left[1] + right[1] + node.val};
 }
 ```
+
+**78.（1110:Medium）（非常非常经典题）Delete Nodes And Return Forest**
+* 该题**将array转化成一个set，然后遍历每个根节点判断当前结点是否是待删除结点**，这种思路要比你对每一个指定的待删除结点去整个树里面搜索处理起来容易的多。参考代码如下：
+```
+//注意：这不是一个BST，所以我们不知道给定的to delete value在哪个子树上
+Set<Integer> to_delete_set;
+List<TreeNode> res = new ArrayList<>();
+public List<TreeNode> delNodes(TreeNode root, int[] to_delete) {
+    res = new ArrayList<>();
+    to_delete_set = new HashSet<>();
+    for (int i : to_delete)  //将数组存成set，然后对每个结点都进行是否delete的判断要比指定一个删除的值在树里找简单
+        to_delete_set.add(i);
+    helper(root, true);
+    return res;
+}
+
+private TreeNode helper(TreeNode node, boolean is_root) {
+    if (node == null) return null;
+    boolean deleted = to_delete_set.contains(node.val);
+    if (is_root && !deleted) res.add(node);
+    node.left = helper(node.left, deleted);
+    node.right =  helper(node.right, deleted);
+    return deleted ? null : node;
+}
+```
