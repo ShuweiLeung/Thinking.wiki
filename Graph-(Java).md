@@ -48,3 +48,6 @@
         return tmp;
     }
 ```
+
+**2.（997:Easy）（经典题）Find the Town Judge**
+* 该题是Find Celebrity的改编，Judge需要被所有人信任，而不能信任除他之外的其他任何人。我们用`trusted`来记录该人别其他多少人信任，用`notTrustSelf`来记录他相信其他多少人，或者说他有多少次不相信自己。只有`trusted = N-1`且`notTrustSelf = 0`的时候，该人才是Judge
