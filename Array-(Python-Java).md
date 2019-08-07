@@ -1445,3 +1445,28 @@ private void flip(int[] A, int index) {
     }
 }
 ```
+
+**131.（900:Medium）（非常非常经典题）RLE Iterator**
+* 该题有两个诀窍：1.计算剩余需要访问的元素个数 2.比较当前访问的索引是否超出最大的长度。
+```
+    int index;
+    int [] A;
+    public _900_RLEIterator(int[] A) {
+        this.A = A;
+        index = 0; //用来定位当前访问的A数组的元素位置
+    }
+
+    public int next(int n) {
+        while(index < A.length && n > A[index]){
+            n = n - A[index]; //更新剩余需要访问的元素个数
+            index += 2; //每次index加2，访问下一个元素的个数
+        }
+
+        if(index >= A.length){
+            return -1;
+        }
+
+        A[index] = A[index] - n; //更新当前元素的剩余个数
+        return A[index + 1]; //index指向的是当前元素的个数，index+1指向的是当前的元素
+    }
+```
