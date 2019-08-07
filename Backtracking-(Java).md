@@ -176,3 +176,48 @@ private int DFS(int num, int len, int count, int m, int n) {
     return count;
 }
 ```
+
+**16.（1087:Medium）（非常非常经典题）Brace Expansion**
+* 当一对多进行拼接时，直接在当前层进行遍历会使代码简洁，如果是多对一或一对一关系时，可以使用dfs进行拼接。参考代码如下：
+```
+    public String[] expand(String S) {
+        List<String> res = new ArrayList<>();
+        dfs(S, 0, new StringBuilder(), res);
+
+        String[] out = new String[res.size()];
+        for (int i = 0; i < res.size(); i++) { out[i] = res.get(i); }
+        return out;
+    }
+
+    private void dfs(String s, int index, StringBuilder sb, List<String> res) {
+        if (index == s.length()) {
+            if (sb.length() > 0) { res.add(sb.toString()); }
+            return;
+        }
+
+        char c = s.charAt(index);
+        int position = sb.length();
+        if (c == '{') {
+            List<Character> charList = new ArrayList<>();
+            // 在当前层遍历{}中的字符会concise，而不是用递归
+            // 其实简化代码的地方在于如何遍历{}花括号中的字符，因为字符串是多对一对多的mapping关系，对于一对多关系
+            // 我们用while循环遍历所有可能的拼接，只有在一对一映射时采用dfs
+            int endIndex = index + 1;
+            while (endIndex < s.length() && s.charAt(endIndex) != '}') {
+                if (Character.isLetter(s.charAt(endIndex))) { charList.add(s.charAt(endIndex)); }
+                endIndex++;
+            }
+
+            Collections.sort(charList);
+            for (char d : charList) {
+                sb.append(d);
+                dfs(s, endIndex + 1, sb, res);
+                sb.setLength(position); //删除刚刚添加的字符,setLength相当于truncate
+            }
+
+        } else if (Character.isLetter(c)) {
+            sb.append(s.charAt(index));
+            dfs(s, index + 1, sb, res);
+        }
+    }
+```
