@@ -37,3 +37,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 33. 若要求连续数组的和为target的k倍，则只需要用map存储subarray sum对target取的余数以及对应sum的index即可，查找同样的余数是否在之前出现来判断有没有符合条件的子数组(LC 523)
 34. Stack虽然是先进后出，但对于输入的List可以从后向前将list中元素入栈，这样在出栈过程中实际上是从前向后遍历list的元素（LC 341）
 35. Outside-in方法，从外围向中心逼近处理元素
+36. 一对多关系可以在当前层直接while循环遍历处理即可，对于多对一和一对一关系，可以使用dfs进行处理（LC 1087）
