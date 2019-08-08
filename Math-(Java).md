@@ -787,3 +787,50 @@ public int[] diStringMatch(String S) {
     return res;
 }
 ```
+
+**68.（963:Medium）（非常经典题）Minimum Area Rectangle II**
+* 要解决该问题，首先一个intuition是，矩形的两条斜边有相同的长度，且两条边的中点相同，基于此我们有如下的设计：
+1. Two diagonals of a rectangle bisect each other, and are of equal length.
+2. The map's key is String including diagonal length and coordinate of the diagonal center; map's value is the index of two points forming the diagonal.
+
+```
+public double minAreaFreeRect(int[][] points) {
+    int len = points.length;
+    double res = Double.MAX_VALUE;
+    if (len < 4) return 0.0;
+    Map<String, List<int[]>> map = new HashMap<>(); // int[] is the index of two points forming the diagonal
+    for (int i = 0; i < len; i++) {
+        for (int j = i + 1; j < len; j++) {
+            //可以看成计算矩形斜边的长度：x^2+y^2
+            long dis = (points[i][0] - points[j][0]) * (points[i][0] - points[j][0]) + (points[i][1] - points[j][1]) * (points[i][1] - points[j][1]);
+            //矩形斜边的中点
+            double centerX = (double)(points[j][0] + points[i][0])/2; // centerX and centerY is the coordinate of the diagonal center
+            double centerY = (double)(points[j][1] + points[i][1])/2;
+            //当两条边有相同长度，切中点相同时，这两条边对应的四个顶点一定可以组成一个矩形
+            String key = "" + dis + "+" + centerX + "+" + centerY; // key includes the length of the diagonal and the coordinate of the diagonal center
+            if (map.get(key) == null) map.put(key, new ArrayList<int[]>());
+            //具有相同长度，相同中点的斜边可能有很多个，将斜边的端点索引记录下来
+            map.get(key).add(new int[]{i,j});
+        }
+    }
+    for (String key : map.keySet()) {
+        if (map.get(key).size() > 1) {
+            List<int[]> list = map.get(key);
+            for (int i = 0; i < list.size(); i++) { // there could be multiple rectangles inside
+                for (int j = i + 1; j < list.size(); j++) {
+                    //找到一个斜边的两个端点和另外一个斜边的一个端点
+                    int p1 = list.get(i)[0]; // p1, p2 and p3 are the three vertices of a rectangle
+                    int p2 = list.get(j)[0];
+                    int p3 = list.get(j)[1];
+                    // len1 and len2 are the length of the sides of a rectangle，计算由这两条斜边组成的矩形的长和宽
+                    double len1 = Math.sqrt((points[p1][0] - points[p2][0]) * (points[p1][0] - points[p2][0]) +  (points[p1][1] - points[p2][1]) * (points[p1][1] - points[p2][1]));
+                    double len2 = Math.sqrt((points[p1][0] - points[p3][0]) * (points[p1][0] - points[p3][0]) +  (points[p1][1] - points[p3][1]) * (points[p1][1] - points[p3][1]));
+                    double area = len1 * len2;
+                    res = Math.min(res, area);
+                }
+            }
+        }
+    }
+    return res == Double.MAX_VALUE ?  0.0 : res;
+}
+```
