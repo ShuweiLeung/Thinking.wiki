@@ -24,3 +24,32 @@
 
 **2.（384:Medium）（经典题）Shuffle an Array**
 * 思路：**每次往后读取数组的时候，当读到第i个的时候以1/i的概率随机替换1～i中的任何一个数，这样保证最后每个数字出现在每个位置上的概率都是相等的**。即，总是从前j个数中选取一个数字i，放置到当前位置上。
+
+**3.（382:Medium）（非常经典题）Linked List Random Node**
+* 也是应用reservoir sampling思想进行求解，代码如下:
+```
+    ListNode head;
+    Random random;
+    
+    /** @param head The linked list's head.
+        Note that the head is guaranteed to be not null, so it contains at least one node. */
+    public Solution(ListNode h) {
+        head = h;       
+        random = new Random();        
+    }
+    
+    /** Returns a random node's value. */
+    public int getRandom() {
+        
+        ListNode c = head;
+        int r = c.val;
+        for(int i=1;c.next != null;i++){
+            
+            c = c.next;
+            //if(random.nextInt(i + 1) == i) r = c.val; //随机数等于i也行
+            if(random.nextInt(i + 1) == 0) r = c.val;   
+        }
+        
+        return r;
+    }
+```
