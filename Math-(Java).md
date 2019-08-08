@@ -789,7 +789,7 @@ public int[] diStringMatch(String S) {
 ```
 
 **68.（963:Medium）（非常经典题）Minimum Area Rectangle II**
-* 要解决该问题，首先一个intuition是，矩形的两条斜边有相同的长度，且两条边的中点相同，基于此我们有如下的设计：
+* 要解决该问题，首先一个intuition是：**矩形的两条斜边有相同的长度，且两条边的中点相同**，基于此我们有如下的设计：
 1. Two diagonals of a rectangle bisect each other, and are of equal length.
 2. The map's key is String including diagonal length and coordinate of the diagonal center; map's value is the index of two points forming the diagonal.
 
