@@ -1491,3 +1491,4 @@ public int minDominoRotations(int[] A, int[] B) {
     return -1;
 }
 ```
+* 教学视频：[视频讲解](https://www.youtube.com/watch?v=EIwaaYt9UDk)
