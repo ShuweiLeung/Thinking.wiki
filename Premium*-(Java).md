@@ -1106,3 +1106,33 @@ private boolean helper(TreeNode node) {
     return false;
 }
 ```
+
+**69.（1066:Medium）（非常非常经典题）Campus Bikes II**
+* 该题用DFS解决非常容易，主要思想是：**对当前的人，将每一辆未使用的bike assign给他，计算并选取最小的cost**。代码思路如下：
+```
+    public int assignBikes(int[][] workers, int[][] bikes) {
+        dfs(workers, 0, bikes, new boolean[bikes.length], 0);
+        return min;
+    }
+
+    int min = Integer.MAX_VALUE;  //cost
+    void dfs(int[][] workers, int i, int[][] bikes, boolean[] used, int sum) {
+        if (i == workers.length) {  //检查是不是所有人都已经assign了bike
+            min = Math.min(min, sum);
+            return;
+        }
+
+        if (sum > min) return;  // early termination
+
+        for (int j = 0; j < bikes.length; ++j) {  //尝试将所有未使用的bike都assign给当前这个人，选取最小的cost
+            if (used[j]) continue;
+            used[j] = true;
+            dfs(workers, i+1, bikes, used, sum + getDistance(workers[i], bikes[j]));
+            used[j] = false;
+        }
+    }
+
+    int getDistance(int[] worker, int[] bike) {
+        return Math.abs(worker[0] - bike[0]) + Math.abs(worker[1] - bike[1]);
+    }
+```
