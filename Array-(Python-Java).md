@@ -1470,3 +1470,24 @@ private void flip(int[] A, int index) {
         return A[index + 1]; //index指向的是当前元素的个数，index+1指向的是当前的元素
     }
 ```
+
+**132.（1007:Medium）（非常经典题）Minimum Domino Rotations For Equal Row**
+* 该题intuitive会想到，**符合条件的数组在交换后，要么一个数组的元素全部是A[0]，要么一个数组的元素全部是B[0]，所以我们要么将A、B数组全部变成A[0]，要么将A、B数组全部变成B[0]**。
+```
+public int minDominoRotations(int[] A, int[] B) {
+    int n = A.length;
+    //以A[0]为基准，将A数组或B数组的元素都变成A[0]，用a来记录将数组A全部变成A[0]需要交换的次数，用b来记录将数组B全部变成A[0]需要交换的次数
+    for (int i = 0, a = 0, b = 0; i < n && (A[i] == A[0] || B[i] == A[0]); ++i) {
+        if (A[i] != A[0]) a++;
+        if (B[i] != A[0]) b++;
+        if (i == n - 1) return Math.min(a, b);
+    }
+    //以B[0]为基准，将A数组或B数组的元素都变成B[0]，用a来记录将数组A全部变成B[0]需要交换的次数，用b来记录将数组B全部变成B[0]需要交换的次数
+    for (int i = 0, a = 0, b = 0; i < n && (A[i] == B[0] || B[i] == B[0]); ++i) {
+        if (A[i] != B[0]) a++;
+        if (B[i] != B[0]) b++;
+        if (i == n - 1) return Math.min(a, b);
+    }
+    return -1;
+}
+```
