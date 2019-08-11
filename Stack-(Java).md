@@ -214,3 +214,25 @@ public String removeOuterParentheses(String S) {
     return s.toString();
 }
 ```
+
+**22.（388:Medium）（非常经典题）Longest Absolute File Path**
+* **注意**：需要事先明确的一点是，"\t"的长度是1而不是2，因为\是用来转义用的，有效的字符只是t
+* **核心思路**:我们以"\n"作为分隔符，"\t"的个数作为当前子路径所在的level数，调用`lastIndexOf("\t")`的String API可以计算出当前子路径有多少个"\t"，属于哪个level，之后stack.pop直到stack的顶端存储的是当前level的路径前缀，然后拼接计算新路径长度。
+```
+//需要事先明确的一点是，"\t"的长度是1而不是2，因为\是用来转义用的，有效的字符只是t
+public int lengthLongestPath(String input) {
+    Deque<Integer> stack = new ArrayDeque<>();
+    stack.push(0); // "dummy" length
+    int maxLen = 0;
+    for(String s:input.split("\n")){
+        int lev = s.lastIndexOf("\t")+1; // number of "\t"，注意"\t"的长度为1
+        // 假设当前是level3，那么stack中只能存储level1和level2的前缀，且包括dummy length，总共stack的size应为3
+        while(lev+1 != stack.size()) stack.pop(); // find parent，+1代表一开始我们新加入的dummy length "0"
+        int len = stack.peek()+s.length()-lev+1; // remove "/t", add"/", 1代表"/"的长度
+        stack.push(len);
+        // check if it is file
+        if(s.contains(".")) maxLen = Math.max(maxLen, len-1); //-1代表减去文件后缀之后添加的"/"的长度
+    }
+    return maxLen;
+}
+```
