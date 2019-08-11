@@ -839,3 +839,23 @@ public int maxSubarraySumCircular(int[] A) {
 P(x) = 1/W * (P(x-1) + P(x-2) + P(x-W))
        = 1/W * sumP(x-W, x-1)
 ```
+* 这里的x是有范围限制的，必须在 [W, K] 之间，因为小于等于W的点数概率都是 1/W，而大于等于K的时候，就不会再拿牌了。
+```
+    // 注意：0 <= K <= N <= 10000
+    public double new21Game(int N, int K, int W) {
+        if (K == 0 || N >= K + W) return 1;
+        // dp[i]: probability of get points i, dp[i] = sum(last W dp values) / W
+        // Wsum = sum(last W dp values), a sliding window with size at most W
+        double dp[] = new double[N + 1],  Wsum = 1, res = 0;
+        dp[0] = 1;
+        for (int i = 1; i <= N; ++i) {
+            dp[i] = Wsum / W;
+            if (i < K)
+                Wsum += dp[i]; //当i小于K时，会继续draw，往窗口内继续加概率
+            else
+                res += dp[i]; //计算点数在K到N范围内的累计概率
+            if (i - W >= 0) Wsum -= dp[i - W]; //维护一个固定的窗口，窗口大小上限为W
+        }
+        return res;
+    }
+```
