@@ -1136,3 +1136,46 @@ private boolean helper(TreeNode node) {
         return Math.abs(worker[0] - bike[0]) + Math.abs(worker[1] - bike[1]);
     }
 ```
+
+**70.（379:Medium）（非常经典题）Design Phone Directory**
+* 用set来存储已经使用过的电话号码即可，具体设计直接看下面代码：
+```
+Set<Integer> used = new HashSet<Integer>();
+Queue<Integer> available = new LinkedList<Integer>();
+int max;
+
+/** Initialize your data structure here
+ @param maxNumbers - The maximum numbers that can be stored in the phone directory. */
+public _379_DesignPhoneDirectory(int maxNumbers) {
+    max = maxNumbers;
+    for (int i = 0; i < maxNumbers; i++) {
+        available.offer(i);
+    }
+}
+
+/** Provide a number which is not assigned to anyone.
+ @return - Return an available number. Return -1 if none is available. */
+public int get() {
+    Integer ret = available.poll();
+    if (ret == null) {
+        return -1;
+    }
+    used.add(ret);
+    return ret;
+}
+
+/** Check if a number is available or not. */
+public boolean check(int number) {
+    if (number >= max || number < 0) {
+        return false;
+    }
+    return !used.contains(number);
+}
+
+/** Recycle or release a number. */
+public void release(int number) {
+    if (used.remove(number)) {
+        available.offer(number);
+    }
+}
+```
