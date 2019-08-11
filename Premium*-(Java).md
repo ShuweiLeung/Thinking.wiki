@@ -1179,3 +1179,55 @@ public void release(int number) {
     }
 }
 ```
+
+**71.（742:Medium）（非常非常经典题）Closest Leaf in a Binary Tree**
+* **核心思路**：**将tree看成一个图，从target Node开始BFS寻找叶子结点**。**难点**：**在寻找target node时，需要用一个map记录孩子结点到parent结点的有向边，这样在从target node开始BFS时，相当于从三个方向进行搜索：左子树、右子树和parent结点**。
+```
+    public int findClosestLeaf(TreeNode root, int k) {
+        Map<TreeNode, TreeNode> backMap = new HashMap<>();   // store all edges that trace node back to its parent
+        Queue<TreeNode> queue = new LinkedList<>();          // the queue used in BFS
+        Set<TreeNode> visited = new HashSet<>();             // store all visited nodes
+
+        // DFS: search for node whoes val == k
+        TreeNode kNode = DFS(root, k, backMap); //kNode使我们寻找的结点
+        queue.add(kNode);
+        visited.add(kNode);
+
+        // BFS: find the shortest path
+        while(!queue.isEmpty()) {
+            TreeNode curr = queue.poll();
+            if(curr.left == null && curr.right == null) {
+                return curr.val;
+            }
+            if(curr.left != null && visited.add(curr.left)) {
+                queue.add(curr.left);
+            }
+            if(curr.right != null && visited.add(curr.right)) {
+                queue.add(curr.right);
+            }
+            //说白了就是parent结点的方向
+            if(backMap.containsKey(curr) && visited.add(backMap.get(curr))) {  // go alone the back edge
+                queue.add(backMap.get(curr));
+            }
+        }
+        return -1; // never hit
+    }
+
+    private TreeNode DFS(TreeNode root, int k, Map<TreeNode, TreeNode> backMap) {
+        if(root.val == k) {
+            return root;
+        }
+        if(root.left != null) {
+            // backMap存储反向遍历的边，为了在之后从target node BFS时，从三个方向left、right、backTrace(说白了就是parent结点)进行搜索
+            backMap.put(root.left, root);        // add back edge
+            TreeNode left = DFS(root.left, k, backMap);
+            if(left != null) return left;
+        }
+        if(root.right != null) {
+            backMap.put(root.right, root);       // add back edge
+            TreeNode right = DFS(root.right, k, backMap);
+            if(right != null) return right;
+        }
+        return null;
+    }
+```
