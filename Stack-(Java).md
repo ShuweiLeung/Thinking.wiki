@@ -217,7 +217,7 @@ public String removeOuterParentheses(String S) {
 
 **22.（388:Medium）（非常经典题）Longest Absolute File Path**
 * **注意**：需要事先明确的一点是，"\t"的长度是1而不是2，因为\是用来转义用的，有效的字符只是t
-* **核心思路**:我们以"\n"作为分隔符，"\t"的个数作为当前子路径所在的level数，调用`lastIndexOf("\t")`的String API可以计算出当前子路径有多少个"\t"，属于哪个level，之后stack.pop直到stack的顶端存储的是当前level的路径前缀，然后拼接计算新路径长度。
+* **核心思路**：我们以"\n"作为分隔符，"\t"的个数作为当前子路径所在的level数，调用`lastIndexOf("\t")`的String API可以计算出当前子路径有多少个"\t"，属于哪个level，之后stack.pop直到stack的顶端存储的是当前level的路径前缀，然后拼接计算新路径长度。
 ```
 //需要事先明确的一点是，"\t"的长度是1而不是2，因为\是用来转义用的，有效的字符只是t
 public int lengthLongestPath(String input) {
