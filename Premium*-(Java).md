@@ -1231,3 +1231,32 @@ public void release(int number) {
         return null;
     }
 ```
+
+**72.（616:Medium）（非常非常经典题）Add Bold Tag in String**
+* 对字符串的每一个位置i，调用String的API `startsWith`找到一次性可以加粗的最远位置，用长度为string.length()的boolean数组记录每个字符是否被加粗，只有当前的字符在一次性加粗的最远范围内时，它对应的boolean值才为true，最后根据boolean数组再遍历一次字符串返回最终的结果。
+```
+public String addBoldTag(String s, String[] dict) {
+    boolean[] bold = new boolean[s.length()]; // bold[i]表示第i字符是否需要bold
+    for (int i = 0, end = 0; i < s.length(); i++) {
+        for (String word : dict) {
+            if (s.startsWith(word, i)) { //利用String的API来判断从当前位置开始(inclusive)，是否有dict中的word
+                end = Math.max(end, i + word.length());//end表示以字符i开头，最长能bold的位置
+            }
+        }
+        bold[i] = end > i; //当end > i时，当前的第i个字符才能加粗
+    }
+
+    StringBuilder result = new StringBuilder();
+    for (int i = 0; i < s.length(); i++) {
+        if (!bold[i]) { //不用加粗的字符直接append
+            result.append(s.charAt(i));
+            continue;
+        }
+        int j = i;
+        while (j < s.length() && bold[j]) j++; //寻找当前tag能加粗的字符串结尾位置
+        result.append("<b>" + s.substring(i, j) + "</b>");
+        i = j - 1;
+    }
+    return result.toString();
+}
+```
