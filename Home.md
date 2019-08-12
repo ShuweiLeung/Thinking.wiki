@@ -41,3 +41,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 37. 求一个字符串的所有subsequence，dfs时，遍历的路径可以选择拼接当前的字符和不拼接当前的字符两种情况。对于第一种情况，当选择拼接当前的字符且之前的path为空时，包括了以当前字符为头新起一条搜索路径的情况。
 38. 在树上找距离某个node距离最近的leaf，可以先将树转化成图，然后从target node开始BFS找距离最近的leaf（LC 742）
 39. 文件路径的题目首先要想到用Stack方法去做
+40. 滚动数组可以降低空间复杂度
