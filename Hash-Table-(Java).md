@@ -330,3 +330,34 @@ public int leastBricks(List<List<Integer>> wall) {
 
 **46.（987:Medium）（经典题）Vertical Order Traversal of a Binary Tree**
 * 该题是典型的**二叉树DFS和HashTable结合**的一道题，我们**利用TreeMap和PriorityQueue的自动排序特性**，根据坐标(x,y)，将对应位置的values都整理到一起，最后依次遍历建立res结果集返回即可。
+
+**47.（288:Medium）（经典题）Unique Word Abbreviation**
+* 该题在初始化时，**将字符串的key和字符串本身存到一个Map里即可**，之后判断是否unique时直接读取。
+```
+    HashMap<String, String> map;
+    public ValidWordAbbr(String[] dictionary) {
+        map = new HashMap<String, String>();
+        for(String str:dictionary){
+            String key = getKey(str);
+            // If there is more than one string belong to the same key
+            // then the key will be invalid, we set the value to ""
+            if(map.containsKey(key)){
+                if(!map.get(key).equals(str)){
+                    map.put(key, "");
+                }
+            }
+            else{
+                map.put(key, str);
+            }
+        }
+    }
+
+    public boolean isUnique(String word) {
+        return !map.containsKey(getKey(word))||map.get(getKey(word)).equals(word);
+    }
+    
+    String getKey(String str){
+        if(str.length()<=2) return str;
+        return str.charAt(0)+Integer.toString(str.length()-2)+str.charAt(str.length()-1);
+    }
+```
