@@ -914,3 +914,30 @@ public int minAddToMakeValid(String S) {
 **89.（937:Easy）Reorder Log Files**
 * 该题的思路：先把两类字符串分开，然后对纯字母的那些进行排序， 最后合并结果就好。
 * 另外一个关注点是：复习Comparator类的构造
+
+**90.（271:Medium）（非常经典题）Encode and Decode Strings**
+* 在encode时，先存储string的长度，再存储string字符串本身。我们虽然以'/'字符作为size和string的分割符，但并不会影响string中含有'/'，因为我们在读取完size后，会跳过string的真正内容。
+```
+    // Encodes a list of strings to a single string.
+    public String encode(List<String> strs) {
+        StringBuilder sb = new StringBuilder();
+        //str里也可以含有'/'字符，但因为我们存储了str的长度，所以能够cover这种case
+        for(String s : strs) {
+            sb.append(s.length()).append('/').append(s);
+        }
+        return sb.toString();
+    }
+
+    // Decodes a single string to a list of strings.
+    public List<String> decode(String s) {
+        List<String> ret = new ArrayList<String>();
+        int i = 0;
+        while(i < s.length()) {
+            int slash = s.indexOf('/', i);
+            int size = Integer.valueOf(s.substring(i, slash));
+            i = slash + size + 1; //i指向的应该是当前字符串的下一个字符串的size的起始索引
+            ret.add(s.substring(slash + 1, i));
+        }
+        return ret;
+    }
+```
