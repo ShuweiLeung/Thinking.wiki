@@ -859,3 +859,33 @@ P(x) = 1/W * (P(x-1) + P(x-2) + P(x-W))
         return res;
     }
 ```
+
+**64.（1024:Medium）（非常非常经典题）Video Stitching**
+* 该题可以用动态规划来解决，具体的动态转移方程请参看下边的图片
+
+![图片](https://zxi.mytechroad.com/blog/wp-content/uploads/2019/04/1024-ep248.png)
+
+```
+public int videoStitching(int[][] clips, int T) {
+    // dp[i][j] := min clips to cover range [i, j]（其实是前n个clips最少覆盖[i,j]range的个数）
+    int[][] dp = new int[T+1][T+1];
+    for(int i = 0; i < dp.length; i++)
+        Arrays.fill(dp[i], 101); //101代表当前interval是不能被现有的clip覆盖的,因为clip的最大个数为100
+    for (int[] c : clips) {
+        int s = c[0]; //当前clip的起点
+        int e = c[1]; //当前clip的终点
+        for (int l = 1; l <= T; ++l) { //从interval的长度为1开始算起
+            for (int i = 0; i <= T - l; ++i) {
+                int j = i + l;
+                if (s > j || e < i) continue; //interval和clip完全不想交
+                if (s <= i && e >= j) dp[i][j] = 1; //clip完全包含interval
+                //注意程序在运行到这里时，clip和interval是一定相交的
+                else if (e >= j) dp[i][j] = Math.min(dp[i][j], dp[i][s] + 1); //clip与interval的后半部分相交，前半部分需要依赖先前的计算结果
+                else if (s <= i) dp[i][j] = Math.min(dp[i][j], dp[e][j] + 1); //clip与interval的前半部分相交，后半部分需要依赖先前的计算结果
+                else dp[i][j] = Math.min(dp[i][j], dp[i][s] + 1 + dp[e][j]); //clip只占interval的中间部分，前后两端均需依赖之前的部分
+            }
+        }
+    }
+    return dp[0][T] == 101 ? -1 : dp[0][T];
+}
+```
