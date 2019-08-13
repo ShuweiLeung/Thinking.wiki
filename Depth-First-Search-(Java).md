@@ -353,3 +353,38 @@ public void helper(int n, int start, StringBuilder sb, List<Integer> res){
     }
 }
 ```
+
+**25.（802:Medium）（非常经典题）Find Eventual Safe States**
+* 我们使用三个值来区分node的状态：`0:have not been visited`，`1:safe`，`2:unsafe`。
+* For DFS,we need to do some optimization. When we travel a path, we 先 mark the node with 2 which represents having been visited,and when we encounter a node which results in a cycle,we return false,all node in the path stays 2 and it represents unsafe.And in the following traveling,**whenever we encounter a node which points to a node marked with 2,we know it will results in a cycle,so we can stop traveling**.**On the contrary,when a node is safe,we can mark it with 1 and whenever we encounter a safe node,we know it will not results in a cycle**.
+* 我们在这里不是用一个set集合去存储unsafe的结点，而是先将node的状态设为2，查看它相邻的结点及相邻结点的相邻结点是否为unsafe(cycle)，如果相邻结点有一个unsafe，则不改变当前结点unsafe的状态；如果相邻节点均为safe，则将其状态修改为safe。
+```
+    public List<Integer> eventualSafeNodes(int[][] graph) {
+        List<Integer> res = new ArrayList<>();
+        if(graph == null || graph.length == 0)  return res;
+
+        int nodeCount = graph.length;
+        int[] color = new int[nodeCount];
+
+        for(int i = 0;i < nodeCount;i++){ //对每一个结点都遍历
+            if(dfs(graph, i, color))    res.add(i);
+        }
+
+        return res;
+    }
+
+    // unsafe返回false，safe返回true
+    public boolean dfs(int[][] graph, int start, int[] color){
+        if(color[start] != 0)   return color[start] == 1;
+
+        color[start] = 2; //先将它看成unsafe的，如果它与任何unsafe的结点都不相邻，那么再把它改成safe
+        //注意，我们在这里不是用一个set集合去存储unsafe的结点，而是将其值设为2，查看它相邻的结点及相邻结点的相邻结点是否为unsafe(cycle)
+        for(int newNode : graph[start]){
+            if(!dfs(graph, newNode, color))    return false;
+        }
+        //如果相邻结点均为safe，或无相邻结点，则将其看作safe
+        color[start] = 1;
+
+        return true;
+    }
+```
