@@ -221,3 +221,7 @@ private int DFS(int num, int len, int count, int m, int n) {
         }
     }
 ```
+
+**17.（980:Hard）（非常非常经典题）Unique Paths III**
+* First find out where the start and the end is. Also We need to know the number of empty cells因为题目要求我们在到达终点时需要遍历完所有的empty cells.
+* We we try to explore a cell, it will change 0 to -2 and do a dfs in 4 direction.我们将cell的值改为-2作为已visited的标志。If we hit the target and pass all empty cells, increment the result.
