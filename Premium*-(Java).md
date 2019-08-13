@@ -1265,3 +1265,39 @@ public String addBoldTag(String s, String[] dict) {
 * This is a good use case for Union-Find, compare to Sentence Similarity I, here the similarity between words are **transitive**, so all the connected(similar) words should be group into an union represented by their **ultimate parent**(or family holder, you name it).
 * The connections can be represented by an parent map `Map<String, String> m`, which record the direct parent-ship we learned in each pair, but not the ultimate-parent. To build it, go through the input pairs, for each `pair<w1, w2>`, use the recursive `find()` method to find the ultimate-parent for both word - `parent1`, `parent2`, if they are different, assign `parent1` as parent of `parent2`(or the other way around), so that the to families are merged.
 * The classic `find(x)` method will find the ultimate-parent of `x`. I modified it a little bit, make it do a little of extra initialization work - `assign x itself as its parent when it is not initialize` - so that we don't have to explicitly initialize the map at the beginning.
+
+**74.（505:Medium）（非常非常经典题）The Maze II**
+* 该题解法和The Maze相似，不同的地方是用一个额外的二维数组去记录每一个可达maze位置的最短距离，而不是在循环遍历的时候一旦访问到了destination就返回那一时刻的距离。此外，使用pq优先去处理距离出发点距离较近的点。
+```
+    class Point {
+        int x,y,l;
+        public Point(int _x, int _y, int _l) {x=_x;y=_y;l=_l;}
+    }
+    public int shortestDistance(int[][] maze, int[] start, int[] destination) {
+        int m=maze.length, n=maze[0].length;
+        int[][] length=new int[m][n]; // record length，用来存储到达maze[i][j]的最短距离
+        for (int i=0;i<m*n;i++) length[i/n][i%n]=Integer.MAX_VALUE;
+        int[][] dir=new int[][] {{-1,0},{0,1},{1,0},{0,-1}};
+        PriorityQueue<Point> list=new PriorityQueue<>((o1,o2)->o1.l-o2.l); // using priority queue，按距离远近进行排序
+        list.offer(new Point(start[0], start[1], 0));
+        while (!list.isEmpty()) {
+            Point p=list.poll();
+            if (length[p.x][p.y]<=p.l) continue; // if we have already found a route shorter
+            length[p.x][p.y]=p.l;
+            for (int i=0;i<4;i++) {
+                int xx=p.x, yy=p.y, l=p.l;
+                while (xx>=0 && xx<m && yy>=0 && yy<n && maze[xx][yy]==0) {
+                    xx+=dir[i][0];
+                    yy+=dir[i][1];
+                    l++; //这里说明，我们重复走原来已经走过的路程，也是需要算重叠的距离的
+                }
+                xx-=dir[i][0];
+                yy-=dir[i][1];
+                //我们并不是当(xx,yy)就是destination的时候就返回距离，而是选取全局所有情况中最短的距离返回
+                l--;
+                list.offer(new Point(xx, yy, l));
+            }
+        }
+        return length[destination[0]][destination[1]]==Integer.MAX_VALUE?-1:length[destination[0]][destination[1]];
+    }
+```
