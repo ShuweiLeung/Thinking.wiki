@@ -889,3 +889,57 @@ public int videoStitching(int[][] clips, int T) {
     return dp[0][T] == 101 ? -1 : dp[0][T];
 }
 ```
+
+**65.（975:Hard）（非常非常经典题）Odd Even Jump**
+* 我们从后往前遍历数组，当从数组一个位置向高处跳时可以到达终点，当且仅当从该高处点向低处点跳跃时可以到达终点；相似的，当从数组一个位置向低处跳时可以到达终点，当且仅当从该低处点向高处点跳跃时可以到达终点。于是我们可以据此写出DP状态转移方程。首先参考下面的例子：
+```
+We need to jump higher and lower alternately to the end.
+
+Take [5,1,3,4,2] as example.
+
+If we start at 2,
+we can jump either higher first or lower first to the end,
+because we are already at the end.
+higher(2) = true
+lower(2) = true
+
+If we start at 4,
+we can't jump higher, higher(4) = false
+we can jump lower to 2, lower(4) = higher(2) = true
+
+If we start at 3,
+we can jump higher to 4, higher(3) = lower(4) = true
+we can jump lower to 2, lower(3) = higher(2) = true
+
+If we start at 1,
+we can jump higher to 2, higher(1) = lower(2) = true
+we can't jump lower, lower(1) = false
+
+If we start at 5,
+we can't jump higher, higher(5) = false
+we can jump lower to 4, lower(5) = higher(4) = false
+```
+* 参考的具体代码思路及注释如下：
+```
+public int oddEvenJumps(int[] A) {
+    int n  = A.length, res = 1;
+    boolean[] higher = new boolean[n], lower = new boolean[n];
+    higher[n - 1] = lower[n - 1] = true; //我们从后往前遍历数组
+    TreeMap<Integer, Integer> map = new TreeMap<>(); //map存储数组元素的值及其对应的下标索引
+    map.put(A[n - 1], n - 1);
+    //因为我们从后向前遍历索引，所以map中存储的都是当前遍历位置之后的key，所以通过ceiling key或floor key取到的元素值肯定
+    //都是在当前元素索引之后的值，恰好与题目要求吻合
+    for (int i = n - 2; i >= 0; --i) {
+        Map.Entry hi = map.ceilingEntry(A[i]), lo = map.floorEntry(A[i]);
+        //当从数组一个位置向高处跳时可以到达终点，当且仅当从该高处点向低处点跳跃时可以到达终点
+        if (hi != null) higher[i] = lower[(int)hi.getValue()];
+        //当从数组一个位置向低处跳时可以到达终点，当且仅当从该低处点向高处点跳跃时可以到达终点
+        if (lo != null) lower[i] = higher[(int)lo.getValue()];
+        //如果该位置是起始点，当且仅当从该位置向高处跳时才能算作一个valid的位置，因为第一跳肯定是odd jump
+        if (higher[i]) res++;
+        //更新当前的map，需要注意的一点是，这里如果A[i]之前出现过，map会存储较小的索引(覆盖)，与题目要求恰好一致
+        map.put(A[i], i);
+    }
+    return res;
+}
+```
