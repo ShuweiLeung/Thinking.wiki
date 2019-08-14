@@ -187,3 +187,28 @@ class KthLargest {
     }
 }
 ```
+
+**16.（857:Hard）（非常非常经典题）Minimum Cost to Hire K Workers**
+* 首先需要解读题目里给的条件：
+1. Every worker in the paid group should be paid in the ratio of their quality compared to other workers in the paid group.意味着，**我们最后付的工资是按当前group里面worker期望的最大ratio来给的，每个worker的期望ratio是**`wage[i] : quality[i]`。
+2. Every worker in the paid group must be paid at least their minimum wage expectation.该条件说明，`最终的cost = 选中的works中最大的ratio * 总共的weight`。
+* 基于上面的分析，**为了取得最小的cost，一个是使最大的ratio尽量小，一个是使整体的weight尽量小**。我们需要**首先按照每个worker的ratio进行排序，先选取k个ratio最小的workers**，然后**之后在挑选新worker的时候，ratio一定大，但为了使整体的cost最小，我们应该移除现有group中weight最大的人**。前者根据ratio排序可以用arraylist实现，后者移除最大的weight可以用pq(heap)来实现。
+```
+//需要明确一点：最终的cost = 选中的works中最大的ratio * 总共的weight
+public double mincostToHireWorkers(int[] quality, int[] wage, int K) {
+    double[][] workers = new double[quality.length][2];
+    for (int i = 0; i < quality.length; ++i)
+        //第一个元素是期望的最低ratio，第二个元素是quality
+        workers[i] = new double[]{(double)(wage[i]) / quality[i], (double)quality[i]};
+    Arrays.sort(workers, (a, b) -> Double.compare(a[0], b[0])); //根据ratio从小到大排序
+    double res = Double.MAX_VALUE, qualitySum = 0;
+    PriorityQueue<Double> pq = new PriorityQueue<>(); //堆顶是最小的weight
+    for (double[] worker: workers) {
+        qualitySum += worker[1]; //先选择的是当前最小ratio worker
+        pq.add(-worker[1]); //实际上相当于是按weight从大到小排序，因为存入的是相反数
+        if (pq.size() > K) qualitySum += pq.poll(); //因为pq中存的是负数，所以优先取最负的数，即最大的负数，这里加法等于正数的减法，减去最大的质量
+        if (pq.size() == K) res = Math.min(res, qualitySum * worker[0]); //乘的是当前访问的worker的ratio，因为该ratio一定是目前为止最大的
+    }
+    return res;
+}
+```
