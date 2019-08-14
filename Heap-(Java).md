@@ -212,3 +212,5 @@ public double mincostToHireWorkers(int[] quality, int[] wage, int K) {
     return res;
 }
 ```
+* 参考链接：[discussion](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/discuss/141768/Detailed-explanation-O(NlogN))
+[视频讲解](https://www.youtube.com/watch?v=7si0SiXanYw)
