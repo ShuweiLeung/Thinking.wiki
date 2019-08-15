@@ -1318,3 +1318,20 @@ public String addBoldTag(String s, String[] dict) {
 1. if `count > K`, it means `mid` 选取的太小了，无法用额外的K个station来实现，应该扩大mid
 2. if `count <= K`, it means `mid` is possible，额外的K个station够用 and 我们可以尝试寻找更小的mid.
 * When left + 1e-6 >= right, it means the answer within 10^-6 of the true value and it will be accepted.
+
+**76.（660:Hard）（非常非常经典题）Remove 9**
+* 我们会注意到，十进制数每一位均由0到9表示，二进制数每一位均由0到1表示，因为题目中不让出现9，所以我们应该使用九进制数用0到8表示，所以该题实际上考察的是将十进制数转化为九进制数。
+* 十进制转九进制的思路和十进制转二进制的思路相同，请参看该图![十进制转二进制](https://gss2.bdstatic.com/9fo3dSag_xI4khGkpoWK1HF6hhy/baike/s%3D220/sign=9a695ba930adcbef053479049cae2e0e/ca1349540923dd541c85c505d009b3de9d8248ec.jpg)
+* 我们的解法模仿相同的逻辑即可
+```
+public int newInteger(int n) {
+    int ans = 0;
+    int base = 1;
+    while (n > 0){
+	ans += n % 9 * base;
+	n /= 9;
+	base *= 10;
+    }
+    return ans;
+}
+```
