@@ -943,3 +943,46 @@ public int oddEvenJumps(int[] A) {
     return res;
 }
 ```
+
+**66.（818:Hard）（非常非常经典题）Race Car**
+* 该题在自己的实现方式中采用的是**BFS**，较易理解且更容易上手，但标准解法可能是使用**DP**。
+* **BFS解法**的核心思想是，我们将`position/speed`作为每一步的状态，从每一个状态开始，分别执行A和R操作，并查看更新后的状态，如果新状态之前没有出现过，且新状态的位置更没有比一开始起始位置和target位置的距离还远(剪枝)，则存储新状态。
+```
+    class CarInfo{
+        int pos, speed;
+        public CarInfo(int p, int s) {
+            pos = p;
+            speed = s;
+        }
+    }
+    public int racecar(int target) {
+        Set<String> visited = new HashSet<>();
+        String begin = 0 + "/" + 1; // 每一步的状态是 position/speed
+        visited.add(begin);
+        Queue<CarInfo> queue = new LinkedList<>();
+        queue.add(new CarInfo(0,1));
+        int level = 0; // level代表最短的步数
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for(int i = 0; i < size; i++) {
+                CarInfo cur = queue.poll();
+                if (cur.pos == target) return level;
+                String s1 = (cur.pos + cur.speed) + "/" + (cur.speed * 2); //从当前位置执行A操作后的下一状态
+                String s2 = cur.pos + "/" + (cur.speed > 0 ? -1 : 1); //从当前位置执行R操作后的下一状态
+                //注意，这里除了进行visited判断以外，还涉及剪枝，新状态到target的距离必须得比起始位置到target位置的距离短
+                if (Math.abs(cur.pos + cur.speed - target) < target && !visited.contains(s1)) {
+                    visited.add(s1);
+                    queue.add(new CarInfo(cur.pos + cur.speed, cur.speed * 2));
+                }
+                if (Math.abs(cur.pos - target) < target && !visited.contains(s2)) {
+                    visited.add(s2);
+                    queue.add(new CarInfo(cur.pos, cur.speed > 0 ? -1 : 1));
+                }
+            }
+
+            level++;
+        }
+        return -1; //-1代表不可能到达target的位置
+    }
+```
+* `DP的解法等下次复习有空的时候再学习理解`
