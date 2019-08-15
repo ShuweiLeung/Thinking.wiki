@@ -1301,3 +1301,20 @@ public String addBoldTag(String s, String[] dict) {
         return length[destination[0]][destination[1]]==Integer.MAX_VALUE?-1:length[destination[0]][destination[1]];
     }
 ```
+
+**75.（774:Hard）（非常非常经典题）Minimize Max Distance to Gas Station**
+* 这道题说给了我们n个加油站，两两之间相距不同的距离，然后我们可以在任意地方新加K个加油站，问能使得任意两个加油站之间的最大距离的最小值是多少。乍眼一看，感觉很绕，一会儿最大，一会儿最小的。其实我们可以换个场景，比如n个人站一队，每两个人之间距离不同，有的人之间距离可能很大，有的人可能挨得很近。我们现在需要再加入K个人到队列中，我们希望人与人之间的距离尽可能小，所以新人就应该加入到距离大的地方，然后问我们加入K个人后，求人与人之间的最大距离。这么一说，是不是清晰一点了呢。博主最开始看到这个加油站的题，以为跟之前那道Gas Station有关联，结果发现二者并没有什么关系，只不过公用了加油站这个场景而已。对于这道题，我们还是抽离出本质，就是数组插数问题。博主最先考虑的是用贪婪算法，就是先算出每两个数字之间的距离，然后我们每次往距离最大的那两个数字之间插入一个数字，这种想法看似正确，但是会跪在这样一个test case：
+```
+[10, 19, 25, 27, 56, 63, 70, 87, 96, 97]，K = 3
+```
+
+其两两之间的距离为：
+
+```
+9，6，2，29，7，7，17，9，1
+```
+* 如果按照博主前面所说的方法，会先将29分开，变成两个14.5，然后会将17分开，变成两个8.5，还剩一个加油站，会将其中一个14.5分开，变成两个7.25。但是这样弄下来，最大的距离还是14.5，而实际上我们有更好的办法，我们用两个加油站将29三等分，会变成三个9.67，然后用剩下的一个去分17，得到两个8.5，此时最大距离就变成了9.67，这才是最优的解法。
+* 其实正确的方法是使用二分查找寻找最短的可行的间距。Now we are using binary search to find the smallest possible value of D. I initilze `left = 0` and `right = the distance between the first and the last station（最远距离）`。 `count` is the number of gas station we need to make it possible.`count`是需要完成最短距离mid所需要的额外station数量。
+1. if `count > K`, it means `mid` 选取的太小了，无法用额外的K个station来实现，应该扩大mid
+2. if `count <= K`, it means `mid` is possible，额外的K个station够用 and 我们可以尝试寻找更小的mid.
+* When left + 1e-6 >= right, it means the answer within 10^-6 of the true value and it will be accepted.
