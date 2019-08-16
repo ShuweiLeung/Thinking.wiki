@@ -136,3 +136,8 @@ public int longestOnes(int[] A, int K) {
     return res;
 }
 ```
+
+**12.（992:Hard）（非常非常经典题）Subarrays with K Different Integers**
+* First you may have feeling of using **sliding window**. Then this idea get stuck in the middle.
+* This problem will be a very typical sliding window, if it asks the number of subarrays with at most K distinct elements.
+* Just need one more step to reach the folloing equation: `exactly(K) = atMost(K) - atMost(K-1)`。因为最多K个不同的数字和最多K-1个不同的数字，这两种情况的数量相差的就是正好为K个不同数字的情况。
