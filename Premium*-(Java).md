@@ -1339,3 +1339,39 @@ public int newInteger(int n) {
 **77.（527:Hard）（非常非常经典题）Word Abbreviation**
 * 这道题让我们求单词的缩写形式，就是首尾字母加上中间字符的个数组成的新字符串，但是要求是不能有重复的缩写字符串，而且说明如果缩写字符串的长度并没有减小的话就保留原来的字符串，比如god，缩写成g1d也没啥用，所以仍是god。博主刚开始在研究题目中给的例子的时候有些疑惑，虽然知道internal和interval的缩写形式都是i6l，会冲突，博主刚开始不明白的是，为什么不能一个是i6l，一个是in5l，这样不就不冲突了么，而题目中的缩写形式居然都是原字符串。后来才搞清楚题目原来是说只要有冲突的都不能用，而internal和interval是典型的死杠上的一对，i6l，in5l，int4l，inte3l，inter2l，统统冲突，而再往后的缩写长度就和原字符串一样了，所以二者就都保留了原样。
 * 理解了题意就好办了，由于每个单词的缩写形式中数字前面的字母个数不一定相同，所以我们用一个pre数组来记录每个单词缩写形式开头字母的长度，初始化都为1，然后先求出所有单词pre为1的缩写形式，再来进行冲突处理。我们遍历每一个缩写字符串，进行while循环，新建一个集合set，然后遍历其他所有字符串，所有发现冲突字符串，就把冲突字符串的坐标存入集合中，如果没有冲突，那么集合为空，直接break掉，如果由冲突，那么还要把当前遍历的位置i加入结合中，然后遍历集合中所有的位置，对其调用缩写函数，此时pre对应的值自增1，直到没有冲突存在为止。
+
+**78.（248:Hard）（非常经典题）Strobogrammatic Number III**
+* reuse Strobogrammatic Number II的方法。在获得全部结果以后，挑选出来值在上下界之间的数。
+```
+    public int strobogrammaticInRange(String low, String high){
+        int count = 0;
+        List<String> rst = new ArrayList<String>();
+        for(int n = low.length(); n <= high.length(); n++){
+            rst.addAll(helper(n, n));
+        }
+        for(String num : rst){
+
+            if((num.length() == low.length()&&num.compareTo(low) < 0 ) ||(num.length() == high.length() && num.compareTo(high) > 0)) continue;
+            count++;
+        }
+        return count;
+    }
+
+    private List<String> helper(int cur, int max){
+        if(cur == 0) return new ArrayList<String>(Arrays.asList(""));
+        if(cur == 1) return new ArrayList<String>(Arrays.asList("1", "8", "0"));
+
+        List<String> rst = new ArrayList<String>();
+        List<String> center = helper(cur - 2, max);
+
+        for(int i = 0; i < center.size(); i++){
+            String tmp = center.get(i);
+            if(cur != max) rst.add("0" + tmp + "0");
+            rst.add("1" + tmp + "1");
+            rst.add("6" + tmp + "9");
+            rst.add("8" + tmp + "8");
+            rst.add("9" + tmp + "6");
+        }
+        return rst;
+    }
+```
