@@ -941,3 +941,10 @@ public int minAddToMakeValid(String S) {
         return ret;
     }
 ```
+
+**91.（1108:Easy）Defanging an IP Address**
+```
+public String defangIPaddr(String address) {
+    return address.replace(".", "[.]");
+}
+```
