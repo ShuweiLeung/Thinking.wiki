@@ -1375,3 +1375,91 @@ public int newInteger(int n) {
         return rst;
     }
 ```
+
+**79.（465:Hard）（非常非常经典题）Optimal Account Balancing**
+* 该题有两种方法，一种是DFS，另一种是shuffle1000次求最小值。个人认为DFS的解法更好，面试时更具有说服力。下面将两种解法都贴在下边，根据注释即可理解对应的思路。
+```
+//DFS
+private int count = 0;
+public int minTransfers(int[][] transactions) {
+    Map<Integer, Integer> balance = new HashMap<>();
+
+    for(int[] t : transactions) { //计算每个人的净利润
+        balance.put(t[0], balance.getOrDefault(t[0], 0) - t[2]);
+        balance.put(t[1], balance.getOrDefault(t[1], 0) + t[2]);
+    }
+
+    int[] nums = new int[balance.size()]; //将每个人的净利润存到一个数组里
+    int i = 0;
+    for(int val : balance.values()) {
+        nums[i++] = val;
+    }
+
+    return dfs(nums, 0); //从第一个人开始遍历
+}
+
+public int dfs(int[] nums, int i) {
+    while(i < nums.length && nums[i] == 0) { //对于净利润为0的人我们不需要交易直接跳过
+        ++i;
+    }
+
+    if(i == nums.length) { //如果index遍历到末尾，返回0，不需要再进行额外的交易
+        return 0;
+    }
+
+    int count = Integer.MAX_VALUE; //将[i,n]这个范围内的人还清债务需要最少的交易次数
+    for(int j = i + 1; j < nums.length; ++j) {
+        if(nums[i] * nums[j] < 0) { //当i和j有一个人挣钱有一个人欠钱
+            nums[j] += nums[i]; //我们将nums[i]的债务都加到nums[j]的头上，如果nums[i]>0那么就是i帮j还钱，否则是j帮i还钱
+            count = Math.min(count, dfs(nums, i + 1) + 1); //然后我们在上边交易的基础上遍历下一个人，+1代表上面一行的交易
+            nums[j] -= nums[i]; //尝试所有可能的结果，将j恢复原状态
+        }
+    }
+    return count; //返回可能的最小交易次数
+}
+```
+
+```
+// 核心思想就是，shuffle以后两两配对还钱交易，shuffle 1000次，找最小的交易次数
+public int minTransfers(int[][] transactions) {
+    if(transactions == null || transactions.length == 0) return 0;
+    Map<Integer, Integer> acc = new HashMap<>();
+    for(int i = 0;i<transactions.length;i++){ //计算每个人的净收入(可正可负)
+        int id1 = transactions[i][0];
+        int id2 = transactions[i][1];
+        int m = transactions[i][2];
+        acc.put(id1, acc.getOrDefault(id1, 0)-m);
+        acc.put(id2, acc.getOrDefault(id2, 0)+m);
+    }
+    List<Integer> negs = new ArrayList<>();
+    List<Integer> poss = new ArrayList<>();
+    for(Integer key:acc.keySet()){ //把收入按正负分成两个集合list
+        int m = acc.get(key);
+        if(m == 0) continue;
+        if(m<0) negs.add(-m);
+        else poss.add(m);
+    }
+    int ans = Integer.MAX_VALUE;
+    Stack<Integer> stNeg = new Stack<>(), stPos = new Stack<>();
+    for(int i =0;i<1000;i++){ //shuffle 1000次
+        for(Integer num:negs) stNeg.push(num);
+        for(Integer num:poss) stPos.push(num);
+        int cur = 0;
+        while(!stNeg.isEmpty()){  //当所有欠钱的人都还清，while循环才终止
+            int n = stNeg.pop();
+            int p = stPos.pop();
+            cur++;
+            if(n == p) continue;
+            if(n>p){
+                stNeg.push(n-p);
+            } else {
+                stPos.push(p-n);
+            }
+        }
+        ans = Math.min(ans, cur);
+        Collections.shuffle(negs); //注意shuffle的是两个list，不是stack，shuffle完以后重新配对
+        Collections.shuffle(poss);
+    }
+    return ans;
+}
+```
