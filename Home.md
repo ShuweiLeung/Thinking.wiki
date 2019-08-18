@@ -42,3 +42,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 38. 在树上找距离某个node距离最近的leaf，可以先将树转化成图，然后从target node开始BFS找距离最近的leaf（LC 742）
 39. 文件路径的题目首先要想到用Stack方法去做
 40. 滚动数组可以降低空间复杂度
+41. 二分查无限大size的数组中元素，通过移位操作去锁定上下界(LC 702)
