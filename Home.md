@@ -6,7 +6,7 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 2. Two pass(forward and backward): 从前向后和从后向前各一遍，通常用来求距离或DP问题（LC 821）。注意对二维数组，有从左上->右下和右下->左上两种pass的变种
 3. Two pointers
 4. Sliding window
-5. Dynamic programming
+5. Dynamic programming，除了用数组进行DP状态存储以外，也可以用Map来存
 6. Greedy
 7. Stack
 8. PriorityQueue
