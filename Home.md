@@ -3,7 +3,7 @@ Welcome to wiki!
 Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Pointers -> Heap -> Queue -> Greedy -> Dynamic Programming -> Depth-first Search -> Breadth-first Search -> Binary Search -> Backtracking -> Bit Manipulation -> Design(未全部做完)
 
 1. 单调栈
-2. Two pass(forward and backward): 从前向后和从后向前各一遍，通常用来求距离或DP问题。注意对二维数组，有从左上->右下和右下->左上两种pass的变种
+2. Two pass(forward and backward): 从前向后和从后向前各一遍，通常用来求距离或DP问题（LC 821）。注意对二维数组，有从左上->右下和右下->左上两种pass的变种
 3. Two pointers
 4. Sliding window
 5. Dynamic programming
