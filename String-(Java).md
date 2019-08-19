@@ -253,9 +253,9 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 **39.（809:Medium）Expressive Words**
 * 这道题我们首先需要想清楚一个:
 
-    1) 如果一个letter不是extendable的说明它连续出现的次数小于3次。那么这样的letter在word中必须要和S中一样。那么我们在s和word中的pointer都++
+1) 如果一个letter不是extendable的说明它连续出现的次数小于3次。那么这样的letter在word中必须要和S中一样。那么我们在s和word中的pointer都++
 
-    2）如果是extendable，那么这个letter出现的次数肯定大于2。但是我们判断的时候并不需要算出多少的次数这么复杂。我们只要看S中看i-1，i，i+1这三个位置是不是一样 或者 i-2，i-1，i是不是一样。这里的意思是，如果这两个条件满足一个就说明至少有3个letter连续出现，那么我们只要把S的pointer++就好了。
+2）如果是extendable，那么这个letter出现的次数肯定大于2。但是我们判断的时候并不需要算出多少的次数这么复杂。我们只要看S中看i-1，i，i+1这三个位置是不是一样 或者 i-2，i-1，i是不是一样。这里的意思是，如果这两个条件满足一个就说明至少有3个letter连续出现，那么我们只要把S的pointer++就好了。
 
 * 如果以上case不满足，说明这个word不是stretchy的。
 
