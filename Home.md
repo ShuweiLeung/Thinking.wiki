@@ -37,7 +37,7 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 33. 若要求连续数组的和为target的k倍，则只需要用map存储subarray sum对target取的余数以及对应sum的index即可，查找同样的余数是否在之前出现来判断有没有符合条件的子数组(LC 523)
 34. Stack虽然是先进后出，但对于输入的List可以从后向前将list中元素入栈，这样在出栈过程中实际上是从前向后遍历list的元素（LC 341）
 35. Outside-in方法，从外围向中心逼近处理元素
-36. 一对多关系可以在当前层直接while循环遍历处理即可，对于多对一和一对一关系，可以使用dfs进行处理（LC 1087）
+36. 当前后多对多关系需要concatenate时，可以在当前层直接while循环遍历重复的片段处理即可（LC 1087），对于前后没有关联的一对多关系，可以使用dfs进行处理（LC 394）
 37. 求一个字符串的所有subsequence，dfs时，遍历的路径可以选择拼接当前的字符和不拼接当前的字符两种情况。对于第一种情况，当选择拼接当前的字符且之前的path为空时，包括了以当前字符为头新起一条搜索路径的情况。
 38. 在树上找距离某个node距离最近的leaf，可以先将树转化成图，然后从target node开始BFS找距离最近的leaf（LC 742）
 39. 文件路径的题目首先要想到用Stack方法去做
