@@ -250,8 +250,14 @@ Count = 9 (For the last character)，因为循环退出条件是i < s.length()-1
 
 参考链接：[浅谈堆以及java优先队列的详细使用](https://blog.csdn.net/cquzhengdayday/article/details/72514900)
 
-**<39>.??????（809:Medium）Expressive Words**
-* 没看懂题意
+**39.（809:Medium）Expressive Words**
+* 这道题我们首先需要想清楚一个:
+
+    1) 如果一个letter不是extendable的说明它连续出现的次数小于3次。那么这样的letter在word中必须要和S中一样。那么我们在s和word中的pointer都++
+
+    2）如果是extendable，那么这个letter出现的次数肯定大于2。但是我们判断的时候并不需要算出多少的次数这么复杂。我们只要看S中看i-1，i，i+1这三个位置是不是一样 或者 i-2，i-1，i是不是一样。这里的意思是，如果这两个条件满足一个就说明至少有3个letter连续出现，那么我们只要把S的pointer++就好了。
+
+* 如果以上case不满足，说明这个word不是stretchy的。
 
 **<40>.（522:Medium）（非常经典题）Longest Uncommon Subsequence II**
 * 该题的**思路**是：首先根据字符串长度值将字符串数组进行降序排列（需要设置一个比较器），如果字符串数组中没有重复的元素，那么最长的字符串一定就是longest uncommon subsequence，但如果输入的字符串数组中存在重复元素且最长字符串也是重复的，那么我们就需要检查其他的次长的字符串。但长度较短的字符串可能是其他长串的**子序列subsequence**（注意不是子串，二者有区别）。所以，**当我们扫描到的某个字符串既没有重复且不是某个长串的子序列，那该串便是最长非公共子序列**。接下来分析一下实现过程中的几个**关键步骤**：
