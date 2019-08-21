@@ -372,6 +372,32 @@ public String multiply(String num1, String num2) {
 
 `上面的思路是正确的，但至少在我的实现解法中并不高效，只beat 1%，可能是一些关键地方的处理方式如数据结构没有选取合适，此外应还有更巧妙的思路来解决该问题，下次复习时应参看discuss学习`
 
+* 该题其实是一道类似于找规律的题目，我们首先找出V字型长度，然后将每个字符放置在其对应的位置上，然后从头开始顺序读取字符即可，具体思路请参考：[非常清楚的视频讲解](https://www.youtube.com/watch?v=NfBcHxRe8jo)
+
+```
+public String convert(String s, int numRows) {
+    if(numRows <= 1) return s;
+    StringBuilder[] sb = new StringBuilder[numRows];
+
+    for (int i = 0; i < sb.length; i++){
+	sb[i] = new StringBuilder();
+    }
+
+    //按照ZigZag的顺序来排列字符
+    for (int i = 0; i < s.length(); i++){
+	int index = i % (2 * numRows - 2); //2 * numRows - 2是V字型循环的长度
+	index = index < numRows ? index : 2 * numRows - 2 - index; //这个是根据i在V字型的左侧还是右侧来计算真正的所在行位置
+	sb[index].append(s.charAt(i));
+    }
+
+    //按顺序读取来组织字符
+    for (int i = 1; i < sb.length; i++){
+	sb[0].append(sb[i]);
+    }
+    return sb[0].toString();
+}
+```
+
 **48.（71:Medium）（经典题）Simplify Path**
 * 该题实际上实现的程序是一个**目录文件系统的访问动态体现**，在UNIX系统中，**".."是返回上级目录（如果是根目录则不处理）；"."是当前目录不变**。因为涉及到目录的向上级跳转或向下级进入，所以使用**Stack堆栈**是非常恰当的选择，因此可以考虑用栈记录路径名，以便于处理。
 * 路径访问的规则是：
