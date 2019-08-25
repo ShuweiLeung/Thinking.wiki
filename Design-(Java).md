@@ -287,3 +287,53 @@ class MyCircularDeque {
         return score;
     }
 ```
+
+**7.（460:Hard）（非常非常经典题）LFU Cache**
+* 参考视频讲解：[花花视频讲解](http://zxi.mytechroad.com/blog/hashtable/leetcode-460-lfu-cache/)。直接看下边的代码及注释就可以理解思路。
+```
+HashMap<Integer, Integer> vals;  //用来存key-value
+HashMap<Integer, Integer> counts; //用来存key-frequency
+HashMap<Integer, LinkedHashSet<Integer>> lists; //用来存frequency-List of keys，排在list中的位置越靠前，说明越不是最近访问的key，应该在tie时踢出
+int cap; //cache的容量
+int min = -1; //最小的频率
+public LFUCache(int capacity) {
+    cap = capacity;
+    vals = new HashMap<>();
+    counts = new HashMap<>();
+    lists = new HashMap<>();
+    lists.put(1, new LinkedHashSet<>());
+}
+    
+public int get(int key) {
+    if(!vals.containsKey(key))
+        return -1;
+    int count = counts.get(key); //要将当前访问的key的频率加1
+    counts.put(key, count+1);
+    lists.get(count).remove(key); //将当前的key从原来的frequency list中remove掉，然后加到高一个频率值的frequency list中
+    if(count==min && lists.get(count).size()==0) //如果原来最小的频率值就是和访问的key值频率相同，且相同频率的key只有它一个，那么需要将min值加一，因为当前的key频率只增加一，如果它原来频率就最小，那么加一以后的频率也一样是最小的
+        min++;
+    if(!lists.containsKey(count+1))
+        lists.put(count+1, new LinkedHashSet<>());
+    lists.get(count+1).add(key);
+    return vals.get(key);
+}
+    
+public void put(int key, int value) {
+    if(cap<=0)
+        return;
+    if(vals.containsKey(key)) {
+        vals.put(key, value);
+        get(key); //通过get函数来修改key的频率
+        return;
+    } 
+    if(vals.size() >= cap) {
+        int evit = lists.get(min).iterator().next(); //踢出的是min频率的frequency list中的第一个元素
+        lists.get(min).remove(evit);
+        vals.remove(evit);
+    }
+    vals.put(key, value);
+    counts.put(key, 1);
+    min = 1; //更新min frequency，肯定是1
+    lists.get(1).add(key);
+}
+```
