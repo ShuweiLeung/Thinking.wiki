@@ -15,8 +15,34 @@
 **3.（426:Medium）（非常经典题）Convert Binary Search Tree to Sorted Doubly Linked List**
 * 之前我们在做Tree类型的题目时，有一道题要求将BST按结点值大小排序，用到的方法就是**中序遍历**。在该题中，如果单纯使用中序遍历而不做额外的处理，是可以建立一个单向链表的。但**该题要求建立一个双向链表，这就要求我们在每层递归结束后，要向上层返回一个经过当前结点的链表的头尾指针（在实现中用一个长度为2的数组保存）**。而在该层获得左右子树的双向链表的头尾指针后，由该层拼接得到一个完整的双向链表片段，将新链表片段的头尾指针返回上层。
 * 注意：最后记得特殊处理链表的头尾指针。
+* 该题是将BST按大小串成一个双向链表，所以肯定涉及到中序遍历，上面自己想的方法很直观且容易理解，但是代码量可能稍多一点，discuss中给的高票答案更简洁，我将其贴在下边。
+```
+    //step1: inorder tranversal by recursion to connect the original BST
+    //step2: connect the head and tail to make it circular
+    //Tips: Using dummy node to handle corner case
+    Node prev = null;
+    public Node treeToDoublyList(Node root) {
+        if (root == null) return null;
+        Node dummy = new Node(0, null, null);
+        prev = dummy; //pre一开始指向的是dummy node
+        helper(root);
+        //connect head and tail
+        //此时prev指向的是双向链表的末尾，dummy链接的是链表的头部
+        prev.right = dummy.right;
+        dummy.right.left = prev;
+        return dummy.right;
+    }
 
-`具体思路请参看代码实现`
+    private void helper (Node cur) {
+        //inorder traversal
+        if (cur == null) return;
+        helper(cur.left);
+        prev.right = cur;
+        cur.left = prev;
+        prev = cur;
+        helper(cur.right);
+    }
+```
 
 **4.（158:Hard）（奇怪题）Read N Characters Given Read4 II - Call multiple times**
 * 该题本意是：read4(buffer)函数是**从文件中读取4个字符**存入buffer中****，read(buffer,n)函数是从文件中读取n个字符**存入buffer**，但从实现上来讲是从read4导出的临时缓冲区中连续读n个字符出来，所以类似于Queue的数据结构，生产者消费者模型。
