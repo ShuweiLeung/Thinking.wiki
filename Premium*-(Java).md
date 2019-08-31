@@ -1489,3 +1489,6 @@ public int minTransfers(int[][] transactions) {
     return ans;
 }
 ```
+
+**80.（1165:Easy）Single-Row Keyboard**
+* 用hashmap存储每个字符对应的按键索引即可
