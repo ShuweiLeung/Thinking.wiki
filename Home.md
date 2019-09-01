@@ -48,4 +48,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 44. 通过bit manipulation来存储相关信息，例如字母总共有26个，那么给你一个字符串，你可以用二进制数来记录这个字符串中字符的存在情况，第i位二进制数代表从a开始算第i个字母是否存在(LC 318)
 45. 双向BFS，起点和终点都进行BFS，看有没交点，证明能否可达
 46. 树的结构也可以通过字符串(按先序中序或后序遍历的方式)来记录存储(LC 652)
-47. 稍复杂的DP都需要从片段长度为1开始累积求解，如LC video stitching
+47. 稍复杂的DP都需要从片段长度为1开始累积求解，如LC video stitching和LC 813
