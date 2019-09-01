@@ -389,3 +389,64 @@ public void helper(int n, int start, StringBuilder sb, List<Integer> res){
         return true;
     }
 ```
+
+**26.（529:Medium）（非常非常经典题）Minesweeper**
+* 扫雷的题目，虽然这道题看起来有点复杂，但实际上并不是，我们只需要按照题目中的游戏规则，将题目描述转换为对应的code即可。核心思路就是DFS。
+* 很清楚的讲解视频：[视频讲解](https://www.youtube.com/watch?v=XH1180Qp1OA)
+```
+    // 一个cell四周8个相邻cells的方向
+    int[] dx = {-1, 0, 1, -1, 1, 0, 1, -1};
+    int[] dy = {-1, 1, 1, 0, -1, -1, 0, 1};
+    public char[][] updateBoard(char[][] board, int[] click) {
+        int x = click[0], y = click[1];
+        // 1. If a mine ('M') is revealed, then the game is over - change it to 'X'.
+        if(board[x][y] == 'M'){
+            board[x][y] = 'X';
+            return board;
+        }
+        // 2. If an empty square ('E') with no adjacent mines is revealed, then change it to revealed
+        // blank ('B') and all of its adjacent unrevealed squares should be revealed recursively.
+        // 3. If an empty square ('E') with at least one adjacent mine is revealed, then change it to a
+        // digit ('1' to '8') representing the number of adjacent mines.
+        // 因为当一个cell是空时，需要递归遍历其相邻的cell，所以将2、3点合到一起写
+        dfs(board, x, y);
+
+        // 4. Return the board when no more squares will be revealed.
+        return board;
+    }
+
+    public void dfs(char[][] board, int x, int y){
+        int m = board.length, n = board[0].length;
+        //我们只处理没有reveal和在board内的cell
+        if(x < 0 || x >= m || y < 0 || y >= n || board[x][y] != 'E')
+            return;
+
+        int num = numOfAdjacentMines(board, x, y);
+
+        // 1. No adjacent mine
+        if(num == 0){
+            board[x][y] = 'B';
+            // recursively处理相邻未reveal的cell
+            for(int i = 0; i < 8; i++){
+                int newX = x + dx[i], newY = y + dy[i];
+                dfs(board, newX, newY);
+            }
+        }
+        else { // 2. At least one adjacent mine
+            board[x][y] = (char)('0' + num);
+        }
+    }
+
+    public int numOfAdjacentMines(char[][] board, int x, int y){
+        int num =0, m = board.length, n = board[0].length;
+        for(int i = 0; i < 8; i++){
+            int newX = x + dx[i], newY = y + dy[i];
+            if(newX < 0 || newX >= m || newY < 0 || newY >= n)
+                continue;
+            // 我们在计算相邻的雷时，已经reveal和没有reveal的都应该考虑
+            if(board[newX][newY] == 'M' || board[newX][newY] == 'X')
+                num++;
+        }
+        return num;
+    }
+```
