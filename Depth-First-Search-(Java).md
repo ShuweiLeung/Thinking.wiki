@@ -391,7 +391,7 @@ public void helper(int n, int start, StringBuilder sb, List<Integer> res){
 ```
 
 **26.（529:Medium）（非常非常经典题）Minesweeper**
-* 扫雷的题目，虽然这道题看起来有点复杂，但实际上并不是，我们只需要按照题目中的游戏规则，将题目描述转换为对应的code即可。核心思路就是DFS。
+* 扫雷的题目，虽然这道题看起来有点复杂，但实际上并不是，我们**只需要按照题目中的游戏规则，将题目描述转换为对应的code即可**。核心思路就是DFS。
 * 很清楚的讲解视频：[视频讲解](https://www.youtube.com/watch?v=XH1180Qp1OA)
 ```
     // 一个cell四周8个相邻cells的方向
