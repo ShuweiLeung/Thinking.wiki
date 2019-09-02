@@ -987,3 +987,6 @@ public String defangIPaddr(String address) {
     return address.replace(".", "[.]");
 }
 ```
+
+**92.（890:Medium）（经典题）Find and Replace Pattern**
+* 将所有的word和pattern都转化成对应的基本pattern，例如aab->112，ksc->123，然后再进行比较即可。
