@@ -293,7 +293,8 @@ first introducebest strategyto guess:
 
 **<24>??？.（790:Medium）（非常经典题）Domino and Tromino Tiling**
 * 该题**没看懂题意**，请参看参考链接。
-* **参考链接**：[题意及思路讲解](https://www.jianshu.com/p/33f739a4ba9c)
+* **参考链接**：[参考discussion](https://leetcode.com/problems/domino-and-tromino-tiling/discuss/116581/Detail-and-explanation-of-O(n)-solution-why-dpn2*dn-1+dpn-3)
+[参考视频教程](https://www.youtube.com/watch?v=S-fUTfqrdq8)
 
 **25.（139:Medium）（非常非常经典题）Word Break**
 
