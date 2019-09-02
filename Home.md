@@ -25,7 +25,7 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 21. 当题目要求和数组index有关，且前一个change会造成数组原来后面的元素index的修改，可以从index较后的change开始处理，从而不影响前面的index改变
 22. 一种很好的利用字符串截取和hashmap并行判断subsequence的方法：792. Number of Matching Subsequences
 23. 在list中删除中间元素而不改变后面的元素索引的方法，是将其与list的最后一个元素调换，只修改最后一个元素的索引，然后删除最后一个元素即可（O(1)复杂度）
-24. Full Binary Tree如果根节点是n,左子树根节点则为2n，右子树根节点则为2n+1
+24. Full Binary Tree如果根节点是n,左子树根节点则为2n，右子树根节点则为2n+1（一般题目若提到完全二叉树，通常会利用这个性质）
 25. 拓扑排序
 26. 从A到B以条件C访问可以看作从B到A以条件-C访问
 27. Trie字典树
