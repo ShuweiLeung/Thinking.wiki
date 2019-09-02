@@ -103,8 +103,44 @@ It is a **direct graph**.
 
 **5.（373:Medium）Find K Pairs with Smallest Sums**
 * 该题我是用的**最直接的方法**，直接用一个PriorityQueue，建立一个比较器，让二元数组和最小的排在堆顶（最小堆），然后将所有排列组合情况都加入到优先队列中，最后取前k个返回。（beat 17%）
-
-`上面的实现方法没有使用元素升序的性质，所以下次复习时应该参考更高效的方法`
+* 高效的思路：一开始存(nums1[0], nums2[0]), (nums1[1], nums2[0]), (nums1[2], nums2[0]), ... (nums1[n], nums2[0])，从中取出最小的pair例如(nums1[m], nums2[0])之后，我们放入(nums1[m], nums2[1]),按这样取k次，每次的复杂度为O(logk)，所以总的时间复杂度为O(klogk)。过程如下图所示
+![](https://cloud.githubusercontent.com/assets/8743900/17332795/0bb46cfe-589e-11e6-90b5-5d3c9696c4f0.png)
+```
+    public List<int[]> kSmallestPairs(int[] nums1, int[] nums2, int k) {
+        PriorityQueue<int[]> que = new PriorityQueue<>((a,b)->a[0]+a[1]-b[0]-b[1]);
+        List<int[]> res = new ArrayList<>();
+        if(nums1.length==0 || nums2.length==0 || k==0) return res;
+        for(int i=0; i<nums1.length && i<k; i++) que.offer(new int[]{nums1[i], nums2[0], 0});
+        while(k-- > 0 && !que.isEmpty()){
+            int[] cur = que.poll();
+            res.add(new int[]{cur[0], cur[1]});
+            if(cur[2] == nums2.length-1) continue;
+            que.offer(new int[]{cur[0],nums2[cur[2]+1], cur[2]+1});
+        }
+        return res;
+    }
+    
+    /*
+    * 下面的方法时间复杂度比较高，因为我们只需要存前k个pairs到pq里即可
+    public List<int[]> kSmallestPairs(int[] nums1, int[] nums2, int k) {
+		PriorityQueue<int[]> pq = new PriorityQueue<>((a,b) -> {return (a[0]+a[1]) - (b[0]+b[1]);});
+		//Queue<int[]> q = new LinkedList<>();
+		for(int i = 0; i < nums1.length; i++) {
+			for(int j = 0; j < nums2.length; j++) {
+				int[] pair = {nums1[i], nums2[j]};
+				pq.add(pair);
+			}
+		}
+		
+		List<int[]> res = new ArrayList<>();
+		while(!pq.isEmpty() && res.size() < k) {
+			res.add(pq.poll());
+		}
+		
+		return res;
+	}
+    */
+```
 
 **<6>.（787:Medium）Cheapest Flights Within K Stops**
 * 该题同样是一道graph题目，和第4题（743）类似，我们用 Dijkstra's algorithm算法求最短路径，同时维护一个可继续前进的步数，该步数必须大于等于0，否则返回-1。具体思路请参看代码实现及注释。
