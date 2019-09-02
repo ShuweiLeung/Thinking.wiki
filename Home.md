@@ -49,3 +49,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 45. 双向BFS，起点和终点都进行BFS，看有没交点，证明能否可达
 46. 树的结构也可以通过字符串(按先序中序或后序遍历的方式)来记录存储(LC 652)
 47. 稍复杂的DP都需要从片段长度为1开始累积求解，如LC video stitching和LC 813
+48. 批量比较判断subsequence的方法，将下一个要匹配的字符都存入一个list中，并不断更新每个字符串(LC 792)
