@@ -51,3 +51,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 47. 稍复杂的DP都需要从片段长度为1开始累积求解，如LC video stitching和LC 813
 48. 批量比较判断subsequence的方法，将下一个要匹配的字符都存入一个list中，并不断更新每个字符串(LC 792)
 49. Djikstra's 迪杰斯特拉算法(LC 743)
+50. 有的时候math或者比较tricky的题目，需要考虑索引的奇偶性
