@@ -54,3 +54,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 50. 有的时候math或者比较tricky的题目，需要考虑索引的奇偶性
 51. 我们可以用二进制移位操作的掩码来记录搜索过程中已visited的状态
 52. 要学会用TreeMap的API(LC 715)
+53. 在sorted list的基础上进行问题解答，如果一般的方法是O(n)时间复杂度，那么optimized的方法可能是O(logn)用二分搜索。
