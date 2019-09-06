@@ -1492,3 +1492,34 @@ public int minTransfers(int[][] transactions) {
 
 **80.（1165:Easy）Single-Row Keyboard**
 * 用hashmap存储每个字符对应的按键索引即可
+
+**81.（755:Medium）（非常经典题）Pour Water**
+* 首先我们尝试向左走，找到第一个局部最低点，停止条件是左边的高度大于当前高度，但是为了防止出现大家高度都一样而需要停止在靠近起始点位置的情况，我们来一个回滚操作，就是只要和右边的高度一样，就一直往右滚,水滴应该放置在离k最近的位置上。同样，在尝试向右走，找第一个局部最低点，停止条件是右边的高度大于当前高度，但是为了防止出现大家高度都一样而需要停止在靠近起始点位置的情况，我们也来一个回滚操作，就是只要和左边的高度一样，就一直往左滚。
+* 参考博客：[博客思路讲解](https://www.cnblogs.com/grandyang/p/8460541.html)
+```
+public int[] pourWater(int[] heights, int V, int K) {
+    for(int i = 0; i < V; i++) {
+        int cur = K;
+        // Move left
+        while(cur > 0 && heights[cur] >= heights[cur - 1]) { //注意是等于号
+            cur--;
+        }
+        // Move right
+        while(cur < heights.length - 1 && heights[cur] >= heights[cur + 1]) { //注意是等于号
+            cur++;
+        }
+            
+        /*
+        当海拔高度为22211111时，K=2，那么水滴应停留在K=3处，此时三个while循环都被运行
+                    ^
+        */
+            
+        // Move left to K
+        while(cur > K && heights[cur] >= heights[cur - 1]) {  //注意是等于号
+            cur--;
+        }
+        heights[cur]++;
+    }
+    return heights;
+}
+```
