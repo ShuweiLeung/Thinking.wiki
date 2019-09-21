@@ -450,3 +450,56 @@ public void helper(int n, int start, StringBuilder sb, List<Integer> res){
         return num;
     }
 ```
+
+**27.（1192:Hard）（非常非常经典题）Critical Connections in a Network**
+* 该题非常好，之前没有遇到过相似的问题，这里有两个参考的讲解链接:[链接1](https://www.geeksforgeeks.org/bridge-in-a-graph/)，[链接2](https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/)。
+* 其他人的讲解：[讲解](https://leetcode.com/discuss/interview-question/372581)
+* 其实最主要的是参考我下边的代码及注释即可，注释解释的非常清楚
+```
+    private int id;
+    private int[] ids;
+    private int[] low;
+    private List<Integer>[] graph;
+
+    public List<List<Integer>> criticalConnections(int n, List<List<Integer>> connections) {
+        List<List<Integer>> bridges = new ArrayList<>();
+        graph = buildGraph(n, connections); //用领接链表建树
+        // ids在一些解法当中被称作discovery time，但若这样理解，与下面low的含义有些许冲突，我们不妨将其理解为id，但id是按发现的时间进行赋值的
+        // 即发现时间为the time that this vertex was discovered - useful to identify when a child vertex can reach its parents ancestors
+        ids = new int[n + 1];
+        // to check the lowest vertex that this node can reach "through" its children,我们用low数组来追踪当前的结点通过访问其children可达的最小的id
+        low = new int[n + 1];
+        id = 1; //id(discovery time)从1开始，将id为0作为visited的标志
+        visit(1, -1, bridges); //DFS tree根节点的parent是-1
+        return bridges;
+    }
+
+    private void visit(int node, int parent, List<List<Integer>> bridges) {
+        low[node] = ids[node] = id++; //我们将结点的low值初始化为当前的id值，认为其他结点访问自己的同时，肯定对自己也可达，在之后的过程中进行low的更新
+        for (int child : graph[node]) {
+            if (child == parent) continue; //我们不考虑child通过访问自己的parent可达结点的情况
+            if (ids[child] == 0) { // not visited
+                visit(child, node, bridges); //在dfs访问child结点的过程后，其low会更新为该child可以连接到的最小值
+                low[node] = Math.min(low[node], low[child]);
+                if (ids[node] < low[child]) { //当low[child]比ids[node]大时，说明child是访问不到node的祖先的，只能访问到自己
+                    bridges.add(Arrays.asList(node, child));
+                }
+            } else {
+                low[node] = Math.min(low[node], ids[child]); //对于已经访问过的结点，可能其id要比当前node的parent还小，并且通过该结点可达
+            }
+        }
+    }
+
+    private List<Integer>[] buildGraph(int n, List<List<Integer>> edges) {
+        List<Integer>[] graph = new List[n + 1];
+        for(int i = 0; i < graph.length; i++)
+            graph[i] = new ArrayList<>();
+        for (List<Integer> edge : edges) {
+            int u = edge.get(0);
+            int v = edge.get(1);
+            graph[u].add(v);
+            graph[v].add(u);
+        }
+        return graph;
+    }
+```
