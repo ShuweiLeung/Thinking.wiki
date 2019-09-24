@@ -83,3 +83,14 @@
 **2.（220:Medium）（非常经典题）Contains Duplicate III**
 * 该题利用TreeSet的自动排序特性，并且利用TreeSet自带的两个API，分别是`ceiling(E e): Returns the least element in this set greater than or equal to the given element, or null if there is no such element.`和`floor(E e): Returns the greatest element in this set less than or equal to the given element, or null if there is no such element.`
 * 我们维护一个长度最大为k的滑动窗口(利用TreeSet和遍历的索引i来保证)，保证数字的位置范围是在k之内的。更多细节请参考代码实现。
+
+**3.（179:Medium）（非常非常经典题）Largest Number**
+* The idea here is basically implement a String comparator to decide which String should come first during concatenation. Because when you have 2 numbers (let's convert them into String), you'll face only 2 cases: For example:
+```
+String s1 = "9";
+String s2 = "31";
+
+String case1 =  s1 + s2; // 931
+String case2 = s2 + s1; // 319
+```
+* Apparently, case1 is greater than case2 in terms of value. So, we should always put s1 in front of s2. 换句话说，**应使拼接后字符串尽量大的字符串置于前面**。
