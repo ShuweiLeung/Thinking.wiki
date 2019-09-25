@@ -1492,3 +1492,11 @@ public int minDominoRotations(int[] A, int[] B) {
 }
 ```
 * 教学视频：[视频讲解](https://www.youtube.com/watch?v=EIwaaYt9UDk)
+
+**133.（126:Hard）（非常经典题）Word Ladder II**
+* **核心思路**：首先通过BFS确认存在一条从start到end的路径，并且建立从start到各个有效字符串的距离及各个有效字符串的valid neighbors，之后利用DFS找到所有的路径并返回
+* The basic idea is:
+
+1. Use BFS to find the shortest distance between start and end, tracing the distance of crossing nodes from start node to end node, and store node's next level neighbors to HashMap;
+
+2. Use DFS to output paths with the same distance as the shortest distance from distance HashMap: compare if the distance of the next level node equals the distance of the current node + 1.
