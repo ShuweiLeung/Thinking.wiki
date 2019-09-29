@@ -361,3 +361,43 @@ public int leastBricks(List<List<Integer>> wall) {
         return str.charAt(0)+Integer.toString(str.length()-2)+str.charAt(str.length()-1);
     }
 ```
+
+**48.（957:Medium）（非常经典题）Prison Cells After N Days**
+* 核心思路就是根据当前的状态计算下一轮变化的状态，对于prison[i]，我们只关注是否`prison[i-1]==prison[i+1]`，并进行相应的状态变化。另外一个需要注意的点是，可能在N次状态循环变化的过程中，状态出现循环，这样的话如果`N=7`，那么我们应该将其转化成`N=N%3=2`，这样我们应该找到其循环过程中的第二个状态并返回。
+```
+    public int[] prisonAfterNDays(int[] cells, int N) {
+        if(cells==null || cells.length==0 || N<=0) return cells;
+        boolean hasCycle = false;
+        int cycle = 0; //判断在状态变换期间是否有循环
+        HashSet<String> set = new HashSet<>();
+        for(int i=0;i<N;i++){
+            int[] next = nextDay(cells);
+            String key = Arrays.toString(next);
+            if(!set.contains(key)){ //store cell state
+                set.add(key);
+                cycle++;
+            }
+            else{ //hit a cycle
+                hasCycle = true;
+                break;
+            }
+            cells = next;
+        }
+        if(hasCycle){ //如果有循环，将N转换成一个循环内的特定状态
+            N%=cycle;
+            for(int i=0;i<N;i++){
+                cells = nextDay(cells);
+            }
+        }
+        return cells;
+    }
+
+    private int[] nextDay(int[] cells){
+        int[] tmp = new int[cells.length];
+        //注意我们不特别的改变prison第一个和最后一位置的状态，在进行下一次状态变换时，都将它们设为0
+        for(int i=1;i<cells.length-1;i++){
+            tmp[i]=cells[i-1]==cells[i+1]?1:0; //本质上是比较间隔prison的状态
+        }
+        return tmp;
+    }
+```
