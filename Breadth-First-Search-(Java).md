@@ -253,3 +253,48 @@ public int openLock(String[] deadends, String target) {
         return sb.toString();
     }
 ```
+
+**11.（909:Medium）（非常经典题）Snakes and Ladders**
+* 该题的难点有两个：1. 给定一个number，如何找到其在board中的行列坐标 2. 理解题意。该题描述的是从当前位置出发走一步，如果当前位置的`board[row][col] != -1`，那么直接走到`board[row][col]`指定的位置，否则从`number+1`、`number+2`、`number+3`、`number+4`、`number+5`、`number+6`任选其一走到其位置上。
+* 基于以上分析，我们应该使用BFS寻找从`number 1`到`number n*n`的最短距离，并且使用visited数组去防止环。
+```
+public int snakesAndLadders(int[][] board) {
+    if(board == null || board.length == 0) return 0;
+    int n = board.length;
+    boolean[] visited = new boolean[n * n + 1];
+    int res = n * n;
+    Queue<Integer> q = new LinkedList<>();
+    q.offer(1);
+
+    int moves = 0;
+    while(!q.isEmpty()){
+        int size = q.size();
+        for(int i = 0; i < size; i++){
+            int cur = q.poll();
+            if(cur == n * n){
+                res = Math.min(res, moves);
+            }
+
+            for(int j = 1; j <= 6; j++){
+                int num = cur + j;
+                if(num > n * n) break;
+                //根据题目行方向交替的规律计算当前num的index
+                int row = n - (num - 1) / n - 1;
+                int col = (n - row) % 2 != 0 ? (num - 1) % n : n - (num - 1) % n - 1;
+                if(!visited[num]){
+                    visited[num] = true;
+                    if(board[row][col] == -1)
+                        q.offer(num);
+                    else {
+                        //if(board[row][col] == cur) //如果有环直接跳过，因为有环的话，之前一定已经访问过，所以不需要额外进行判断
+                        //    continue;
+                        q.offer(board[row][col]);
+                    }
+                }
+            }
+        }
+        moves++;
+    }
+    return res == n * n ? -1 : res;
+}
+```
