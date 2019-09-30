@@ -503,3 +503,6 @@ public void helper(int n, int start, StringBuilder sb, List<Integer> res){
         return graph;
     }
 ```
+
+**28.（756:Hard）（非常经典题）Pyramid Transition Matrix**
+* 首先根据allowed triples建立所有的颜色对应情况，然后基于当前层找到所有可能的上层排列(DFS/Backtracking)，并进行相似的递归处理直到达到最顶层。
