@@ -171,3 +171,17 @@ Answer is 6.
 6. early exist on every people got their bike.
 
 * `上面的解法可能并不是最高效的，有待进一步的学习研究`
+
+**18.（1094:Medium）（非常非常经典题）Car Pooling**
+* 很经典的一个思路，只需要在起点和终点两个端点位置记录人数变化即可，因为之后从左往右遍历是人数进行累加
+```
+public boolean carPooling(int[][] trips, int capacity) {
+    int stops[] = new int[1001];
+    for (int t[] : trips) {  //只需要在起点和终点两个端点位置记录人数变化即可，因为之后从左往右遍历是人数进行累加
+        stops[t[1]] += t[0];
+        stops[t[2]] -= t[0];
+    }
+    for (int i = 0; capacity >= 0 && i < 1001; ++i) capacity -= stops[i];
+    return capacity >= 0;
+}
+```
