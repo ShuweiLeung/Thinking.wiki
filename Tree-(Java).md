@@ -838,3 +838,15 @@ private TreeNode helper(TreeNode node, boolean is_root) {
 **79.（1145:Medium）（非常非常经典题）Binary Tree Coloring Game**
 * 因为为了使second player赢，我们应将他的node放置在紧挨first player的位置上，这样才能尽量占据更多的node。那么在树上，可以以first player的第一个结点作为分界线，将整个树分成三个部分，first layer node以上的部分以及他的左右子树，当这三个部分有一个集合的size大于总共node的一半，second player就一定能赢。
 * **Follow up**：如果作为first player选一个node一定能赢，这个node应该选择在使整个树节点二分的位置上，这样肯定就能赢，即三个集合中最大的集合应等于另外两个集合size的和。
+
+**80.（1038:Medium）（非常非常经典题）Binary Search Tree to Greater Sum Tree**
+* 我们只需要按中序遍历的逆序，先办理右子树->根->左子树，这样在遍历到根的时候，就知道比当前结点值大的所有结点之和是多少了
+```
+int pre = 0;
+public TreeNode bstToGst(TreeNode root) {
+    if (root.right != null) bstToGst(root.right);
+    pre = root.val = pre + root.val;
+    if (root.left != null) bstToGst(root.left);
+    return root;
+}
+```
