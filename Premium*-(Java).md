@@ -1544,3 +1544,38 @@ public int get(String path) {
     return file.getOrDefault(path, -1);
 }
 ```
+
+**83.（759:Hard）（非常非常经典题）Employee Free Time**
+* 类似于merge intervals,但该题是寻找大家都有空的common free intervals，思路类似，具体可参看下边的代码及注释
+```
+// Definition for an Interval.
+class Interval {
+    public int start;
+    public int end;
+
+    public Interval() {}
+
+    public Interval(int _start,int _end) {
+        start = _start;
+        end = _end;
+    }
+};
+
+public List<Interval> employeeFreeTime(List<List<Interval>> avails) {
+    List<Interval> result = new ArrayList<>();
+    List<Interval> timeLine = new ArrayList<>();
+    avails.forEach(e -> timeLine.addAll(e));
+    Collections.sort(timeLine, ((a, b) -> a.start - b.start));
+
+    Interval temp = timeLine.get(0);
+    for(Interval each : timeLine) {
+        if(temp.end < each.start) {
+            result.add(new Interval(temp.end, each.start));
+            temp = each;
+        }else{
+            temp = temp.end < each.end ? each : temp;  //选择结束时间靠后的interval作为参照物
+        }
+    }
+    return result;
+}
+```
