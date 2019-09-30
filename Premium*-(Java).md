@@ -1523,3 +1523,24 @@ public int[] pourWater(int[] heights, int V, int K) {
     return heights;
 }
 ```
+
+**82.（1166:Medium）（非常经典题）Design File System**
+* 将路径及value存入一个HashMap中即可，使用`lastIndexOf()`找到`/`的最后位置，然后再map中查找其前缀路径是否存在
+```
+Map<String, Integer> file = new HashMap<>(); 
+    
+public FileSystem() {
+    file.put("", -1);
+}
+    
+public boolean createPath(String path, int value) {
+    int idx = path.lastIndexOf("/");
+    String parent = path.substring(0, idx);
+    if (!file.containsKey(parent)) { return false; }
+    return file.putIfAbsent(path, value) == null;   
+}
+    
+public int get(String path) {
+    return file.getOrDefault(path, -1);
+}
+```
