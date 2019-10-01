@@ -1579,3 +1579,9 @@ public List<Interval> employeeFreeTime(List<List<Interval>> avails) {
     return result;
 }
 ```
+
+**84.（1135:Medium）（非常非常经典题）Connecting Cities With Minimum Cost**
+* We use **Kruskal’s algorithm** to generate a minimum spanning tree for the graph. Use Union-Find to detect cycle. Idea is simple:
+1. Sort edges to no-descresing order
+2. Pick the smallest edge that does not form a cycle
+3. Repeat until MST is formed and every node is connected.
