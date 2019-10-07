@@ -141,3 +141,28 @@ public int longestOnes(int[] A, int K) {
 * First you may have feeling of using **sliding window**. Then this idea get stuck in the middle.
 * This problem will be a very typical sliding window, if it asks the number of subarrays with at most K distinct elements.
 * Just need one more step to reach the folloing equation: `exactly(K) = atMost(K) - atMost(K-1)`。因为最多K个不同的数字和最多K-1个不同的数字，这两种情况的数量相差的就是正好为K个不同数字的情况。
+
+**13.（923:Medium）（非常经典题）3Sum With Multiplicity**
+* **先统计每个数组元素的频率，然后按照排列组合知识统计各种情况的个数，并将其求和**。
+* 参考链接：[花花视频讲解](https://zxi.mytechroad.com/blog/hashtable/leetcode-923-3sum-with-multiplicity/)
+```
+//感觉下面的解法默认数组A是升序排列的？为什么不care索引的关系
+public int threeSumMulti(int[] A, int target) {
+    long[] c = new long[101]; // A[i]的范围在0 <= A[i] <= 100
+    for (int a : A) c[a]++; //统计数组中每个数字的频率
+    long res = 0; //可能的组合个数
+    // 为了避免重复，i <= j <= k
+    for (int i = 0; i <= 100; i++)
+        for (int j = i; j <= 100; j++) { // i <= j
+            int k = target - i - j; // A[k] = target - A[i] - A[j].
+            if (k > 100 || k < 0) continue;
+            if (i == j && j == k) // 组合数公式，从一堆相同的数中任意选取3个
+                res += c[i] * (c[i] - 1) * (c[i] - 2) / 6;
+            else if (i == j && j != k) // 组合数公式，从一堆相同的数中任意选取2个
+                res += c[i] * (c[i] - 1) / 2 * c[k];
+            else if (j < k) // i <= j < k, k < j是不合法的
+                res += c[i] * c[j] * c[k];
+        }
+    return (int)(res % (1e9 + 7));
+}
+```
