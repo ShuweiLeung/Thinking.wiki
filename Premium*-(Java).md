@@ -1626,3 +1626,29 @@ public List<Interval> employeeFreeTime(List<List<Interval>> avails) {
         if (tree.containsKey(right)) traverse(right, curSum);
     }
 ```
+
+**86.（1153:Hard）（非常非常经典题）String Transforms Into Another String**
+* Scan s1 and s2 at the same time, record the transform mapping into a map/array. The same char should transform to the same char. Otherwise we can directly return false.
+* To realise the transformation:
+1. transformation of link link ,like `a -> b -> c`:
+
+   **we do the transformation from end to begin**, that is `b->c` then `a->b`
+
+2. transformation of cycle, like `a -> b -> c -> a`:
+
+   in this case we need a tmp, `c->tmp`, `b->c` `a->b` and `tmp->a`
+
+   Same as the process of swap two variable.
+
+```
+public boolean canConvert(String s1, String s2) {
+    if (s1.equals(s2)) return true;
+    Map<Character, Character> dp = new HashMap<>();
+    for (int i = 0; i < s1.length(); ++i) {
+        if (dp.getOrDefault(s1.charAt(i), s2.charAt(i)) != s2.charAt(i)) // 一个字母只能映射一个不同的字母，可以被多个字母映射，但不能映射多个字母
+            return false;
+        dp.put(s1.charAt(i), s2.charAt(i)); //存储映射关系
+    }
+    return new HashSet<Character>(dp.values()).size() < 26; //当映射字母为26个时，我们无法完成映射，无借用字符
+}
+```
