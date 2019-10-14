@@ -298,3 +298,11 @@ public int snakesAndLadders(int[][] board) {
     return res == n * n ? -1 : res;
 }
 ```
+
+**12.（815:Hard）（非常非常经典题）Bus Routes**
+* For each of the bus stop, we maintain all the buses (bus routes) that go through it. To do that, we use a HashMap, where bus stop number is the key and all the buses (bus routes) that go through it are added to an ArrayList.
+* We use BFS, where we process elements in a level-wise manner. We add the Start bus stop in the queue. Next, when we enter the while loop, we add all the bus stops that are reachable by all the bus routes that go via the Start. Thus, if we have the input as [[1, 2, 7], [3, 6, 7]] and Start as 6, then upon processing bus stop 6, we would add bus stops 3 and 7.
+With this approach, all the bus stops at a given level, are "equal distance" from the start node, in terms of number of buses that need to be changed.
+* To avoid loops, we also maintain a HashSet that stores the buses that we have already visited.
+* **Note** that while in this approach, we use each stop for doing BFS, one could also consider each bus (route) also for BFS.
+* 这里需要注意一点，visited set中应该存储的是已经乘坐的bus，而不是已经访问过的stop，因为bus的数量通常是远小于stop的数量，如果visited集合中存储的是stop的话，会超时，最后几个test case无法通过。具体的思路请参看代码实现及备注。
