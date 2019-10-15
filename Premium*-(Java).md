@@ -1652,3 +1652,7 @@ public boolean canConvert(String s1, String s2) {
     return new HashSet<Character>(dp.values()).size() < 26; //当映射字母为26个时，我们无法完成映射，无借用字符
 }
 ```
+
+**87.（1056:Easy）（经典题）Confusing Number**
+* Similar to 246. Strobogrammatic Number
+* 将有效的数字及其rotation后的结果存入map中，然后依次遍历原来数字的digit即可
