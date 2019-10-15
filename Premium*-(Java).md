@@ -1656,3 +1656,59 @@ public boolean canConvert(String s1, String s2) {
 **87.（1056:Easy）（经典题）Confusing Number**
 * Similar to 246. Strobogrammatic Number
 * 将有效的数字及其rotation后的结果存入map中，然后依次遍历原来数字的digit即可
+
+**88.（1088:Hard）（非常经典题）Confusing Number II**
+* The basic idea is to search all numbers composed of 0, 1, 6, 8, 9 and check each of them before they grow bigger than N
+```
+    Map<Integer, Integer> map;
+    int N;
+    int res;
+    public int confusingNumberII(int N) {
+
+        map = new HashMap<>();
+        map.put(0, 0);
+        map.put(1, 1);
+        map.put(6, 9);
+        map.put(8, 8);
+        map.put(9, 6);
+        res = 0;
+        if (N == 1000000000) {
+            res++;
+            N--;
+        }
+        
+        this.N = N;
+        search(0, 0);
+        return res;
+    }
+    
+    //cur永远是由0、1、6、8、9这些有效数字拼接起来的数字
+    //p代表当前的digits位数，cur代表当前数字
+    //下面的函数遍历所有比N小的且由0、1、6、8、9组成的数字，判断他们是否有效并计数
+    private void search(int p, int cur) {
+        if (p > 9 || cur > N) {
+            return;
+        }
+        if (isConfusing(cur)) {
+            res++;
+        }
+        for (Integer d : map.keySet()) {
+            if (p == 0 && d == 0) {
+                continue;
+            }
+            search(p + 1, cur * 10 + d); //cur是由0、1、6、8、9组成的，且cur*10+d也是由0、1、6、8、9组成的
+        }
+    }
+    
+    private boolean isConfusing(int n) {
+        long rot = 0;
+        int tmp = n;
+        while (n > 0) {
+            if(!map.containsKey(n % 10))
+                return false;
+            rot = rot * 10 + map.get(n % 10);
+            n /= 10;
+        }
+        return rot != tmp;
+    }
+```
