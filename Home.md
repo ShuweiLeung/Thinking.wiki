@@ -55,3 +55,4 @@ Array -> String -> Math -> Tree -> Hash Table -> Linked List -> Stack -> Two Poi
 51. 我们可以用二进制移位操作的掩码来记录搜索过程中已visited的状态
 52. 要学会用TreeMap的API(LC 715)
 53. 在sorted list的基础上进行问题解答，如果一般的方法是O(n)时间复杂度，那么optimized的方法可能是O(logn)用二分搜索。
+54. Trie可以用来高效率的进行单词匹配及正则表达式pattern匹配，可以将目标words全部加入到Trie中从而简化后面的运算逻辑。
