@@ -185,3 +185,20 @@ public boolean carPooling(int[][] trips, int capacity) {
     return capacity >= 0;
 }
 ```
+
+**19.（1005:Easy）（经典题）Maximize Sum Of Array After K Negations**
+* 永远操作的都是当前的最小值，这样可以保证对和的变化最小
+```
+public int largestSumAfterKNegations(int[] A, int K) {
+    PriorityQueue<Integer> pq = new PriorityQueue<Integer>();
+        
+    for(int x: A) pq.add(x);
+    while( K--  > 0) pq.add(-pq.poll());   //永远操作的都是当前的最小值，这样可以保证对和的变化最小
+
+    int sum  = 0;
+    for(int i = 0; i < A.length; i++){
+        sum += pq.poll();
+    }
+    return sum;
+}
+```
