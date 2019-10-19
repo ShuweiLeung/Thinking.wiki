@@ -1500,3 +1500,31 @@ public int minDominoRotations(int[] A, int[] B) {
 1. Use BFS to find the shortest distance between start and end, tracing the distance of crossing nodes from start node to end node, and store node's next level neighbors to HashMap;
 
 2. Use DFS to output paths with the same distance as the shortest distance from distance HashMap: compare if the distance of the next level node equals the distance of the current node + 1.
+
+**134.（1146:Medium）（非常经典题）Snapshot Array**
+* The idea is, the whole array can be large, and we may take the `snap` tons of times. (Like you may always ctrl + S twice)
+* Instead of record the history of the whole array, we will record the history of each cell. And this is the minimum space that we need to record all information.
+* For each `A[i]`, we will record its history with a `snap_id` and a its `value`. When we want to get the value in history, just binary search the time point.
+```
+TreeMap<Integer, Integer>[] A; //A[i]存储的是数组第i个索引元素的版本号和对应版本号的值
+int snap_id = 0;
+public _1146_SnapshotArray(int length) {
+    A = new TreeMap[length];
+    for (int i = 0; i < length; i++) {
+        A[i] = new TreeMap<Integer, Integer>();
+        A[i].put(0, 0); //初始化
+    }
+}
+
+public void set(int index, int val) {
+    A[index].put(snap_id, val);
+}
+
+public int snap() {
+    return snap_id++;
+}
+
+public int get(int index, int snap_id) {
+    return A[index].floorEntry(snap_id).getValue();
+}
+```
