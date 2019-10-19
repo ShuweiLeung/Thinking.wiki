@@ -1007,3 +1007,26 @@ public int longestCommonSubsequence(String text1, String text2) {
     return dp[len1][len2];
 }
 ```
+
+**68.（1155:Medium）（非常经典题）Number of Dice Rolls With Target Sum**
+* 利用DP，根据紧挨的上一个状态来计算当前状态
+```
+public int numRollsToTarget(int d, int f, int target) {
+    int MOD = 1000000007;
+    int[][] dp = new int[d + 1][target + 1]; //dp[i][j]:使用i个骰子，使所有骰子和为j的可能性个数
+    dp[0][0] = 1;
+    //how many possibility can i dices sum up to j;
+    for(int i = 1; i <= d; i++) {
+        for(int j = 1; j<= target; j++) {
+            if(j > i * f) {
+                continue;         //If j is larger than largest possible sum of i dices, there is no possible ways.
+            } else {                      //watch out below condition, or NPE
+                for(int k = 1; k <= f && k <= j ; k++) { //我们看的相当于是第i个骰子的点数，点数从1到f都可能
+                    dp[i][j] = (dp[i][j] + dp[i - 1][j - k]) % MOD;
+                }
+            }
+        }
+    }
+    return dp[d][target];
+}
+```
