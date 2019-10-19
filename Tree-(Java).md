@@ -850,3 +850,30 @@ public TreeNode bstToGst(TreeNode root) {
     return root;
 }
 ```
+
+**81.（889:Medium）（非常经典题）Construct Binary Tree from Preorder and Postorder Traversal**
+* **关键**：找到当前结点左子树根节点在后续遍历过程的左边界，从而算出左子树遍历序列的长度
+
+![](https://zxi.mytechroad.com/blog/wp-content/uploads/2018/08/889-ep219.png)
+
+```
+    //优化：因为build函数需要在post序列中找某个结点的索引，所以可以用一个hashmap预处理，将post traversal中各个结点的值及索引存到map中
+    public TreeNode constructFromPrePost(int[] pre, int[] post) {
+        return build(pre, post, 0, 0, pre.length);
+    }
+
+    //segmentLen代表当前遍历子树的序列长度
+    public TreeNode build(int[] pre, int[] post, int preIndex, int postIndex, int segmentLen) {
+        if(segmentLen <= 0)  return null;
+        TreeNode root = new TreeNode(pre[preIndex]);
+        if(segmentLen == 1)  return root;
+
+        int k = postIndex;
+        // root,left,right; left,right,root; 该循环是为了找到当前结点左子树根节点在后续遍历过程的左边界，从而算出左子树遍历序列的长度
+        while(post[k] != pre[preIndex+1])   k++;
+        int newSegmentLen = k - postIndex + 1; //当前根节点左子树遍历的序列长度
+        root.left = build(pre, post, preIndex+1, postIndex, newSegmentLen);
+        root.right = build(pre, post, preIndex+newSegmentLen+1, k+1, segmentLen-newSegmentLen-1); // 1代表当前层root
+        return root;
+    }
+```
