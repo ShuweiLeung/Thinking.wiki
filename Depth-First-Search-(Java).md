@@ -506,3 +506,63 @@ public void helper(int n, int start, StringBuilder sb, List<Integer> res){
 
 **28.（756:Hard）（非常经典题）Pyramid Transition Matrix**
 * 首先根据allowed triples建立所有的颜色对应情况，然后基于当前层找到所有可能的上层排列(DFS/Backtracking)，并进行相似的递归处理直到达到最顶层。
+
+**29.（934:Medium）（非常非常经典题）Shortest Bridge**
+* Use DFS + BFS to solve this WONDERFUL problem! 
+* Step 1: use DFS to mark the **first** island as visited
+* Step 2: start from the **first** island, doing **BFS** level order traversal to find number of bridges (levels) until reach the **second** island
+```
+    public int shortestBridge(int[][] A) {
+        int m = A.length, n = A[0].length;
+        boolean[][] visited = new boolean[m][n];
+        int[][] dirs = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        Queue<int[]> q = new LinkedList<>();
+        boolean found = false;
+        // 1. dfs to find an island, mark it in `visited`，因为输入的矩阵当中有两个island，我们只在dfs的过程当中标记一个island
+        for (int i = 0; i < m; i++) {
+            if (found) {
+                break;
+            }
+            for (int j = 0; j < n; j++) {
+                if (A[i][j] == 1) {
+                    dfs(A, visited, q, i, j, dirs);
+                    found = true;
+                    break;
+                }
+            }
+        }
+
+        // 2. bfs to expand this island，然后去搜索第二个island
+        int step = 0;
+        while (!q.isEmpty()) {
+            int size = q.size();
+            while (size-- > 0) {
+                int[] cur = q.poll();
+                for (int[] dir : dirs) {
+                    int i = cur[0] + dir[0];
+                    int j = cur[1] + dir[1];
+                    if (i >= 0 && j >= 0 && i < m && j < n && !visited[i][j]) {
+                        if (A[i][j] == 1) {
+                            return step;
+                        }
+                        q.offer(new int[]{i, j});
+                        visited[i][j] = true;
+                    }
+                }
+            }
+            step++;
+        }
+        return -1;
+    }
+
+    private void dfs(int[][] A, boolean[][] visited, Queue<int[]> q, int i, int j, int[][] dirs) {
+        if (i < 0 || j < 0 || i >= A.length || j >= A[0].length || visited[i][j] || A[i][j] == 0) {
+            return;
+        }
+        visited[i][j] = true;
+        q.offer(new int[]{i, j});
+        for (int[] dir : dirs) {
+            dfs(A, visited, q, i + dir[0], j + dir[1], dirs);
+        }
+    }
+```
