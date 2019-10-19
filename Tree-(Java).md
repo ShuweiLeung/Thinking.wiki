@@ -877,3 +877,4 @@ public TreeNode bstToGst(TreeNode root) {
         return root;
     }
 ```
+* **参考链接**：[花花视频讲解](https://zxi.mytechroad.com/blog/tree/leetcode-889-construct-binary-tree-from-preorder-and-postorder-traversal/)
