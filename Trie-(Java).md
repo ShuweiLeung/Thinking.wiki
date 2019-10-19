@@ -111,3 +111,47 @@ public class Trie {
         return sum + root.value;
     }
 ```
+
+**3.（1032:Hard）（非常非常经典题）Stream of Characters**
+* 该题的关键是**反向**建立字典树，因为query的过程是需要考虑前面的历史记录的。
+```
+    class TrieNode {
+        boolean isWord;
+        TrieNode[] next = new TrieNode[26];
+    }
+
+    TrieNode root = new TrieNode();
+    StringBuilder sb = new StringBuilder(); //存储所有query的历史记录
+
+    public _1032_StreamOfCharacters(String[] words) {
+        createTrie(words);
+    }
+
+    public boolean query(char letter) {
+        sb.append(letter); //注意query的时候，是连同前面所有的字符拼接在一起，一起进行单词的查找
+        TrieNode node = root;
+        for (int i = sb.length() - 1; i >= 0 && node != null; i--) {
+            char c = sb.charAt(i);
+            node = node.next[c - 'a'];
+            if (node != null && node.isWord) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void createTrie(String[] words) {
+        for (String s : words) {
+            TrieNode node = root;
+            int len = s.length();
+            for (int i = len - 1; i >= 0; i--) { //我们反向建树，因为在query的时候，我们是query最前面的k个有效字符，k是有效单词的长度
+                char c = s.charAt(i);
+                if (node.next[c - 'a'] == null) {
+                    node.next[c - 'a'] = new TrieNode();
+                }
+                node = node.next[c - 'a'];
+            }
+            node.isWord = true;
+        }
+    }
+```
