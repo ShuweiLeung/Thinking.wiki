@@ -1712,3 +1712,6 @@ public boolean canConvert(String s1, String s2) {
         return rot != tmp;
     }
 ```
+
+**89.（1197:Hard）（非常经典题）Minimum Knight Moves**
+* BFS求解即可
