@@ -320,3 +320,34 @@ private int DFS(int num, int len, int count, int m, int n) {
         visited[x][y] = false;
     }
 ```
+
+**19.（1219:Medium）（非常经典题）Path with Maximum Gold**
+* The idea is so simple, using DFS vs Backtracking, try all possible paths, return the path with maxGold
+* Time: O(4 * 3^k), k is the number of cells that have gold. k maximum is 25。Because the first cell has up to 4 choices, the (k-1) remain cells have up to 3 choices. And we make k different gold cells as first cell. So k * 4*3^(k-1) = 4 * 3^k
+```
+    // Backtracking 保证visited过的位置不会重复访问
+    public int getMaximumGold(int[][] grid) {
+        int m = grid.length, n = grid[0].length;
+        int maxGold = 0;
+        for (int r = 0; r < m; r++)
+            for (int c = 0; c < n; c++)
+                maxGold = Math.max(maxGold, findMaxGold(grid, r, c));
+
+        return maxGold;
+    }
+
+    private static final int[] directions = new int[]{0, 1, 0, -1, 0};
+    private int findMaxGold(int[][] grid, int r, int c) {
+        if (r < 0 || r >= grid.length || c < 0 || c >= grid[0].length || grid[r][c] == 0) return 0;
+
+        int origin = grid[r][c];
+        grid[r][c] = 0; // mark as visited
+
+        int maxGold = 0;
+        for (int i = 0; i < 4; i++)
+            maxGold = Math.max(maxGold, findMaxGold(grid, directions[i] + r, directions[i+1] + c));
+
+        grid[r][c] = origin; // backtrack
+        return maxGold + origin;
+    }
+```
